@@ -1,0 +1,136 @@
+#iam_root_credentials_management_enabled
+Confere se a organização controla de forma central as credenciais do usuário raiz (`root`) de todas as contas.
+Sem isso, uma conta pode manter senhas ou chaves poderosas sem controle.
+Ative `RootCredentialsManagement`, defina um administrador e remova credenciais raiz desnecessárias.
+#iam_root_hardware_mfa_enabled
+Confere se o usuário raiz (`root`) usa um aparelho físico como segundo fator, em vez de aplicativo.
+Sem segundo fator, uma senha roubada dá controle total. O aplicativo protege menos que a chave física.
+Use uma chave física, remova o MFA virtual e reserve o root para emergências.
+#iam_root_mfa_enabled
+Confere se o usuário raiz (`root`) com credenciais ativas usa segundo fator de autenticação (MFA).
+Sem ele, uma senha roubada pode dar controle total da conta.
+Ative o MFA, de preferência físico, remova chaves do root e não o use no dia a dia.
+#iam_rotate_access_key_90_days
+Confere se as chaves de acesso ativas foram trocadas nos últimos 90 dias.
+Uma chave antiga vazada pode continuar funcionando por muito tempo.
+Troque as chaves em até 90 dias, apague as antigas e prefira credenciais temporárias.
+#iam_securityaudit_role_created
+Confere se existe uma função com a política `SecurityAudit`, que permite avaliar a segurança sem alterar o ambiente.
+Sem ela, a equipe pode acabar usando acessos amplos demais.
+Crie a função, limite quem pode usá-la, exija MFA e registre o uso.
+#iam_support_role_created
+Confere se existe uma função própria para abrir chamados no suporte da AWS (`AWSSupportAccess`).
+Sem ela, o atendimento pode atrasar ou exigir uma conta com poder demais.
+Crie a função, defina quem pode usá-la e exija MFA.
+#iam_user_access_not_stale_to_bedrock
+Confere se usuários com acesso ao Bedrock deixaram de usá-lo por mais tempo que o limite, por padrão 60 dias, ou nunca usaram.
+Se a conta for roubada, a permissão esquecida pode gerar custos ou expor dados.
+Remova acessos sem uso e revise as permissões periodicamente.
+#iam_user_access_not_stale_to_sagemaker
+Confere se usuários com acesso ao SageMaker deixaram de usá-lo por mais tempo que o limite, por padrão 90 dias, ou nunca usaram.
+Uma conta roubada poderia acessar modelos e dados de treinamento sem necessidade.
+Remova acessos sem uso e revise as permissões periodicamente.
+#iam_user_accesskey_unused
+Confere se há chaves de acesso ativas sem uso há mais tempo que o limite, por padrão 45 dias.
+Se vazarem, essas chaves esquecidas ainda dão acesso à conta.
+Desative e apague as que não são usadas. Prefira credenciais temporárias.
+#iam_user_administrator_access_policy
+Confere se usuários têm a política `AdministratorAccess`, de controle total, ligada diretamente.
+Uma senha ou chave roubada pode comprometer toda a conta.
+Remova a política e use funções administrativas temporárias, com MFA e aprovação.
+#iam_user_console_access_unused
+Confere se há usuários que não entram no console há mais tempo que o limite, por padrão 45 dias.
+Contas esquecidas continuam sujeitas a roubo de senha.
+Desative as senhas sem uso, exija MFA das demais e faça revisões periódicas.
+#iam_user_hardware_mfa_enabled
+Confere se os usuários IAM usam uma chave física como segundo fator, em vez de SMS ou aplicativo.
+Códigos por SMS ou aplicativo podem ser roubados em golpes.
+Use chaves de segurança FIDO2 e registre uma reserva para cada pessoa.
+#iam_user_mfa_enabled_console_access
+Confere se todo usuário com senha do console tem segundo fator de autenticação (MFA).
+Sem ele, uma senha roubada basta para entrar na conta.
+Exija MFA, de preferência com chave física, e remova senhas de quem não precisa do console.
+#iam_user_no_setup_initial_access_key
+Confere se usuários com senha do console também têm chaves de acesso ativas que nunca foram usadas.
+A chave criada sem necessidade é mais uma forma de invasão.
+Apague essas chaves e crie novas só quando houver motivo.
+#iam_user_two_active_access_key
+Confere se algum usuário tem duas chaves de acesso ativas ao mesmo tempo.
+Isso aumenta o risco de vazamento e dificulta o controle.
+Mantenha só uma chave. Use duas apenas durante a troca e apague a antiga logo depois.
+#iam_user_with_temporary_credentials
+Confere se usuários acessam serviços da AWS com chaves permanentes, em vez de credenciais temporárias.
+Uma chave permanente roubada funciona até ser cancelada.
+Use funções IAM e login federado. Se a chave for inevitável, limite e troque com frequência.
+#inspector2_active_findings_exist
+Confere se há falhas em aberto apontadas pelo Amazon Inspector, que procura vulnerabilidades.
+Elas podem permitir invasão, roubo de dados ou interrupção.
+Corrija primeiro as mais graves, atualize sistemas e imagens e feche exposições desnecessárias.
+#inspector2_active_findings_kev_within_due_date
+Confere se falhas já exploradas por criminosos passaram do prazo de correção definido pela CISA, agência de segurança cibernética dos EUA.
+Falhas fora do prazo aumentam a chance de uma invasão real.
+Corrija antes do prazo. Se não houver correção, aplique a proteção indicada pelo fabricante e registre o risco.
+#inspector2_active_findings_no_known_exploited_vulnerabilities
+Confere se há falhas que já foram usadas em ataques reais, segundo o catálogo KEV da agência americana CISA.
+Elas são alvos preferidos para invasão e sequestro de dados.
+Corrija-as antes de qualquer outra: atualize pacotes, refaça imagens e publique novamente.
+#inspector2_active_findings_within_max_age
+Confere se falhas do Inspector estão abertas há mais tempo que o limite, por padrão 192 dias.
+Quanto mais tempo abertas, maior a chance de serem exploradas.
+Corrija dentro do prazo da empresa. O que não for corrigido deve ter o risco aceito e documentado.
+#inspector2_coverage_recently_scanned
+Confere se cada recurso monitorado pelo Inspector foi analisado recentemente, por padrão nos últimos 3 dias.
+Sem análise recente, novas falhas podem não aparecer.
+Investigue os recursos atrasados e use a análise híbrida em máquinas sem agente funcionando.
+#inspector2_coverage_scan_status_active
+Confere se algum recurso acompanhado pelo Inspector está sem análise ativa.
+Ele pode ter falhas graves que nunca aparecem no relatório.
+Resolva o motivo informado, como falta de agente ou sistema sem suporte.
+#inspector2_is_enabled
+Confere se o Inspector está ativo para máquinas EC2, imagens ECR e funções Lambda.
+Tipos de recurso ou regiões sem cobertura podem ter falhas desconhecidas.
+Ative todas as análises nas regiões em uso e inclua novos recursos automaticamente.
+#kafka_cluster_encryption_at_rest_uses_cmk
+Confere se o Kafka gerenciado (MSK) usa uma chave KMS da própria empresa para criptografar os dados guardados.
+Com a chave do serviço, há menos controle sobre acesso, troca e bloqueio.
+Use uma chave gerenciada pela empresa, limite o acesso e registre o uso.
+#kafka_cluster_enhanced_monitoring_enabled
+Confere se o MSK coleta métricas além do nível básico `DEFAULT`.
+Com poucos dados, falhas e atrasos no processamento demoram a ser percebidos.
+Use `PER_BROKER` ou um nível mais detalhado e crie alertas, considerando o custo.
+#kafka_cluster_in_transit_encryption_enabled
+Confere se o MSK exige TLS entre clientes e servidores e também entre os próprios servidores.
+Sem isso, mensagens e senhas podem ser lidas ou alteradas no caminho.
+Defina `client_broker=TLS` e `in_cluster=true`.
+#kafka_cluster_is_public
+Confere se o cluster MSK está acessível pela internet.
+Pessoas de fora podem tentar ler, alterar ou sobrecarregar as mensagens.
+Desative o acesso público, use VPN ou rede privada e exija autenticação.
+#kafka_cluster_mutual_tls_authentication_enabled
+Confere se o MSK exige certificado do cliente e do servidor em cada conexão (TLS mútuo).
+Sem isso, um cliente falso pode tentar ler ou enviar mensagens.
+Ative TLS mútuo, use certificados de curta duração e limite as permissões de cada cliente.
+#kafka_cluster_unrestricted_access_disabled
+Confere se o MSK permite conexão sem autenticação.
+Qualquer um que alcance a rede pode ler, enviar ou sobrecarregar mensagens.
+Desative o acesso sem autenticação e exija IAM, SASL ou certificado.
+#kafka_cluster_uses_latest_version
+Confere se o MSK usa a versão mais recente disponível do Kafka.
+Versões antigas podem ter falhas conhecidas e perder o suporte.
+Planeje a atualização, teste os aplicativos em homologação e acompanhe os prazos.
+#kafka_connector_in_transit_encryption_enabled
+Confere se os conectores do MSK usam TLS nas conexões.
+Sem criptografia, dados e senhas podem ser capturados ou alterados.
+Exija TLS, valide certificados e use rede privada.
+#kinesis_stream_data_retention_period
+Confere se os fluxos do Kinesis guardam os dados pelo tempo mínimo definido, por padrão 168 horas.
+Se uma aplicação parar, os dados podem vencer antes de serem processados.
+Ajuste a retenção para cobrir atrasos e arquive os dados importantes.
+#kinesis_stream_encrypted_at_rest
+Confere se os fluxos do Kinesis criptografam os dados guardados com KMS.
+Sem isso, quem acessar o armazenamento pode ler as informações.
+Ative `SSE-KMS`, de preferência com chave da empresa, e limite quem pode usá-la.
+#kms_cmk_are_used
+Confere se há chaves KMS da empresa desativadas e ainda não programadas para exclusão. O Prowler as considera sem uso.
+Chaves esquecidas geram custo e podem ser reativadas indevidamente.
+Confirme se são necessárias. Só então programe a exclusão, pois apagar uma chave torna os dados protegidos por ela irrecuperáveis.

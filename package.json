@@ -1,0 +1,15 @@
+{
+  "name": "dashboard-requisitos-prowler",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Guia e verificações do Prowler 5.55.0 para AWS e Azure, em português",
+  "license": "Apache-2.0",
+  "scripts": {
+    "dados": "python3 src/build.py ../prowler dados",
+    "montar": "node src/montar.cjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/schibsted-grotesk": "6.0.1",
+    "d3": "7.9.0"
+  }
+}

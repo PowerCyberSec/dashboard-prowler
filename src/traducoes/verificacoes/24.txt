@@ -1,0 +1,140 @@
+#monitor_alert_delete_nsg
+Confere se há aviso quando um grupo de segurança de rede é apagado.
+A exclusão pode expor sistemas ou interromper a rede.
+Crie um alerta para `Microsoft.Network/networkSecurityGroups/delete` e avise a equipe.
+#monitor_alert_delete_policy_assignment
+Confere se há aviso quando a aplicação de uma política do Azure é removida.
+Sem ela, configurações inseguras podem voltar a ser permitidas.
+Crie um alerta para `Microsoft.Authorization/policyAssignments/delete` e avise a equipe.
+#monitor_alert_delete_public_ip_address_rule
+Confere se há aviso quando um IP público é apagado.
+A exclusão pode tirar um serviço do ar.
+Crie um alerta para `Microsoft.Network/publicIPAddresses/delete` e proteja IPs críticos contra exclusão.
+#monitor_alert_delete_security_solution
+Confere se há aviso quando uma solução de segurança é apagada no Azure.
+Um invasor pode remover a proteção para agir sem ser visto.
+Crie um alerta para `Microsoft.Security/securitySolutions/delete` e avise a equipe.
+#monitor_alert_delete_sqlserver_fr
+Confere se há aviso quando uma regra de firewall do Azure SQL é apagada.
+A mudança pode impedir o acesso dos aplicativos ou indicar ação indevida.
+Crie um alerta para `Microsoft.Sql/servers/firewallRules/delete` e avise a equipe.
+#monitor_alert_service_health_exists
+Confere se há aviso quando o próprio Azure tem um incidente.
+Sem ele, a equipe pode perder tempo procurando a causa de uma parada.
+Crie um alerta de Service Health para incidentes e escolha os serviços e regiões que usa.
+#monitor_diagnostic_setting_with_appropriate_categories
+Confere se a assinatura guarda registros das categorias `Administrative`, `Security`, `Policy` e `Alert`.
+Se faltar alguma, mudanças importantes podem ficar sem histórico.
+Ative as quatro, envie a um local protegido e defina retenção.
+#monitor_diagnostic_settings_exists
+Confere se o registro de atividades da assinatura Azure é enviado para outro local.
+Sem isso, pode faltar histórico para investigar mudanças e ataques.
+Envie-o ao Log Analytics, a uma conta de armazenamento ou a outro destino protegido.
+#monitor_storage_account_with_activity_logs_cmk_encrypted
+Confere se a conta que guarda registros de atividade usa uma chave de criptografia da própria empresa.
+Com a chave da Microsoft, há menos controle sobre troca e bloqueio.
+Configure uma chave no Key Vault, proteja-a contra exclusão e limite o acesso.
+#monitor_storage_account_with_activity_logs_is_private
+Confere se a conta que guarda registros de atividade permite acesso público aos arquivos.
+Os registros podem revelar pessoas, endereços e detalhes do ambiente.
+Defina `AllowBlobPublicAccess=false`, restrinja a rede e proteja os registros contra alteração.
+#mysql_flexible_server_audit_log_connection_activated
+Confere se o MySQL no Azure registra conexões e tentativas de login.
+Sem isso, um ataque de senha pode passar despercebido.
+Inclua `CONNECTION` em `audit_log_events`, guarde os registros em local protegido e crie alertas.
+#mysql_flexible_server_audit_log_enabled
+Confere se o MySQL no Azure tem registros de auditoria ativos.
+Sem eles, acessos e mudanças indevidas são difíceis de investigar.
+Defina `audit_log_enabled=ON`, escolha os eventos, guarde os registros e crie alertas.
+#mysql_flexible_server_geo_redundant_backup_enabled
+Confere se o MySQL no Azure guarda backups também em outra região.
+Sem isso, um desastre regional pode causar perda definitiva.
+Ative a opção ao criar o servidor. Para um existente, planeje a migração e teste a restauração.
+#mysql_flexible_server_high_availability_enabled
+Confere se o MySQL no Azure tem um servidor reserva que assume em caso de falha.
+Sem ele, o banco pode ficar parado até a recuperação.
+Ative a alta disponibilidade em produção, de preferência em outra zona. Confira se o plano contratado permite.
+#mysql_flexible_server_minimum_tls_version_12
+Confere se o MySQL no Azure aceita apenas TLS 1.2 ou superior.
+Versões antigas podem expor senhas e consultas.
+Permita só `TLSv1.2` e `TLSv1.3` e atualize os aplicativos antes.
+#mysql_flexible_server_ssl_connection_enabled
+Confere se o MySQL no Azure exige criptografia nas conexões.
+Sem isso, senhas e dados podem ser capturados.
+Defina `require_secure_transport=ON` e valide os certificados nos aplicativos.
+#network_application_gateway_http2_enabled
+Confere se o Application Gateway aceita HTTP/2 nas conexões dos clientes.
+Sem ele, pode haver perda de desempenho. O impacto direto na segurança é baixo.
+Ative HTTP/2. Clientes antigos continuam usando HTTP/1.1.
+#network_application_gateway_waf_enabled
+Confere se o Application Gateway tem uma política de firewall para aplicações web (WAF) ativa.
+Sem ela, ataques comuns podem chegar ao site sem filtro.
+Use o plano `WAF_v2`, associe uma política e passe ao modo de prevenção depois dos testes.
+#network_bastion_host_exists
+Confere se há um Azure Bastion, que permite acessar máquinas virtuais sem expô-las à internet.
+Sem ele, equipes costumam abrir portas de administração ao público.
+Use o Bastion ou outra forma privada equivalente, retire IPs públicos e feche as portas 22 e 3389.
+#network_flow_log_captured_sent
+Confere se o tráfego das redes Azure é registrado e enviado a um local central para análise.
+Sem isso, ataques e roubo de dados são difíceis de descobrir.
+Ative os registros de fluxo e o Traffic Analytics, com envio ao Log Analytics.
+#network_flow_log_more_than_90_days
+Confere se os registros de tráfego das redes Azure são guardados por pelo menos 90 dias. O valor `0` significa sem limite.
+Com pouco histórico, uma invasão antiga pode ser difícil de investigar.
+Defina 90 dias ou mais. Prefira registros de rede virtual, pois os de grupos de segurança estão sendo aposentados.
+#network_http_internet_access_restricted
+Confere se regras de rede do Azure abrem a porta HTTP (`80`) para toda a internet.
+Isso aumenta a exposição e pode permitir a captura de dados sem criptografia.
+Feche a porta ou limite as origens. Para sites públicos, use HTTPS e WAF.
+#network_public_ip_shodan
+Confere se IPs públicos do Azure aparecem no Shodan, um buscador de equipamentos expostos.
+Aparecer ali mostra que serviços estão visíveis para invasores.
+Feche portas desnecessárias, atualize os serviços e prefira redes privadas. É preciso informar uma chave do Shodan.
+#network_rdp_internet_access_restricted
+Confere se regras de rede do Azure abrem o acesso remoto do Windows (`3389`) para toda a internet.
+Isso facilita tentativas de senha, invasão e sequestro de dados.
+Feche a porta ao público. Use Azure Bastion, VPN ou acesso temporário.
+#network_ssh_internet_access_restricted
+Confere se regras de rede do Azure abrem o SSH (`22`) para toda a internet.
+Isso facilita tentativas de senha e invasão.
+Feche a porta ao público. Use Azure Bastion, VPN ou acesso temporário, com chaves em vez de senhas.
+#network_subnet_nsg_associated
+Confere se cada sub-rede do Azure tem um grupo de segurança associado.
+Sem ele, falta uma barreira para controlar o tráfego entre sistemas.
+Associe um grupo e libere só o necessário. Sub-redes especiais do Azure podem ser exceções.
+#network_udp_internet_access_restricted
+Confere se regras de rede do Azure aceitam tráfego UDP de toda a internet.
+Serviços expostos podem ser derrubados ou usados para atacar outras pessoas.
+Bloqueie UDP público por padrão e libere só portas e origens necessárias.
+#network_vnet_ddos_protection_enabled
+Confere se redes virtuais do Azure têm proteção reforçada contra ataques que derrubam serviços (DDoS).
+A proteção básica pode não bastar contra ataques maiores.
+Avalie o plano pago para redes com serviços públicos críticos. A proteção por IP pode custar menos.
+#network_watcher_enabled
+Confere se o Network Watcher, que ajuda a acompanhar a rede, existe em todas as regiões da assinatura.
+Sem ele, falhas e ataques podem ser mais difíceis de investigar.
+Ative-o nas regiões e acompanhe também as novas.
+#policy_ensure_asc_enforcement_enabled
+Confere se a política padrão do Defender for Cloud está sendo realmente aplicada.
+Com `DoNotEnforce`, configurações inseguras não são bloqueadas nem corrigidas.
+Use o modo `Default` e registre exceções por tempo limitado. Teste antes em outro ambiente.
+#postgresql_flexible_server_allow_access_services_disabled
+Confere se o PostgreSQL no Azure aceita conexões de qualquer serviço Azure.
+Isso inclui serviços de outras empresas e facilita tentativas de acesso.
+Remova a regra `0.0.0.0` e use conexão privada ou endereços específicos.
+#postgresql_flexible_server_connection_throttling_on
+Confere se o PostgreSQL no Azure limita conexões quando há tentativas demais.
+Sem isso, um ataque ou erro pode esgotar o banco.
+Defina `connection_throttling` como `ON`, ajuste os limites e crie alertas.
+#postgresql_flexible_server_enforce_ssl_enabled
+Confere se o PostgreSQL no Azure exige criptografia nas conexões.
+Sem isso, senhas e consultas podem ser capturadas.
+Defina `require_secure_transport=ON`, use TLS 1.2 ou superior e valide os certificados.
+#postgresql_flexible_server_entra_id_authentication_enabled
+Confere se o PostgreSQL no Azure aceita login pelo Entra ID e tem um administrador definido.
+Só com senhas locais, o banco fica fora do MFA e do controle central.
+Ative o Entra ID, defina um grupo administrador e migre os acessos aos poucos.
+#postgresql_flexible_server_geo_redundant_backup_enabled
+Confere se o PostgreSQL no Azure guarda backups também em outra região.
+Sem isso, um desastre regional pode causar perda definitiva.
+Ative a opção ao criar o servidor. Para um existente, planeje a migração e teste a restauração.

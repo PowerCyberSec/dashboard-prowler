@@ -1,0 +1,136 @@
+#elasticbeanstalk_environment_enhanced_health_reporting
+Confere se os ambientes do Elastic Beanstalk usam o acompanhamento de saúde avançado (`enhanced`).
+No modo básico, problemas em máquinas ou publicações podem demorar a aparecer.
+Ative o modo `enhanced` e ligue os sinais de saúde a alertas.
+#elasticbeanstalk_environment_managed_updates_enabled
+Confere se o Elastic Beanstalk atualiza a plataforma automaticamente em uma janela de manutenção.
+Sem isso, o ambiente pode ficar com falhas conhecidas e instabilidade.
+Defina `ManagedActionsEnabled: true`, escolha a janela e teste antes em homologação.
+#elasticbeanstalk_environment_no_secrets_in_configuration
+Procura senhas, chaves e tokens nas configurações do Elastic Beanstalk.
+Quem pode ler a configuração também consegue ver e usar esses segredos.
+Guarde-os no Secrets Manager ou no Parameter Store e troque os que ficaram expostos.
+#elasticbeanstalk_environment_php_platform_updated
+Confere se ambientes PHP do Elastic Beanstalk usam uma versão com suporte e com a correção de segurança definida. O padrão mínimo é PHP 8.2 e plataforma 4.13.13.
+Versões anteriores podem permitir que alguém execute comandos no servidor sem fazer login.
+Atualize para a plataforma mais recente do Amazon Linux 2023. Teste antes e ative as atualizações automáticas.
+#elb_connection_draining_enabled
+Confere se o balanceador clássico deixa as conexões em andamento terminarem antes de retirar uma máquina.
+Sem isso, usuários podem ter operações interrompidas durante atualizações ou falhas.
+Ative `connection draining` e ajuste o tempo ao funcionamento da aplicação.
+#elb_cross_zone_load_balancing_enabled
+Confere se o balanceador clássico distribui o tráfego entre as máquinas de todas as zonas.
+Sem isso, uma zona pode ficar sobrecarregada e causar lentidão.
+Ative a distribuição entre zonas e use pelo menos duas.
+#elb_desync_mitigation_mode
+Confere se o balanceador clássico se protege de requisições HTTP ambíguas, com o modo `defensive` ou `strictest`.
+Essas requisições podem ser usadas para roubar sessões ou enganar os servidores.
+Defina `defensive` ou `strictest` e teste a compatibilidade antes.
+#elb_insecure_ssl_ciphers
+Confere se o balanceador clássico usa uma política forte de TLS.
+Criptografia antiga pode permitir a leitura ou alteração de dados no caminho.
+Use uma política com TLS 1.2 ou superior e desative os protocolos antigos.
+#elb_internet_facing
+Confere se o balanceador está publicado na internet ou é interno.
+Uma exposição sem intenção permite ataques aos sistemas que ficam atrás dele.
+Use `internal` para serviços privados. Nos públicos, use TLS e proteção contra ataques.
+#elb_is_in_multiple_az
+Confere se o balanceador clássico usa o número mínimo de zonas de disponibilidade.
+Com poucas zonas, uma falha pode tirar o serviço do ar.
+Ative pelo menos duas zonas, distribua as máquinas entre elas e teste a troca.
+#elb_logging_enabled
+Confere se o balanceador guarda os registros de acesso no S3.
+Sem eles, é difícil descobrir ataques e investigar problemas.
+Ative os registros, criptografe-os, restrinja a leitura e defina a retenção.
+#elb_ssl_listeners
+Confere se o balanceador aceita apenas conexões criptografadas dos clientes.
+Em `HTTP` ou `TCP` sem criptografia, senhas e dados podem ser capturados.
+Use apenas `HTTPS` ou `SSL/TLS` e remova as entradas sem criptografia.
+#elb_ssl_listeners_use_acm_certificate
+Confere se o balanceador clássico usa certificados emitidos pela Amazon no ACM.
+Certificados importados não têm renovação automática e podem vencer, interrompendo o acesso.
+Use certificados emitidos pelo ACM e acompanhe a validade.
+#elbv2_alb_drop_invalid_header_fields_enabled
+Confere se o balanceador de aplicação descarta cabeçalhos HTTP inválidos.
+Cabeçalhos malformados podem ser usados para confundir servidores, roubar sessões ou burlar controles.
+Ative `routing.http.drop_invalid_header_fields.enabled` e valide as requisições também na aplicação.
+#elbv2_cross_zone_load_balancing_enabled
+Confere se os balanceadores de rede e de gateway distribuem o tráfego entre todas as zonas.
+Sem isso, uma zona pode ficar sobrecarregada enquanto outras têm folga.
+Ative `load_balancing.cross_zone.enabled` e mantenha capacidade em cada zona.
+#elbv2_deletion_protection
+Confere se o balanceador tem proteção contra exclusão.
+Um engano ou uma conta invadida pode removê-lo e tirar o serviço do ar.
+Ative `deletion_protection.enabled` em produção e limite quem pode desativá-la.
+#elbv2_desync_mitigation_mode
+Confere se o balanceador de aplicação se protege de requisições HTTP ambíguas. Também aceita o descarte de cabeçalhos inválidos como proteção alternativa.
+Essas requisições podem permitir roubo de sessão e ações indevidas.
+Use o modo `strictest` ou `defensive`, mantenha o descarte de cabeçalhos inválidos e teste antes.
+#elbv2_insecure_ssl_ciphers
+Confere se as entradas HTTPS do balanceador usam políticas fortes de TLS.
+Protocolos antigos podem facilitar a captura de senhas e a alteração de dados.
+Use uma política recomendada pela AWS, como `ELBSecurityPolicy-TLS13-1-2-2021-06`, e desative TLS 1.0 e 1.1.
+#elbv2_internet_facing
+Confere se o balanceador de aplicação público aceita conexões de qualquer endereço da internet.
+Se isso não for intencional, os sistemas atrás dele ficam expostos a ataques.
+Use um balanceador interno para sistemas privados. Nos públicos, use WAF, TLS e limite de requisições.
+#elbv2_is_in_multiple_az
+Confere se o balanceador usa pelo menos o número mínimo de zonas, por padrão duas.
+Com uma só zona, uma falha pode tirar o serviço do ar.
+Use duas ou mais zonas, com servidores saudáveis em cada uma, e teste a troca.
+#elbv2_listener_fips_tls_enabled
+Confere se as entradas HTTPS e TLS usam uma política FIPS, padrão de criptografia validado pelo governo dos EUA.
+Sem ela, o sistema pode não atender a exigências para dados federais ou regulados.
+Se essa exigência se aplica a você, use uma política como `ELBSecurityPolicy-TLS13-1-2-FIPS-2023-04`.
+#elbv2_listener_pqc_tls_enabled
+Confere se as entradas HTTPS e TLS usam criptografia preparada para computadores quânticos.
+Dados capturados hoje poderiam ser guardados e decifrados no futuro.
+Use uma política TLS com `PQ` no nome, da família `ELBSecurityPolicy-TLS13-*-PQ-2025-09`.
+#elbv2_listeners_underneath
+Confere se o balanceador tem pelo menos uma entrada (`listener`) para receber conexões.
+Sem ela, ninguém consegue acessar os sistemas por esse balanceador.
+Crie uma entrada, de preferência HTTPS na porta `443`, e abra só o necessário.
+#elbv2_logging_enabled
+Confere se o balanceador de aplicação guarda registros de acesso no S3.
+Sem eles, ataques e roubo de dados podem passar despercebidos.
+Ative os registros em um bucket criptografado, com acesso restrito, retenção e alertas.
+#elbv2_nlb_tls_termination_enabled
+Confere se o balanceador de rede tem pelo menos uma entrada `TLS`, que trata a criptografia nele mesmo.
+Sem isso, os dados podem circular sem proteção ou cada servidor pode usar regras diferentes.
+Crie entradas TLS com política atual e criptografe também até os servidores quando necessário.
+#elbv2_ssl_listeners
+Confere se o balanceador de aplicação usa só `HTTPS` ou redireciona todo `HTTP` para ele.
+Em `HTTP`, senhas e sessões podem ser capturadas.
+Redirecione todo `HTTP` para `HTTPS` e use certificados e políticas TLS atuais.
+#elbv2_waf_acl_attached
+Confere se o balanceador de aplicação está protegido pelo AWS WAF, que filtra ataques a sites.
+Sem ele, tentativas de invasão e robôs chegam direto à aplicação.
+Associe um WAF, use regras gerenciadas e limite de requisições, e acompanhe os registros.
+#emr_cluster_account_public_block_enabled
+Confere, em cada região, se a conta impede clusters EMR com regras de rede abertas para a internet, salvo portas permitidas.
+Sem o bloqueio, um cluster pode ser exposto por engano.
+Mantenha `BlockPublicSecurityGroupRules` ativo e reduza as exceções.
+#emr_cluster_master_nodes_no_public_ip
+Confere se as máquinas de clusters EMR têm IP público.
+Painéis e acessos administrativos podem ser atacados, com risco de roubo de dados.
+Use sub-redes privadas sem IP público e administre pelo Session Manager.
+#emr_cluster_publicly_accesible
+Confere se os grupos de segurança dos clusters EMR ativos aceitam conexões de qualquer endereço.
+Um invasor pode acessar serviços, copiar dados ou usar as máquinas para outros fins.
+Remova `0.0.0.0/0` e `::/0`, use rede privada e libere só origens confiáveis.
+#eventbridge_bus_cross_account_access
+Confere se um canal de eventos do EventBridge permite envio por outras contas.
+Eventos falsos podem disparar ações indevidas, gerar custos e afetar sistemas.
+Libere só contas específicas ou da sua organização e valide a origem dos eventos.
+#eventbridge_bus_exposed
+Confere se um canal de eventos do EventBridge está aberto a qualquer conta AWS.
+Qualquer pessoa pode enviar eventos ou mudar regras, disparando ações em seus sistemas.
+Remova `Principal: "*"` e libere só as contas necessárias.
+#eventbridge_global_endpoint_event_replication_enabled
+Confere se os endereços globais do EventBridge copiam eventos entre as duas regiões.
+Sem a cópia, eventos podem se perder ou atrasar quando uma região falha.
+Ative a replicação, mantenha as regras iguais nas duas regiões e teste a troca.
+#eventbridge_schema_registry_cross_account_access
+Confere se registros de esquemas do EventBridge, que descrevem o formato dos eventos, permitem acesso externo ou público.
+Pessoas de fora podem conhecer seus dados ou alterar esquemas e quebrar integrações.
+Remova acessos públicos e libere só contas confiáveis e ações necessárias.

@@ -1,0 +1,128 @@
+#cloudfront_distributions_s3_origin_access_control
+Confere se o CloudFront usa o controle de acesso à origem (OAC) em cada bucket S3 que serve de origem.
+Sem ele, os arquivos podem ser acessados direto no S3, fugindo do WAF, dos limites e dos registros.
+Ative o OAC, mantenha o bucket privado e permita acesso somente à distribuição correta.
+#cloudfront_distributions_s3_origin_non_existent_bucket
+Confere se os buckets S3 usados como origem do CloudFront realmente existem.
+Um invasor pode criar um bucket com o nome que falta e publicar conteúdo falso no seu site.
+Corrija ou apague referências antigas e aponte somente para buckets da empresa, com OAC e políticas restritas.
+#cloudfront_distributions_security_headers_enforced
+Confere se o CloudFront envia cabeçalhos que orientam o navegador a usar HTTPS e a bloquear alguns ataques.
+Sem eles, a página pode ser aberta sem criptografia, interpretada de forma errada ou exibida dentro de um site falso.
+Associe a política `Managed-SecurityHeadersPolicy` ou uma própria. Se outro sistema já envia os cabeçalhos, confirme as respostas e registre a exceção.
+#cloudfront_distributions_using_deprecated_ssl_protocols
+Confere se a conexão do CloudFront com a origem aceita versões antigas de criptografia (`SSLv3`, `TLSv1`, `TLSv1.1`).
+Essas versões têm falhas conhecidas que permitem ler ou alterar dados no caminho.
+Permita somente TLS 1.2 ou superior e confirme antes se o servidor de origem é compatível.
+#cloudfront_distributions_using_waf
+Confere se a distribuição do CloudFront está protegida pelo AWS WAF, o firewall de aplicações web.
+Sem ele, o site fica mais exposto a injeção de código, robôs e excesso de requisições.
+Associe uma `web ACL` com regras gerenciadas e limite de taxa. Teste regras novas em modo `count` antes de bloquear.
+#cloudtrail_agentcore_data_events_enabled
+Confere se o CloudTrail registra o uso dos recursos do Bedrock AgentCore, como agentes, memórias e gateways. Isso não vem ativo por padrão.
+Sem esse registro, não dá para saber quem usou um agente nem reconstruir uma sessão suspeita.
+Adicione um seletor avançado para cada tipo de recurso em uso. Estime o custo antes, pois a cobrança é por evento.
+#cloudtrail_bedrock_logging_enabled
+Confere se pelo menos uma trilha ativa do CloudTrail registra ações no Bedrock.
+Sem ela, mudanças em agentes, proteções e bases de conhecimento podem ficar invisíveis. As chamadas aos modelos precisam de um registro à parte.
+Ative os eventos de gerenciamento e complemente com o registro de chamadas de modelos ou eventos de dados do Bedrock.
+#cloudtrail_bucket_requires_mfa_delete
+Confere se o bucket que guarda os registros do CloudTrail exige segunda confirmação (MFA) para apagar versões.
+Sem isso, credenciais roubadas podem apagar registros e esconder um ataque.
+Ative `MFA Delete` e o versionamento no bucket. De preferência, guarde os registros em uma conta separada.
+#cloudtrail_cloudwatch_logging_enabled
+Confere se as trilhas do CloudTrail enviam eventos ao CloudWatch Logs e se houve entrega nas últimas 24 horas.
+Sem envio recente, ações perigosas podem demorar a ser percebidas.
+Integre todas as trilhas ao CloudWatch Logs e crie alertas para ações sensíveis.
+#cloudtrail_insights_exist
+Confere se as trilhas ativas do CloudTrail usam o Insights, que detecta volume ou erros fora do normal.
+Sem ele, uso indevido de credenciais ou automações descontroladas podem passar despercebidos.
+Ative `ApiCallRateInsight` e `ApiErrorRateInsight` e encaminhe os alertas à equipe responsável.
+#cloudtrail_kms_encryption_enabled
+Confere se os registros do CloudTrail são criptografados com uma chave KMS da empresa.
+Sem ela, a proteção depende só das permissões do bucket, e um erro pode expor o histórico da conta.
+Ative SSE-KMS com chave própria em cada trilha. Limite quem pode decifrar e separe quem administra a chave de quem lê os registros.
+#cloudtrail_log_file_validation_enabled
+Confere se o CloudTrail gera assinaturas que permitem descobrir se um arquivo de registro foi alterado.
+Sem essa validação, um invasor pode mudar ou apagar registros sem ser notado.
+Ative `LogFileValidationEnabled` em todas as trilhas e proteja também os arquivos de verificação.
+#cloudtrail_logs_s3_bucket_access_logging_enabled
+Confere se o bucket que guarda os registros do CloudTrail também registra quem o acessa.
+Sem isso, alguém pode ler, trocar ou apagar registros sem ser identificado.
+Ative o registro de acesso do S3 e grave-o em outro bucket, com acesso restrito. Buckets de outras contas precisam de revisão manual.
+#cloudtrail_logs_s3_bucket_is_not_publicly_accessible
+Confere se o bucket com os registros do CloudTrail está aberto ao público.
+Os registros mostram contas, funções e atividades, informação valiosa para planejar um ataque ou esconder rastros.
+Ative o `Block Public Access`, remova permissões públicas e permita a gravação somente ao CloudTrail.
+#cloudtrail_multi_region_enabled
+Confere se todas as regiões têm pelo menos uma trilha do CloudTrail ativa.
+Um invasor pode agir em uma região sem registro e não deixar rastros.
+Use uma trilha que cubra todas as regiões, inclusive as que você não usa, e centralize os registros.
+#cloudtrail_multi_region_enabled_logging_management_events
+Confere se o CloudTrail registra ações administrativas de leitura e escrita em todas as regiões.
+Sem isso, mudanças em acessos, rede e auditoria podem ocorrer sem rastros.
+Ative uma trilha para todas as regiões com eventos de leitura e escrita. Guarde os registros em uma conta separada e protegida.
+#cloudtrail_s3_dataevents_read_enabled
+Confere se o CloudTrail registra a leitura de arquivos em todos os buckets S3.
+Sem esse registro, dados podem ser copiados sem que se saiba quem fez isso.
+Ative eventos de dados de leitura (`ReadOnly` ou `All`) para todos os buckets. Avalie o custo, que varia com o volume.
+#cloudtrail_s3_dataevents_write_enabled
+Confere se o CloudTrail registra a gravação e a exclusão de arquivos em todos os buckets S3.
+Sem esse registro, alterações e exclusões ficam sem autor, o que dificulta investigar sequestro de dados ou erros.
+Ative eventos de dados de escrita para todos os buckets e crie alertas. Seletores avançados ajudam a controlar o custo.
+#cloudtrail_threat_detection_enumeration
+Procura, nos registros recentes, identidades que consultaram muitos tipos de recursos em pouco tempo.
+Esse comportamento pode ser um invasor com credenciais válidas mapeando o ambiente.
+Investigue a identidade. Limite permissões de consulta, exija MFA e crie alertas para picos de leitura.
+#cloudtrail_threat_detection_llm_jacking
+Procura, nos registros recentes, identidades com uso suspeito de modelos de IA do Bedrock.
+Pode ser roubo de credenciais para usar ou revender acesso aos modelos, com custo alto e exposição de dados.
+Investigue e troque as credenciais. Limite quem pode chamar modelos e defina orçamentos, cotas e alertas.
+#cloudtrail_threat_detection_privilege_escalation
+Procura, nos registros recentes, identidades com muitas ações ligadas ao aumento de permissões, como `PassRole` e `CreateAccessKey`.
+Um invasor pode estar tentando obter mais poder para acessar dados e desligar registros.
+Investigue a identidade. Restrinja essas ações, use limites de permissão e exija MFA e aprovação para mudanças de acesso.
+#cloudwatch_alarm_actions_alarm_state_configured
+Confere se cada alarme do CloudWatch tem uma ação definida para quando dispara.
+Sem ação, o problema acontece e ninguém é avisado.
+Associe pelo menos uma ação, como um aviso por SNS ou uma correção automática, e teste-a com frequência.
+#cloudwatch_alarm_actions_enabled
+Confere se as ações dos alarmes do CloudWatch estão ligadas.
+Com as ações desligadas, o alarme muda de estado, mas não avisa nem corrige nada.
+Ative `actions_enabled` nos alarmes importantes e teste os avisos regularmente.
+#cloudwatch_changes_to_network_acls_alarm_configured
+Confere se há um alarme para mudanças nas listas de controle de acesso da rede (NACL).
+Sem aviso, alguém pode abrir caminhos indevidos ou bloquear a comunicação sem ser notado.
+Crie um filtro no CloudWatch Logs para esses eventos do CloudTrail e um alarme que avise a equipe.
+#cloudwatch_changes_to_network_gateways_alarm_configured
+Confere se há um alarme para criação, exclusão ou mudança de gateways de rede.
+Uma mudança pode expor redes privadas à internet ou interromper a conexão.
+Crie um filtro e um alarme para esses eventos e restrinja quem pode alterar gateways.
+#cloudwatch_changes_to_network_route_tables_alarm_configured
+Confere se há um alarme para mudanças nas tabelas de rotas da rede.
+Uma rota alterada pode desviar dados, fugir de inspeções ou derrubar serviços.
+Crie um filtro e um alarme para esses eventos e exija aprovação para mudar rotas.
+#cloudwatch_changes_to_vpcs_alarm_configured
+Confere se há um alarme para criação, exclusão ou alteração de redes VPC.
+Mudanças sem aviso podem conectar redes que deveriam ficar separadas ou causar interrupções.
+Crie um filtro e um alarme para esses eventos e restrinja quem pode alterar redes.
+#cloudwatch_cross_account_sharing_disabled
+Confere se o CloudWatch compartilha métricas, painéis e alarmes com outras contas AWS.
+Quem recebe esse acesso pode conhecer seu ambiente e descobrir falhas no monitoramento.
+Desative o compartilhamento se não for necessário. Se for, libere somente leitura para contas específicas.
+#cloudwatch_log_group_agentcore_data_protection_policy_enabled
+Confere se os registros dos agentes do Bedrock AgentCore ocultam dados sensíveis automaticamente.
+Agentes gravam perguntas e contexto. Sem a proteção, dados pessoais e senhas ficam visíveis a quem lê os registros.
+Associe uma política de proteção de dados a cada grupo de logs, ou a toda a conta, e limite a permissão `logs:Unmask`.
+#cloudwatch_log_group_data_protection_policy_configured
+Confere se os grupos de logs do CloudWatch têm uma política que identifica e oculta dados sensíveis.
+Sem ela, dados pessoais e senhas gravados por engano ficam visíveis a quem pode ler os registros.
+Crie uma política de proteção de dados para os grupos sensíveis ou para toda a conta.
+#cloudwatch_log_group_kms_encryption_enabled
+Confere se os grupos de logs do CloudWatch usam uma chave KMS da empresa.
+Os logs já são criptografados pela AWS, mas sem chave própria a empresa tem menos controle, auditoria e capacidade de bloqueio.
+Associe uma chave KMS própria a cada grupo, limite quem pode decifrar e ative a troca da chave.
+#cloudwatch_log_group_no_secrets_in_logs
+Procura senhas, chaves e tokens gravados nos logs do CloudWatch.
+Quem lê os registros pode usar esses segredos para acessar sistemas e dados.
+Ajuste a aplicação para não gravar segredos, troque os que vazaram e use políticas que ocultem dados sensíveis.

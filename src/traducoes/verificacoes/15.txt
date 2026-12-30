@@ -1,0 +1,140 @@
+#networkfirewall_deletion_protection
+Confere se o Network Firewall tem proteção contra exclusão.
+Se for apagado, o tráfego pode ficar sem inspeção e sistemas podem parar.
+Defina `DeleteProtection=true` e limite quem pode mudar o firewall.
+#networkfirewall_in_all_vpc
+Confere se cada rede virtual (VPC) tem um AWS Network Firewall associado.
+Sem inspeção, roubo de dados e programas maliciosos podem passar despercebidos.
+Use um firewall em cada rede ou centralize a inspeção. Nesse segundo caso, avalie o resultado com cuidado, pois a verificação olha cada VPC.
+#networkfirewall_logging_enabled
+Confere se o Network Firewall guarda pelo menos um tipo de registro: `FLOW`, `ALERT` ou `TLS`.
+Sem registros, fica difícil descobrir e investigar ataques.
+Ative os registros, guarde-os em local protegido e crie alertas.
+#networkfirewall_multi_az
+Confere se o Network Firewall funciona em mais de uma zona de disponibilidade.
+Com uma só zona, uma falha pode parar o tráfego ou deixá-lo sem inspeção.
+Use pelo menos duas zonas e teste a troca.
+#networkfirewall_policy_default_action_fragmented_packets
+Confere se o firewall bloqueia ou inspeciona pacotes UDP fragmentados que não se encaixam em nenhuma regra.
+Se passarem direto, podem ser usados para escapar da proteção.
+Defina `StatelessFragmentDefaultActions` como `aws:drop` ou `aws:forward_to_sfe`.
+#networkfirewall_policy_default_action_full_packets
+Confere se o firewall bloqueia ou inspeciona pacotes completos que não se encaixam em nenhuma regra.
+Se passarem direto, ataques e roubo de dados podem escapar da análise.
+Defina a ação padrão como `aws:drop` ou `aws:forward_to_sfe` e libere só o necessário.
+#networkfirewall_policy_rule_group_associated
+Confere se a política do firewall tem pelo menos um grupo de regras.
+Sem regras, o tráfego não recebe uma inspeção útil.
+Associe grupos gerenciados pela AWS e regras próprias, teste e revise com frequência.
+#oam_sink_not_publicly_accessible
+Confere se a conta que reúne dados de monitoramento aceita conexões de qualquer conta AWS.
+Alguém de fora pode enviar dados falsos, confundir alertas e gerar custos.
+Permita só as contas necessárias ou limite à organização com `aws:PrincipalOrgID`.
+#opensearch_service_domains_access_control_enabled
+Confere se o OpenSearch, serviço de busca e análise, controla o acesso por índice, documento e campo.
+Sem isso, usuários podem ver ou alterar mais dados que o necessário.
+Ative o controle detalhado e defina perfis com permissões mínimas.
+#opensearch_service_domains_audit_logging_enabled
+Confere se o OpenSearch guarda registros de auditoria.
+Sem eles, acessos indevidos e mudanças ficam sem responsável conhecido.
+Ative `AUDIT_LOGS`, proteja os registros e crie alertas.
+#opensearch_service_domains_cloudwatch_logging_enabled
+Confere se o OpenSearch registra buscas e gravações lentas no CloudWatch.
+Sem isso, sobrecarga e falhas são mais difíceis de encontrar.
+Ative `SEARCH_SLOW_LOGS` e `INDEX_SLOW_LOGS`, com limites e alertas adequados.
+#opensearch_service_domains_encryption_at_rest_enabled
+Confere se o OpenSearch criptografa índices e cópias guardadas.
+Sem isso, quem obtiver o armazenamento pode ler os dados.
+Ative a criptografia KMS, de preferência com chave da empresa.
+#opensearch_service_domains_fault_tolerant_data_nodes
+Confere se o OpenSearch tem pelo menos 3 servidores de dados distribuídos entre zonas.
+Sem isso, uma falha pode parar buscas e gravações.
+Use 3 ou mais servidores, ative `zone_awareness_enabled` e mantenha cópias dos índices.
+#opensearch_service_domains_fault_tolerant_master_nodes
+Confere se o OpenSearch tem pelo menos 3 servidores dedicados à coordenação.
+Com menos, o cluster pode parar quando um deles falha.
+Use 3 ou outro número ímpar maior, distribuídos entre zonas.
+#opensearch_service_domains_https_communications_enforced
+Confere se o OpenSearch exige HTTPS em todas as conexões.
+Em HTTP, senhas e resultados podem ser capturados ou alterados.
+Ative `Require HTTPS for all traffic` e use TLS 1.2 ou superior.
+#opensearch_service_domains_internal_user_database_enabled
+Confere se o OpenSearch usa um cadastro interno de usuários e senhas.
+Esse cadastro fica fora do controle central, sem os mesmos cuidados de MFA e desligamento.
+Prefira login pelo IAM, SAML ou Cognito e desative a base interna.
+#opensearch_service_domains_node_to_node_encryption_enabled
+Confere se os servidores do OpenSearch se comunicam entre si com criptografia.
+Sem isso, dados e senhas podem ser capturados na rede.
+Defina `node_to_node_encryption: true`. Teste antes, pois não é simples desfazer essa opção.
+#opensearch_service_domains_not_publicly_accessible
+Confere se o OpenSearch permite acesso público.
+Qualquer pessoa pode ler, alterar ou apagar dados.
+Coloque-o em uma rede privada, remova `Principal:"*"` e exija autenticação.
+#opensearch_service_domains_updated_to_the_latest_service_software_version
+Confere se há atualizações pendentes da plataforma do OpenSearch.
+Falhas conhecidas podem ficar abertas, e atualizações obrigatórias ignoradas podem levar ao isolamento do serviço.
+Aplique as atualizações fora do horário de pico ou ative a atualização automática.
+#opensearch_service_domains_use_cognito_authentication_for_kibana
+Confere se os painéis do OpenSearch usam Cognito ou SAML para o login.
+Sem isso, podem depender de senhas compartilhadas ou regras fracas.
+Ative um dos dois, exija MFA e limite o que cada perfil pode fazer.
+#organizations_account_part_of_organizations
+Confere se a conta faz parte de uma organização ativa no AWS Organizations.
+Contas soltas ficam sem regras centrais e são mais difíceis de proteger.
+Inclua a conta na organização e aplique políticas, registros e cobrança centralizados.
+#organizations_delegated_administrators
+Compara os administradores delegados da organização com uma lista de contas confiáveis.
+Um administrador não aprovado pode afetar a segurança de muitas contas.
+Mantenha uma lista aprovada, remova delegações desnecessárias e exija MFA.
+#organizations_opt_out_ai_services_policy
+Confere se a organização proíbe que serviços de IA da AWS usem seus dados para melhorar modelos e impede exceções nas contas.
+Sem isso, conteúdos da empresa podem ser guardados e reutilizados.
+Defina a política como `optOut` no nível mais alto e bloqueie mudanças com `@@none`.
+#organizations_scp_check_deny_regions
+Confere se a organização só permite o uso das regiões aprovadas.
+Recursos em outros lugares podem escapar do monitoramento, das regras de dados e do orçamento.
+Use políticas SCP com `aws:RequestedRegion` e crie exceções para serviços globais necessários.
+#organizations_security_services_delegated_admin_not_management_account
+Confere se os serviços de segurança são administrados por uma conta dedicada, e não pela conta principal da organização.
+Se a conta principal for invadida, o atacante pode desligar proteções e alertas de uma vez.
+Defina uma conta de segurança como administradora delegada de cada serviço.
+#organizations_tags_policies_enabled_and_attached
+Confere se existem políticas de etiquetas e se elas estão aplicadas a contas ou unidades.
+Etiquetas inconsistentes prejudicam controle de acesso, custos e automações.
+Defina etiquetas obrigatórias, comece só avaliando e depois passe a exigir.
+#rds_cluster_backtrack_enabled
+Confere se o Aurora MySQL permite voltar rapidamente a um momento anterior, recurso chamado Backtrack.
+Sem isso, desfazer um erro pode exigir uma restauração mais demorada.
+Ative o recurso com uma janela adequada e mantenha também os backups. Um cluster existente pode precisar ser clonado.
+#rds_cluster_copy_tags_to_snapshots
+Confere se os clusters RDS copiam suas etiquetas para as cópias do banco.
+Cópias sem etiqueta podem escapar das regras de acesso, retenção e custo.
+Ative `CopyTagsToSnapshot` e padronize as etiquetas.
+#rds_cluster_critical_event_subscription
+Confere se há avisos para eventos de manutenção e falha dos clusters RDS.
+Sem avisos, a equipe pode demorar a reagir a uma parada.
+Assine os eventos `maintenance` e `failure`, envie a um canal monitorado e teste.
+#rds_cluster_default_admin
+Confere se o cluster RDS usa um nome de administrador padrão, como `admin` ou `postgres`.
+Um nome conhecido facilita tentativas de descobrir a senha.
+Use um nome próprio, contas separadas para aplicativos e senhas em um cofre.
+#rds_cluster_deletion_protection
+Confere se o cluster RDS tem proteção contra exclusão.
+Um engano ou uma conta invadida pode apagar o banco.
+Defina `deletion_protection=true` nos bancos importantes e mantenha backups testados.
+#rds_cluster_iam_authentication_enabled
+Confere se clusters RDS compatíveis permitem login pelo IAM, com credenciais temporárias.
+Senhas fixas podem vazar e funcionar por muito tempo.
+Ative a autenticação IAM, exija TLS e dê acesso só a quem precisa.
+#rds_cluster_integration_cloudwatch_logs
+Confere se clusters Aurora, MySQL e PostgreSQL enviam registros ao CloudWatch.
+Sem eles, ataques e uso indevido são mais difíceis de investigar.
+Envie os tipos de registro adequados, defina retenção e crie alertas.
+#rds_cluster_minor_version_upgrade_enabled
+Confere se clusters RDS em várias zonas recebem atualizações menores automaticamente.
+Sem elas, falhas conhecidas podem continuar abertas.
+Ative `auto_minor_version_upgrade`, defina uma janela de manutenção e teste antes.
+#rds_cluster_multi_az
+Confere se o cluster RDS funciona em mais de uma zona de disponibilidade.
+Com uma só zona, uma falha pode parar o banco.
+Ative Multi-AZ em produção e teste a troca automática.

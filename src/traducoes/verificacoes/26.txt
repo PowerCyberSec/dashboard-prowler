@@ -1,0 +1,68 @@
+#storage_key_rotation_90_days
+Confere se contas de armazenamento do Azure definem prazo de até 90 dias para a troca das chaves de acesso.
+Uma chave antiga vazada pode dar acesso aos dados por muito tempo.
+Defina o prazo, automatize a troca e prefira login pelo Entra ID.
+#storage_secure_transfer_required_is_enabled
+Confere se contas de armazenamento do Azure aceitam só HTTPS.
+Em HTTP, dados e links de acesso podem ser capturados.
+Ative `enableHttpsTrafficOnly` e atualize os aplicativos que ainda usam HTTP.
+#storage_smb_channel_encryption_with_secure_algorithm
+Confere se compartilhamentos de arquivos do Azure aceitam a criptografia recomendada `AES-256-GCM`.
+Proteção fraca pode permitir a leitura ou alteração dos arquivos no caminho.
+Permita só `AES-256-GCM`, teste os clientes e use conexão privada.
+#storage_smb_protocol_version_is_latest
+Confere se compartilhamentos de arquivos do Azure aceitam só a versão mais recente do protocolo SMB.
+Versões antigas têm proteção mais fraca.
+Permita só `SMB 3.1.1` depois de verificar se os clientes são compatíveis.
+#vm_backup_enabled
+Confere se as máquinas virtuais do Azure têm backup configurado.
+Sem ele, exclusão, falha ou sequestro de dados pode causar perda definitiva.
+Inclua todas as máquinas importantes no Azure Backup, defina retenção e teste a restauração.
+#vm_desired_sku_size
+Confere se os tamanhos das máquinas virtuais estão na lista aprovada pela empresa.
+Tamanhos fora do padrão podem gerar custos altos ou indicar uso indevido.
+Defina a lista em `desired_vm_sku_sizes`, bloqueie os demais e crie um processo de exceção.
+#vm_emerging_threat_image
+Confere se máquinas virtuais do Azure usam imagens ligadas a vulnerabilidades recentes. As assinaturas de ameaças precisam ser informadas na execução.
+Se o serviço estiver exposto à internet, um invasor pode tomar a máquina.
+Feche primeiro a porta exposta, depois atualize ou substitua a máquina e investigue sinais de invasão.
+#vm_ensure_attached_disks_encrypted_with_cmk
+Confere se os discos em uso nas máquinas virtuais usam uma chave de criptografia da própria empresa.
+Com a chave da Microsoft, há menos controle sobre troca e bloqueio.
+Configure uma chave no Key Vault, limite o acesso e aplique-a aos discos.
+#vm_ensure_unattached_disks_encrypted_with_cmk
+Confere se discos do Azure sem máquina associada usam uma chave de criptografia da própria empresa.
+Um disco esquecido pode ser conectado a outra máquina e ter os dados lidos.
+Apague os que não são necessários e proteja os demais com chave própria.
+#vm_ensure_using_approved_images
+Confere se as máquinas virtuais usam uma imagem personalizada da empresa. Imagens da loja ou de galeria são apontadas, mesmo que sejam conhecidas.
+Uma imagem sem avaliação pode ter falhas ou programas maliciosos.
+Mantenha imagens aprovadas e atualizadas, limite quem pode publicá-las e documente exceções.
+#vm_ensure_using_managed_disks
+Confere se as máquinas virtuais usam discos gerenciados pelo Azure.
+Discos antigos são menos seguros. A Microsoft marcou o fim do suporte para 31/03/2026, e essas máquinas podem parar.
+Migre para discos gerenciados, confirme o funcionamento e depois apague os arquivos antigos.
+#vm_jit_access_enabled
+Confere se as máquinas virtuais liberam portas de administração só por tempo limitado e com pedido (acesso JIT).
+Portas sempre abertas facilitam tentativas de senha e invasão.
+Ative o JIT, limite IPs e tempo ou use acesso privado, como Azure Bastion.
+#vm_linux_enforce_ssh_authentication
+Confere se máquinas Linux do Azure recusam senhas no SSH e exigem chaves.
+Com senha, um invasor pode tentar adivinhá-la até entrar.
+Garanta o acesso por chave e defina `disablePasswordAuthentication` como `true`.
+#vm_scaleset_associated_with_load_balancer
+Confere se conjuntos de máquinas do Azure estão ligados a um balanceador de carga.
+Sem ele, uma máquina pode ficar sobrecarregada ou receber tráfego mesmo com defeito.
+Associe a um balanceador `Standard`, com verificação de saúde e máquinas em mais de uma zona.
+#vm_scaleset_not_empty
+Confere se há conjuntos de máquinas do Azure sem nenhuma máquina.
+Um conjunto esquecido pode voltar a criar máquinas com imagem antiga.
+Apague os que não são necessários. Se precisar manter, registre dono, motivo e data de revisão.
+#vm_sufficient_daily_backup_retention_period
+Confere se os backups diários das máquinas virtuais são guardados pelo tempo mínimo definido.
+Com pouco tempo, pode não haver cópia boa após um ataque ou erro.
+Ajuste a retenção à necessidade do negócio, proteja as cópias contra exclusão e teste a restauração.
+#vm_trusted_launch_enabled
+Confere se as máquinas virtuais usam inicialização confiável, com Secure Boot e vTPM.
+Sem isso, um programa malicioso pode se esconder antes de o sistema iniciar.
+Ative os dois recursos em máquinas compatíveis de segunda geração e teste antes.

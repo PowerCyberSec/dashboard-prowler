@@ -1,0 +1,140 @@
+#cognito_user_pool_client_token_revocation_enabled
+Confere se os aplicativos do Cognito podem cancelar credenciais temporárias (tokens) ao encerrar uma sessão.
+Sem isso, um token roubado continua funcionando até vencer, mesmo depois da saída do usuário.
+Ative `EnableTokenRevocation` em todos os aplicativos e use tokens de curta duração.
+#cognito_user_pool_deletion_protection_enabled
+Confere se os grupos de usuários do Cognito têm proteção contra exclusão.
+Uma única ação pode apagar todos os usuários e impedir o login nos sistemas.
+Ative a proteção (`ACTIVE`) em produção e restrinja quem pode desligá-la.
+#cognito_user_pool_mfa_enabled
+Confere se o Cognito exige uma segunda confirmação (MFA) no login.
+Só com senha, golpes e senhas vazadas permitem tomar a conta de um usuário.
+Exija MFA e prefira aplicativo autenticador ou chave de segurança em vez de SMS.
+#cognito_user_pool_password_policy_lowercase
+Confere se as senhas do Cognito precisam ter letra minúscula.
+Regras fracas facilitam descobrir senhas e tomar contas.
+Defina `require_lowercase: true`, exija senhas longas e combine com MFA e limite de tentativas.
+#cognito_user_pool_password_policy_minimum_length_14
+Confere se as senhas do Cognito precisam ter pelo menos 14 caracteres.
+Senhas curtas são mais fáceis de adivinhar.
+Defina o tamanho mínimo como 14, incentive frases longas e bloqueie senhas comuns.
+#cognito_user_pool_password_policy_number
+Confere se as senhas do Cognito precisam ter pelo menos um número.
+Regras fracas facilitam descobrir senhas e tomar contas.
+Defina `RequireNumbers=true`, exija senhas longas e combine com MFA e limite de tentativas.
+#cognito_user_pool_password_policy_symbol
+Confere se as senhas do Cognito precisam ter pelo menos um símbolo.
+Regras fracas facilitam descobrir senhas e tomar contas.
+Defina `require_symbols=true`, exija senhas longas e combine com MFA e limite de tentativas.
+#cognito_user_pool_password_policy_uppercase
+Confere se as senhas do Cognito precisam ter letra maiúscula.
+Regras fracas facilitam descobrir senhas e tomar contas.
+Defina `require_uppercase` como verdadeiro, exija senhas longas e combine com MFA e limite de tentativas.
+#cognito_user_pool_self_registration_disabled
+Confere se qualquer pessoa pode criar a própria conta no Cognito ou se só administradores podem.
+Com cadastro aberto, desconhecidos podem obter acesso autenticado, ver dados e gerar custos.
+Defina `AllowAdminCreateUserOnly=true`. Se precisar de cadastro aberto, exija verificação, MFA e proteção contra robôs.
+#cognito_user_pool_temporary_password_expiration
+Confere se as senhas temporárias do Cognito vencem em até 7 dias.
+Quem encontrar uma senha temporária antiga pode fazer o primeiro acesso e tomar a conta.
+Defina 7 dias ou menos, exija a troca no primeiro acesso e envie a senha por um canal seguro.
+#cognito_user_pool_waf_acl_attached
+Confere se o Cognito está protegido pelo AWS WAF, o firewall de aplicações web.
+Sem ele, a tela de login fica mais exposta a robôs e tentativas de senha em massa.
+Associe uma `web ACL` ao grupo de usuários, com limite de taxa e regras contra robôs.
+#config_delegated_admin_and_org_aggregator_all_regions
+Confere se o AWS Config reúne dados de toda a organização e de todas as regiões, com um administrador delegado.
+Sem essa visão central, mudanças indevidas podem ficar escondidas em alguma conta.
+Registre um administrador delegado e crie um agregador da organização que cubra todas as regiões.
+#config_recorder_all_regions_enabled
+Confere se o AWS Config está ativo e funcionando em todas as regiões.
+Mudanças feitas em uma região sem registro não ficam no histórico.
+Ative o AWS Config em todas as regiões e monitore se a gravação continua saudável.
+#config_recorder_using_aws_service_role
+Confere se o AWS Config usa a função de acesso oficial `AWSServiceRoleForConfig`.
+Uma função própria pode ter permissões erradas, interromper o registro ou dar poder demais.
+Use a função oficial em todos os gravadores e limite quem pode alterá-los.
+#datapipeline_pipeline_no_secrets_in_definition
+Procura senhas, chaves e tokens nas definições do AWS Data Pipeline.
+Quem pode ler a definição consegue ver os segredos e acessar bancos e outros sistemas.
+Guarde os segredos no Secrets Manager ou no Parameter Store e consulte-os durante a execução.
+#datasync_task_logging_enabled
+Confere se as tarefas do AWS DataSync enviam registros ao CloudWatch Logs.
+Sem registros, transferências incompletas ou exclusões inesperadas podem passar despercebidas.
+Associe um grupo de logs a cada tarefa, com nível `BASIC` ou `TRANSFER`, retenção e alertas.
+#directconnect_connection_redundancy
+Confere se há mais de uma conexão do Direct Connect, em pelo menos dois locais diferentes por região.
+Uma falha em equipamento, cabo ou prédio pode cortar a ligação privada entre a empresa e a AWS.
+Contrate duas conexões em locais e provedores distintos e teste a troca automática. Uma VPN pode servir de reserva.
+#directconnect_virtual_interface_redundancy
+Confere se os gateways do Direct Connect têm várias interfaces, distribuídas em mais de uma conexão.
+Com tudo em uma só conexão, uma única falha interrompe a comunicação com a AWS.
+Use pelo menos duas interfaces em conexões e locais diferentes e teste a troca.
+#directoryservice_directory_log_forwarding_enabled
+Confere se o AWS Directory Service envia os eventos de segurança ao CloudWatch Logs.
+Sem esse envio, logins suspeitos e mudanças de permissões demoram a ser percebidos.
+Ative o encaminhamento, proteja o grupo de logs e crie alertas para eventos de alto risco.
+#directoryservice_directory_monitor_notifications
+Confere se o AWS Directory Service avisa por SNS quando o estado do diretório muda.
+Sem aviso, uma falha pode impedir logins antes que a equipe perceba.
+Associe um tópico SNS ao diretório e inscreva os canais da equipe de operação.
+#directoryservice_directory_snapshots_limit
+Confere se o diretório está perto do limite de cópias manuais permitido.
+Sem espaço para novas cópias, não há um ponto seguro de retorno antes de uma mudança ou após uma falha.
+Apague cópias antigas depois de validar a restauração e crie um alerta para o limite.
+#directoryservice_ldap_certificate_expiration
+Confere se o certificado LDAPS do diretório vence em até 90 dias.
+Um certificado vencido pode impedir logins. Se o sistema passar a usar conexão sem criptografia, senhas podem ser lidas.
+Renove o certificado com antecedência, automatize o processo e impeça conexões LDAP sem criptografia.
+#directoryservice_radius_server_security_protocol
+Confere se o diretório usa o protocolo `MS-CHAPv2` na integração com o servidor de MFA (RADIUS).
+Protocolos mais fracos, como `PAP`, podem expor senhas ou permitir que sejam descobertas.
+Use somente `MS-CHAPv2`, um segredo forte e acesso de rede restrito ao servidor.
+#directoryservice_supported_mfa_radius_enabled
+Confere se o AWS Directory Service exige segunda confirmação (MFA) por RADIUS.
+Sem MFA, uma senha roubada basta para entrar nos serviços ligados ao diretório.
+Ative o MFA por RADIUS para todos os acessos, proteja o servidor e troque o segredo periodicamente.
+#dlm_ebs_snapshot_lifecycle_policy_exists
+Confere se há regras automáticas para criar, manter e apagar cópias dos discos EBS.
+Sem automação, as cópias ficam irregulares, podem faltar na hora da recuperação ou se acumular e custar mais.
+Crie políticas no Data Lifecycle Manager com frequência e retenção. Se possível, copie para outra região ou conta.
+#dms_endpoint_mongodb_authentication_enabled
+Confere se as conexões do DMS com MongoDB exigem autenticação.
+Sem senha, alguém pode ler ou alterar os dados durante a migração.
+Defina `AuthType` como `password`, com `scram_sha_1`, guarde a senha em um cofre e use TLS.
+#dms_endpoint_neptune_iam_authorization_enabled
+Confere se as conexões do DMS com o Neptune usam autorização do IAM.
+Sem ela, componentes da migração podem ler ou alterar dados com permissões amplas demais.
+Defina `IamAuthEnabled=true` e use uma função com o mínimo de permissões.
+#dms_endpoint_redis_in_transit_encryption_enabled
+Confere se as conexões do DMS com Redis usam criptografia TLS.
+Sem ela, dados e credenciais podem ser lidos ou alterados no caminho.
+Ative TLS (`ssl-encryption`), valide o certificado do servidor e prefira rede privada.
+#dms_endpoint_ssl_enabled
+Confere se as conexões do DMS com os bancos usam SSL/TLS.
+Sem criptografia, senhas e dados podem ser lidos ou alterados durante a migração.
+Use pelo menos `require`. Prefira `verify-ca` ou `verify-full`, que também confirmam a identidade do servidor.
+#dms_instance_minor_version_upgrade_enabled
+Confere se o DMS recebe atualizações menores automaticamente.
+Sem elas, a instância pode ficar com falhas de segurança já corrigidas pela AWS.
+Ative `auto_minor_version_upgrade` e defina uma janela de manutenção adequada.
+#dms_instance_multi_az_enabled
+Confere se a instância do DMS tem uma reserva em outra zona de disponibilidade.
+Sem reserva, uma falha ou manutenção pode parar a migração.
+Ative `multi_az` em migrações de produção ou com prazo crítico e teste a troca.
+#dms_instance_no_public_access
+Confere se a instância do DMS pode ser acessada por qualquer endereço da internet.
+Uma instância exposta coloca em risco credenciais, dados e a própria migração.
+Desative `PubliclyAccessible`, use sub-redes privadas e remova regras abertas para `0.0.0.0/0`.
+#dms_replication_task_source_logging_enabled
+Confere se as tarefas do DMS registram a leitura da origem com o nível mínimo de detalhe.
+Sem isso, erros e paradas podem causar diferenças nos dados sem que ninguém perceba.
+Ative `SOURCE_CAPTURE` e `SOURCE_UNLOAD` em `LOGGER_SEVERITY_DEFAULT` ou superior e crie alertas.
+#dms_replication_task_target_logging_enabled
+Confere se as tarefas do DMS registram a gravação no destino com o nível mínimo de detalhe.
+Sem isso, cargas incompletas e falhas podem passar despercebidas.
+Ative `TARGET_APPLY` e `TARGET_LOAD` em `LOGGER_SEVERITY_DEFAULT` ou superior e valide os dados.
+#documentdb_cluster_backup_enabled
+Confere se o DocumentDB faz backups automáticos e os guarda pelo prazo mínimo, por padrão 7 dias.
+Sem backup suficiente, uma exclusão ou ataque pode causar perda definitiva de dados.
+Ative os backups com retenção de 7 a 35 dias, conforme a necessidade, e teste a restauração.

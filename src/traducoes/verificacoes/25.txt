@@ -1,0 +1,140 @@
+#postgresql_flexible_server_high_availability_enabled
+Confere se o PostgreSQL no Azure tem um servidor reserva que assume em caso de falha.
+Sem ele, o banco pode ficar parado até a recuperação.
+Ative a alta disponibilidade em produção, de preferência em outra zona. Confira se o plano contratado permite.
+#postgresql_flexible_server_log_checkpoints_on
+Confere se o PostgreSQL no Azure registra os momentos em que grava dados pendentes no disco.
+Sem isso, lentidão e problemas de recuperação são mais difíceis de investigar.
+Defina `log_checkpoints=on`, guarde os registros em local protegido e crie alertas.
+#postgresql_flexible_server_log_connections_on
+Confere se o PostgreSQL no Azure registra tentativas de conexão.
+Sem isso, ataques de senha podem passar despercebidos.
+Defina `log_connections` como `ON`, guarde os registros e crie alertas.
+#postgresql_flexible_server_log_disconnections_on
+Confere se o PostgreSQL no Azure registra o fim e a duração de cada conexão.
+Sem isso, é difícil reconstruir o que um usuário ou invasor fez.
+Ative `log_disconnections` junto com `log_connections` e guarde os registros.
+#postgresql_flexible_server_log_retention_days_greater_3
+Confere se o PostgreSQL no Azure guarda registros por 4 a 7 dias.
+Pouco tempo dificulta investigações, e registros guardados por muito tempo no servidor podem expor dados.
+Defina `log_retention_days` entre 4 e 7. Se precisar de mais histórico, envie a outro local protegido.
+#postgresql_flexible_server_public_network_access_disabled
+Confere se o PostgreSQL no Azure bloqueia o acesso pela internet pública.
+Uma senha vazada ou regra errada pode permitir acesso ao banco.
+Prepare a conexão privada dos aplicativos e depois desative o acesso público.
+#recovery_vault_backup_policy_retention_adequate
+Confere se os backups diários do Azure são guardados por pelo menos 30 dias.
+Com menos tempo, pode não haver cópia boa quando um ataque é descoberto tarde.
+Defina 30 dias ou mais, considere 90 em produção e proteja as cópias contra exclusão.
+#recovery_vault_has_protected_items
+Confere se cada cofre de backup do Azure protege pelo menos um recurso.
+Um cofre vazio pode dar a falsa impressão de que há backup.
+Inclua os recursos críticos ou apague o cofre sem uso, depois de confirmar.
+#sqlserver_auditing_enabled
+Confere se o Azure SQL guarda registros de auditoria.
+Sem eles, acessos e mudanças indevidas são difíceis de descobrir.
+Ative a auditoria no servidor, envie a um local protegido e crie alertas.
+#sqlserver_auditing_retention_90_days
+Confere se a auditoria do Azure SQL está ativa e guarda registros por mais de 90 dias.
+Com pouco histórico, uma invasão antiga pode ficar sem explicação.
+Defina mais de 90 dias, conforme as regras da empresa, e proteja os registros.
+#sqlserver_azuread_administrator_enabled
+Confere se o Azure SQL tem um administrador do Entra ID.
+Sem ele, o banco depende de senhas locais, sem MFA e controle central.
+Defina um grupo do Entra ID como administrador, exija MFA e use identidades gerenciadas nos serviços.
+#sqlserver_microsoft_defender_enabled
+Confere se o Microsoft Defender protege cada servidor Azure SQL.
+Sem ele, logins estranhos e consultas maliciosas podem passar despercebidos.
+Ative o Defender for SQL, avalie o custo e acompanhe os alertas.
+#sqlserver_recommended_minimal_tls_version
+Confere se o Azure SQL exige uma versão recomendada de TLS, como 1.2 ou 1.3.
+Versões antigas podem expor senhas e consultas.
+Defina o mínimo como 1.2 ou superior e atualize os aplicativos antes.
+#sqlserver_tde_encrypted_with_cmk
+Confere se os bancos Azure SQL são criptografados com uma chave da própria empresa.
+Sem ela, há menos controle sobre troca e bloqueio da chave.
+Use uma chave no Key Vault, proteja-a contra exclusão e mantenha a criptografia ativa em todos os bancos.
+#sqlserver_tde_encryption_enabled
+Confere se os bancos Azure SQL criptografam arquivos, backups e registros guardados.
+Sem isso, uma cópia vazada pode ser lida diretamente.
+Ative o TDE em todos os bancos de usuários.
+#sqlserver_unrestricted_inbound_access
+Confere se o firewall do Azure SQL aceita toda a internet.
+Qualquer pessoa pode tentar descobrir senhas ou explorar falhas.
+Remova a regra de `0.0.0.0` a `255.255.255.255` e use conexão privada ou endereços específicos.
+#sqlserver_va_emails_notifications_admins_enabled
+Confere se os resultados da avaliação de falhas do Azure SQL são enviados por e-mail aos administradores e donos.
+Sem aviso, problemas podem ficar abertos por mais tempo.
+Ative a notificação e inclua uma equipe que acompanhe os resultados.
+#sqlserver_va_periodic_recurring_scans_enabled
+Confere se o Azure SQL procura falhas de forma periódica.
+Sem isso, novos erros de configuração podem passar despercebidos.
+Ative as verificações recorrentes, corrija os resultados e acompanhe a evolução.
+#sqlserver_va_scan_reports_configured
+Confere se os relatórios de falhas do Azure SQL têm destinatários definidos.
+Sem alguém para receber, correções importantes podem atrasar.
+Cadastre uma equipe responsável e defina prazos para tratar os resultados.
+#sqlserver_vulnerability_assessment_enabled
+Confere se a avaliação de vulnerabilidades do Azure SQL está configurada e tem onde guardar os relatórios.
+Sem ela, permissões e configurações perigosas podem ficar escondidas.
+Ative a avaliação, proteja os relatórios e corrija os problemas encontrados.
+#storage_account_key_access_disabled
+Confere se contas de armazenamento do Azure recusam chaves compartilhadas e exigem login pelo Entra ID.
+Uma chave vazada pode dar acesso total aos dados sem mostrar quem a usou.
+Migre os aplicativos para o Entra ID e depois desative as chaves compartilhadas.
+#storage_account_public_network_access_disabled
+Confere se contas de armazenamento do Azure bloqueiam o acesso por redes públicas.
+Uma chave vazada poderia ser usada de qualquer lugar.
+Prepare conexões privadas para os aplicativos e depois desative o acesso público.
+#storage_blob_public_access_level_is_disabled
+Confere se contas de armazenamento do Azure impedem a leitura de arquivos sem login.
+Um contêiner público por engano pode expor dados a qualquer pessoa.
+Defina `allowBlobPublicAccess` como `false` e use links temporários quando precisar compartilhar.
+#storage_blob_versioning_is_enabled
+Confere se contas de armazenamento do Azure guardam versões anteriores dos arquivos.
+Sem isso, um arquivo substituído ou apagado pode não ser recuperado.
+Ative o versionamento e crie regras para remover versões antigas e controlar o custo.
+#storage_cross_tenant_replication_disabled
+Confere se contas de armazenamento do Azure impedem a cópia automática de arquivos para outra organização.
+Isso pode ser usado para levar dados para fora sem chamar atenção.
+Defina `AllowCrossTenantReplication=false` e controle exceções com aprovação.
+#storage_default_network_access_rule_is_denied
+Confere se contas de armazenamento do Azure bloqueiam por padrão redes não autorizadas.
+Aberto a todas, uma chave vazada pode ser usada de qualquer lugar.
+Defina a regra padrão como `Deny` e libere só as redes necessárias. Teste os aplicativos antes.
+#storage_default_to_entra_authorization_enabled
+Confere se o portal do Azure usa o login do Entra ID por padrão para acessar dados armazenados, em vez de chaves.
+Chaves dão acesso amplo e dificultam saber quem fez cada ação.
+Ative essa opção, dê permissões mínimas e reduza o uso de chaves.
+#storage_ensure_azure_services_are_trusted_to_access_is_enabled
+Confere se o firewall da conta de armazenamento permite serviços confiáveis da Microsoft.
+Sem essa exceção, backup e monitoramento podem falhar.
+Ative `AzureServices` quando necessário, mantenha as demais redes restritas e controle as permissões.
+#storage_ensure_encryption_with_customer_managed_keys
+Confere se contas de armazenamento do Azure usam uma chave de criptografia da própria empresa.
+Com a chave da Microsoft, há menos controle sobre troca, bloqueio e registro de uso.
+Configure uma chave no Key Vault, proteja-a contra exclusão e limite o acesso.
+#storage_ensure_file_shares_soft_delete_is_enabled
+Confere se compartilhamentos de arquivos do Azure podem ser recuperados por um período depois de apagados.
+Sem isso, um engano ou ataque pode causar perda definitiva.
+Ative a exclusão reversível, escolha o prazo adequado e mantenha também backups.
+#storage_ensure_minimum_tls_version_12
+Confere se contas de armazenamento do Azure exigem TLS 1.2 ou superior.
+Versões antigas podem expor dados e senhas.
+Defina o mínimo como `1.2` e atualize antes os clientes antigos.
+#storage_ensure_private_endpoints_in_storage_accounts
+Confere se contas de armazenamento do Azure têm conexão privada com a rede da empresa.
+Sem ela, o acesso depende de um endereço público.
+Crie um private endpoint, configure o DNS e limite ou desative o acesso público.
+#storage_ensure_soft_delete_is_enabled
+Confere se contêineres de armazenamento do Azure podem ser recuperados por um período depois de apagados.
+Sem isso, um engano ou uma conta invadida pode eliminar muitos dados.
+Ative a exclusão reversível, escolha o prazo e combine com versionamento e permissões restritas.
+#storage_geo_redundant_enabled
+Confere se contas de armazenamento do Azure copiam os dados para outra região.
+Sem cópia, um desastre regional pode causar parada longa ou perda.
+Use `GRS` ou `GZRS` para dados críticos. Para ler durante uma falha, use uma opção com `RA`.
+#storage_infrastructure_encryption_is_enabled
+Confere se contas de armazenamento do Azure usam uma segunda camada de criptografia.
+Sem ela, a proteção depende de uma única camada.
+Para dados muito sensíveis, ative a opção ao criar a conta, pois ela não pode ser mudada depois.

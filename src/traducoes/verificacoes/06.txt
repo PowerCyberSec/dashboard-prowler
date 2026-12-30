@@ -1,0 +1,144 @@
+#documentdb_cluster_cloudwatch_log_export
+Confere se o DocumentDB envia os registros de auditoria (`audit`) e desempenho (`profiler`) ao CloudWatch Logs.
+Sem eles, tentativas de senha, abuso de acesso e mudanças perigosas podem passar despercebidos.
+Ative o envio dos dois registros, com retenção, acesso restrito e alertas.
+#documentdb_cluster_deletion_protection
+Confere se o DocumentDB tem proteção contra exclusão.
+Sem ela, um engano ou uma conta invadida pode apagar o banco de dados.
+Ative a proteção, principalmente em produção, e restrinja quem pode desligá-la. Faça uma cópia final antes de desativar o banco.
+#documentdb_cluster_multi_az_enabled
+Confere se o DocumentDB tem réplicas em mais de uma zona de disponibilidade.
+Com uma só zona, uma falha ou manutenção pode parar o banco.
+Mantenha pelo menos uma réplica em outra zona e teste a troca automática.
+#documentdb_cluster_public_snapshot
+Confere se alguma cópia manual do DocumentDB está pública.
+Qualquer conta AWS poderia restaurar a cópia e ler todos os dados.
+Torne as cópias privadas, compartilhe só com contas confiáveis e criptografe com chave própria.
+#documentdb_cluster_storage_encrypted
+Confere se o DocumentDB criptografa dados, backups e cópias guardados.
+Sem criptografia, uma cópia vazada pode ser lida diretamente.
+Use criptografia com chave KMS. Um banco sem criptografia precisa ser migrado para um novo cluster criptografado.
+#drs_job_exist
+Confere se o AWS Elastic Disaster Recovery está ativo e se já houve pelo menos um teste ou recuperação.
+Sem testes, a recuperação após um desastre pode falhar ou demorar muito.
+Ative o serviço para os sistemas críticos, defina metas de recuperação e faça simulações regulares.
+#dynamodb_accelerator_cluster_encryption_enabled
+Confere se os clusters DAX, cache do DynamoDB, criptografam os dados guardados.
+Sem criptografia, dados em cache e registros podem ser lidos por quem acessar o armazenamento.
+Crie clusters com criptografia ativada. Os existentes sem criptografia precisam ser recriados.
+#dynamodb_accelerator_cluster_in_transit_encryption_enabled
+Confere se as conexões com os clusters DAX usam TLS.
+Sem TLS, consultas e dados podem ser lidos ou alterados no caminho.
+Crie um cluster com TLS e migre os aplicativos, pois a opção não pode ser adicionada depois. Mantenha o acesso em rede privada.
+#dynamodb_accelerator_cluster_multi_az
+Confere se os nós do cluster DAX ficam em mais de uma zona de disponibilidade.
+Com uma só zona, uma falha derruba o cache e pode sobrecarregar o DynamoDB.
+Use pelo menos 3 nós em zonas diferentes e teste a troca.
+#dynamodb_table_autoscaling_enabled
+Confere se as tabelas do DynamoDB ajustam a capacidade automaticamente para leitura e escrita.
+Com capacidade fixa insuficiente, o sistema recusa operações e fica lento.
+Use o modo `on-demand` para tráfego imprevisível ou ative o ajuste automático para leitura e escrita.
+#dynamodb_table_cross_account_access
+Confere se tabelas do DynamoDB permitem acesso de outras contas ou do público.
+Pessoas externas podem ler, alterar ou apagar dados, além de gerar custos para você.
+Remova esse acesso. Se for necessário, libere só identidades específicas e bloqueie o acesso público.
+#dynamodb_table_deletion_protection_enabled
+Confere se as tabelas do DynamoDB têm proteção contra exclusão.
+Um engano, uma automação ou uma conta invadida pode apagar a tabela.
+Ative a proteção nas tabelas importantes e combine com backups e recuperação por ponto no tempo.
+#dynamodb_table_protected_by_backup_plan
+Confere se as tabelas do DynamoDB estão em um plano do AWS Backup.
+Sem plano, exclusões ou alterações indevidas podem não ter volta.
+Inclua as tabelas críticas em um plano com retenção, cópia em outra região ou conta e testes de restauração.
+#dynamodb_tables_kms_cmk_encryption_enabled
+Confere se as tabelas do DynamoDB usam uma chave KMS em vez da chave padrão do serviço.
+Com a chave padrão, a empresa tem pouco controle sobre acesso, auditoria e bloqueio.
+Use uma chave KMS gerenciada pela empresa para dados sensíveis e limite quem pode usá-la.
+#dynamodb_tables_pitr_enabled
+Confere se as tabelas do DynamoDB permitem voltar a um momento anterior (recuperação por ponto no tempo).
+Sem isso, uma alteração ou exclusão indevida pode causar perda definitiva.
+Ative o recurso nas tabelas importantes, defina de 1 a 35 dias e teste a restauração.
+#ec2_ami_account_block_public_access
+Confere se a conta impede que imagens de máquinas (AMIs) sejam tornadas públicas.
+Uma imagem pública por engano pode expor senhas, código e detalhes do ambiente.
+Ative `block-new-sharing` em todas as regiões e revise as imagens que já são públicas.
+#ec2_ami_public
+Confere se alguma imagem de máquina (AMI) da conta está pública.
+Qualquer conta AWS pode copiar a imagem e procurar senhas, configurações e falhas.
+Torne a imagem privada, compartilhe só com contas específicas e retire segredos antes de criar imagens.
+#ec2_client_vpn_endpoint_connection_logging_enabled
+Confere se a VPN de clientes da AWS registra conexões e desconexões.
+Sem registros, o uso de uma credencial roubada pode passar despercebido.
+Ative o registro no CloudWatch Logs, com retenção, acesso restrito e alertas para logins estranhos.
+#ec2_confidential_workload_host_imdsv2_not_enforced
+Confere se máquinas que hospedam Nitro Enclaves (áreas isoladas para dados confidenciais) exigem o IMDSv2.
+A versão antiga pode permitir o roubo das credenciais da máquina por uma falha na aplicação.
+Defina `HttpTokens=required` em todas essas máquinas.
+#ec2_confidential_workload_host_not_running
+Confere se as máquinas que hospedam Nitro Enclaves estão ligadas. Se a máquina para, a área isolada deixa de existir.
+Sistemas que dependem dela podem falhar ou usar um caminho menos protegido.
+Mantenha a máquina ligada ou desative a dependência. Automatize a recriação quando ela for substituída.
+#ec2_confidential_workload_host_public_ip
+Confere se máquinas que hospedam Nitro Enclaves têm IP público ou rota direta para a internet.
+Essa exposição aumenta as chances de ataque sem necessidade.
+Coloque essas máquinas somente em sub-redes privadas, com saída controlada por NAT.
+#ec2_confidential_workload_host_unrestricted_ingress
+Confere se máquinas que hospedam Nitro Enclaves aceitam conexões de qualquer endereço em portas fora da lista permitida (por padrão 22, 80 e 443).
+Portas abertas expõem a máquina e o canal de comunicação com a área isolada.
+Libere só as portas necessárias e, para serviços internos, permita grupos de segurança específicos.
+#ec2_confidential_workload_host_vsock_proxy_exposed
+Confere se portas comuns de comunicação com Nitro Enclaves estão abertas para a internet.
+Um invasor pode alcançar o canal de comunicação que deveria ser privado.
+Feche essas portas ao público. A verificação é uma estimativa, então confirme quais portas seu sistema usa.
+#ec2_ebs_default_encryption
+Confere se a conta criptografa automaticamente todos os novos discos EBS em cada região.
+Sem isso, alguém pode criar discos e cópias sem proteção.
+Ative a criptografia por padrão em todas as regiões, de preferência com chave KMS da empresa.
+#ec2_ebs_public_snapshot
+Confere se alguma cópia de disco EBS está pública.
+Qualquer conta AWS pode ler todo o conteúdo do disco, incluindo senhas e bancos.
+Torne a cópia privada, compartilhe só com contas específicas e bloqueie o acesso público na região.
+#ec2_ebs_snapshot_account_block_public_access
+Confere se a conta bloqueia todo compartilhamento público de cópias de disco EBS, inclusive as que já eram públicas.
+Bloquear só novos compartilhamentos mantém expostas as cópias antigas.
+Defina `block-all-sharing` em todas as regiões em uso e impeça mudanças nessa regra.
+#ec2_ebs_snapshots_encrypted
+Confere se as cópias dos discos EBS são criptografadas.
+Quem obtiver uma cópia sem criptografia pode ler todo o disco.
+Criptografe as cópias existentes, ative a criptografia por padrão e restrinja o compartilhamento.
+#ec2_ebs_volume_encryption
+Confere se os discos EBS são criptografados.
+Sem criptografia, uma cópia do disco pode revelar dados e senhas.
+Criptografe os discos e ative a criptografia por padrão para os novos.
+#ec2_ebs_volume_protected_by_backup_plan
+Confere se os discos EBS estão em um plano do AWS Backup.
+Sem backup planejado, exclusão ou corrupção pode causar perda de dados e longa parada.
+Inclua os discos importantes em um plano, use etiquetas para associação automática e teste a restauração.
+#ec2_ebs_volume_snapshots_exists
+Confere se cada disco EBS tem pelo menos uma cópia.
+Sem nenhuma cópia, uma falha ou exclusão pode ser irreversível.
+Agende cópias automáticas, criptografadas e com retenção. Teste a restauração periodicamente.
+#ec2_elastic_ip_shodan
+Confere se os IPs públicos da conta aparecem no Shodan, um buscador de equipamentos expostos na internet.
+Aparecer ali mostra que serviços e versões estão visíveis para invasores.
+Feche portas desnecessárias, atualize os serviços e prefira redes privadas. A verificação exige uma chave do Shodan.
+#ec2_elastic_ip_unassigned
+Confere se há IPs públicos reservados e sem uso.
+Eles geram custo e podem esgotar o limite da conta.
+Libere os IPs sem uso ou associe-os só onde forem necessários.
+#ec2_instance_account_imdsv2_enabled
+Confere se a conta exige o IMDSv2 por padrão nas novas máquinas. As existentes não mudam.
+Novas máquinas podem ser criadas com a versão antiga, que facilita o roubo de credenciais.
+Defina `http_tokens` como `required` em todas as regiões e teste os aplicativos.
+#ec2_instance_detailed_monitoring_enabled
+Confere se as máquinas EC2 enviam métricas a cada 1 minuto, em vez de a cada 5.
+Com menos detalhe, picos e comportamentos estranhos demoram mais a ser vistos.
+Ative o monitoramento detalhado nas máquinas críticas. O recurso tem custo, então priorize produção.
+#ec2_instance_emerging_threat_image
+Confere se máquinas EC2 usam imagens ligadas a vulnerabilidades recentes. As assinaturas de ameaças precisam ser informadas na execução.
+Se a máquina estiver exposta à internet, um invasor pode explorar a falha remotamente.
+Primeiro feche a porta exposta. Depois atualize ou substitua a máquina e investigue se houve invasão.
+#ec2_instance_imdsv2_enabled
+Confere se as máquinas EC2 exigem o IMDSv2, versão mais segura do serviço que entrega credenciais à máquina, ou se o serviço está desativado.
+Na versão antiga, uma falha no aplicativo pode permitir o roubo dessas credenciais.
+Defina `http_tokens: required` ou desative o serviço se não for usado. Atualize antes os aplicativos incompatíveis.

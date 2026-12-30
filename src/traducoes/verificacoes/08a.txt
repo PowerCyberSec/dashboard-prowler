@@ -1,0 +1,56 @@
+#ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_cassandra_7199_9160_8888
+Confere se grupos de segurança do EC2 abrem para a internet as portas do banco Cassandra (`7199`, `9160`, `8888`).
+Qualquer pessoa pode tentar ler dados, mudar o banco ou derrubá-lo.
+Remova regras para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, use rede privada e exija autenticação e TLS.
+#ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_elasticsearch_kibana_9200_9300_5601
+Confere se grupos de segurança do EC2 abrem para a internet as portas do Elasticsearch e do Kibana (`9200`, `9300`, `5601`).
+Qualquer pessoa pode tentar copiar, alterar ou apagar os dados indexados.
+Remova regras para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, use rede privada e exija autenticação e TLS.
+#ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_ftp_20_21
+Confere se grupos de segurança do EC2 abrem para a internet as portas de FTP (`20` e `21`).
+Qualquer pessoa pode tentar capturar senhas, que trafegam sem criptografia, e enviar arquivos maliciosos.
+Feche as portas ao público. Troque FTP por SFTP, FTPS ou HTTPS.
+#ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_kafka_9092
+Confere se grupos de segurança do EC2 abrem para a internet a porta do Kafka (`9092`).
+Qualquer pessoa pode tentar ler ou publicar mensagens e sobrecarregar o serviço.
+Remova regras para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, use rede privada e exija autenticação e TLS.
+#ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_memcached_11211
+Confere se grupos de segurança do EC2 abrem para a internet a porta do Memcached (`11211`).
+Qualquer pessoa pode tentar ler sessões e segredos em cache, alterar ou apagar dados.
+Remova regras para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, use rede privada e exija autenticação e TLS.
+#ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_mongodb_27017_27018
+Confere se grupos de segurança do EC2 abrem para a internet as portas do banco MongoDB (`27017` e `27018`).
+Qualquer pessoa pode tentar copiar, apagar ou sequestrar os dados.
+Remova regras para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, use rede privada e exija autenticação e TLS.
+#ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_mysql_3306
+Confere se grupos de segurança do EC2 abrem para a internet a porta do banco MySQL (`3306`).
+Qualquer pessoa pode tentar testar senhas e copiar ou alterar dados.
+Remova regras para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, use rede privada e exija autenticação e TLS.
+#ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_oracle_1521_2483
+Confere se grupos de segurança do EC2 abrem para a internet as portas do banco Oracle (`1521` e `2483`).
+Qualquer pessoa pode tentar testar senhas, explorar falhas e copiar dados.
+Remova regras para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, use rede privada e exija autenticação e TLS.
+#ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_postgres_5432
+Confere se grupos de segurança do EC2 abrem para a internet a porta do banco PostgreSQL (`5432`).
+Qualquer pessoa pode tentar testar senhas, explorar falhas e copiar ou alterar dados.
+Remova regras para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, use rede privada e exija autenticação e TLS.
+#ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_redis_6379
+Confere se grupos de segurança do EC2 abrem para a internet a porta do Redis (`6379`).
+Qualquer pessoa pode tentar ler segredos, alterar ou apagar dados e invadir o servidor.
+Remova regras para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, use rede privada e exija autenticação e TLS.
+#ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_sql_server_1433_1434
+Confere se grupos de segurança do EC2 abrem para a internet as portas do banco SQL Server (`1433` e `1434`).
+Qualquer pessoa pode tentar testar senhas, explorar falhas e copiar ou alterar dados.
+Remova regras para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, use rede privada e exija autenticação e TLS.
+#ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_telnet_23
+Confere se grupos de segurança do EC2 abrem para a internet a porta de acesso remoto Telnet (`23`).
+Qualquer pessoa pode tentar capturar senhas, que trafegam sem criptografia, e controlar a máquina.
+Desative o Telnet e feche a porta. Use SSH por VPN ou o Session Manager.
+#ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_22
+Confere se grupos de segurança do EC2 abrem para a internet a porta de acesso remoto SSH (`22`).
+Qualquer pessoa pode tentar testar senhas e chaves e controlar a máquina.
+Libere somente endereços confiáveis ou a VPN. Prefira o Session Manager e use chaves em vez de senhas.
+#ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_3389
+Confere se grupos de segurança do EC2 abrem para a internet a porta de acesso remoto do Windows, RDP (`3389`).
+Qualquer pessoa pode tentar testar senhas, controlar a máquina e instalar programas que sequestram dados.
+Libere somente endereços confiáveis. Prefira VPN ou Session Manager e exija segundo fator.

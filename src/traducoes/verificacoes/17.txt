@@ -1,0 +1,128 @@
+#redshift_cluster_public_access
+Confere se o Redshift pode ser acessado da internet, considerando configuração, sub-rede e regras.
+Pessoas de fora podem tentar entrar, copiar ou alterar dados.
+Desative o acesso público, use sub-redes privadas e libere só origens confiáveis.
+#resourceexplorer2_indexes_found
+Confere se o Resource Explorer, que lista e busca recursos da conta, tem pelo menos um índice.
+Sem inventário, recursos esquecidos ou inseguros podem passar despercebidos.
+Crie índices nas regiões em uso e um índice agregador para buscar em todas.
+#rolesanywhere_profile_restricts_session_permissions
+Confere se perfis do IAM Roles Anywhere, que dá acesso por certificado, limitam sessões com funções administrativas.
+Um certificado roubado poderia dar controle total da conta.
+Adicione uma política de sessão e use uma função com permissões mínimas.
+#rolesanywhere_trust_anchor_pqc_pki
+Confere se os certificados de confiança do IAM Roles Anywhere usam assinatura resistente a computadores quânticos (ML-DSA).
+No futuro, assinaturas RSA ou ECC poderiam ser falsificadas para obter acesso.
+Planeje a migração para uma autoridade certificadora que use ML-DSA.
+#route53_dangling_ip_subdomain_takeover
+Confere se registros de DNS apontam para IPs ou sites S3 que já não pertencem à sua conta.
+Outra pessoa pode assumir esse endereço e usar seu domínio para enganar usuários.
+Remova ou corrija os registros e inclua essa limpeza na desativação de cada recurso.
+#route53_domains_privacy_protection_enabled
+Confere se os dados de contato dos domínios estão ocultos na consulta pública WHOIS.
+Nomes, e-mails e telefones expostos facilitam golpes e tentativas de tomar o domínio.
+Ative a privacidade para todos os contatos.
+#route53_domains_transferlock_enabled
+Confere se os domínios têm bloqueio contra transferência para outra empresa.
+Sem ele, um invasor pode tentar tomar o domínio e desviar site e e-mail.
+Ative o bloqueio e só o retire durante uma transferência aprovada.
+#route53_public_hosted_zones_cloudwatch_logging_enabled
+Confere se zonas públicas de DNS registram as consultas no CloudWatch.
+Sem registros, desvios e atividades suspeitas são difíceis de investigar.
+Ative o registro de consultas, defina retenção e crie alertas.
+#s3_access_point_public_access_block
+Confere se os pontos de acesso do S3 têm todos os bloqueios de acesso público ativos.
+Sem eles, uma permissão errada pode expor ou permitir alterar arquivos.
+Ative os quatro bloqueios e prefira acesso só pela rede privada. Como a opção é definida na criação, pode ser preciso recriar o ponto.
+#s3_account_level_public_access_blocks
+Confere se a conta toda ignora permissões públicas antigas e restringe buckets S3 públicos.
+Sem esse bloqueio central, um erro pode expor arquivos à internet.
+Ative os quatro bloqueios de acesso público no nível da conta e revise exceções.
+#s3_bucket_acl_prohibited
+Confere se o bucket S3 desativa as listas de permissão antigas (ACLs), usando `BucketOwnerEnforced`.
+Com ACLs, arquivos isolados podem ter permissões que escapam do controle central.
+Passe as permissões necessárias para políticas e depois desative as ACLs.
+#s3_bucket_cross_account_access
+Confere se a política do bucket S3 dá acesso a outras contas AWS.
+Pessoas de fora podem ler, alterar ou apagar arquivos.
+Remova acessos desnecessários e, quando precisar compartilhar, libere só contas e ações específicas.
+#s3_bucket_cross_region_replication
+Confere se o bucket S3 copia seus arquivos para outra região.
+Sem cópia, um problema grave na região pode deixar os dados inacessíveis.
+Ative o versionamento e a replicação para os dados críticos e teste a recuperação.
+#s3_bucket_default_encryption
+Confere se o bucket S3 tem criptografia padrão. Esta verificação está marcada como descontinuada no Prowler.
+Arquivos antigos podem estar sem criptografia, e o controle sobre as chaves pode ser menor.
+Use `SSE-KMS` para dados sensíveis e recriptografe arquivos antigos quando necessário.
+#s3_bucket_event_notifications_enabled
+Confere se o bucket S3 avisa sobre eventos, como criação ou remoção de arquivos.
+Sem avisos, exclusões e falhas em processos podem demorar a ser notadas.
+Ative os eventos importantes e envie-os a um destino monitorado.
+#s3_bucket_kms_encryption
+Confere se o bucket S3 usa chaves KMS na criptografia padrão.
+Sem KMS, há menos controle e registro sobre quem pode ler os dados.
+Use `SSE-KMS` com chave da empresa para dados sensíveis e limite o uso da chave.
+#s3_bucket_level_public_access_block
+Confere se o bucket S3 está protegido contra acesso público, por configuração própria ou da conta.
+Sem o bloqueio, uma permissão errada pode expor ou permitir alterar arquivos.
+Ative os quatro bloqueios no bucket e na conta.
+#s3_bucket_lifecycle_enabled
+Confere se o bucket S3 tem regras para mover ou apagar arquivos com o tempo.
+Sem elas, custos e dados antigos crescem sem controle.
+Defina prazos para cada tipo de dado e revise bem antes de ativar regras de exclusão.
+#s3_bucket_no_mfa_delete
+Confere se o bucket S3 exige segundo fator para apagar versões de arquivos de forma definitiva.
+Sem isso, uma credencial roubada pode destruir o histórico e as cópias de recuperação.
+Ative o MFA Delete em buckets importantes com versionamento e restrinja exclusões.
+#s3_bucket_object_lock
+Confere se o bucket S3 pode impedir a alteração ou exclusão de arquivos por um período (Object Lock).
+Sem isso, backups podem ser apagados por erro ou por um invasor.
+Ative o recurso para dados críticos e escolha a retenção com cuidado, pois ela pode não ser reversível.
+#s3_bucket_object_public
+Examina uma amostra de arquivos do S3 em busca de permissões públicas. Vem desligada por padrão e pode não encontrar todos.
+Um arquivo pode estar público mesmo quando o bucket parece privado.
+Retire as permissões e desative ACLs com `BucketOwnerEnforced` para proteger todos os arquivos.
+#s3_bucket_object_versioning
+Confere se o bucket S3 guarda versões anteriores dos arquivos.
+Sem isso, um arquivo apagado ou substituído pode não ser recuperado.
+Ative o versionamento e crie regras para limpar versões antigas e controlar o custo.
+#s3_bucket_policy_public_write_access
+Confere se a política do bucket S3 permite que qualquer pessoa grave ou apague arquivos.
+Um invasor pode destruir dados ou usar o bucket para distribuir conteúdo malicioso.
+Remova `Principal: "*"`, ative o bloqueio público e libere gravação só para identidades específicas.
+#s3_bucket_public_access
+Confere se o bucket S3 está público, por política ou por permissões antigas (ACL).
+Qualquer pessoa pode ler e, em alguns casos, alterar ou apagar arquivos.
+Ative os bloqueios de acesso público. Para compartilhar, use CloudFront ou links temporários.
+#s3_bucket_public_list_acl
+Confere se qualquer pessoa pode listar os arquivos do bucket S3 por permissões ACL.
+Os nomes dos arquivos ajudam um invasor a encontrar dados valiosos.
+Remova permissões para `AllUsers` e `AuthenticatedUsers` e ative o bloqueio público.
+#s3_bucket_public_write_acl
+Confere se qualquer pessoa pode gravar no bucket S3 por permissões ACL.
+Isso permite trocar arquivos, guardar conteúdo malicioso e gerar custos.
+Remova as permissões públicas, desative ACLs e ative o bloqueio público.
+#s3_bucket_secure_transport_policy
+Confere se o bucket S3 recusa conexões sem criptografia.
+Em HTTP, arquivos e links de acesso podem ser capturados.
+Adicione uma política que negue pedidos quando `aws:SecureTransport` for `false`.
+#s3_bucket_server_access_logging_enabled
+Confere se o bucket S3 registra quem acessa seus arquivos.
+Sem registros, roubo ou exclusão de dados é difícil de investigar.
+Envie os registros a um bucket próprio, protegido e com retenção.
+#s3_bucket_shadow_resource_vulnerability
+Procura buckets S3 com nomes previsíveis de serviços da AWS para a sua conta, mas que pertencem a outra pessoa.
+Seus sistemas podem enviar dados ou usar arquivos maliciosos desse bucket sem perceber.
+Crie antes os buckets necessários nas regiões que usa e permita só destinos aprovados.
+#s3_multi_region_access_point_public_access_block
+Confere se os pontos de acesso do S3 para várias regiões bloqueiam todo acesso público.
+Sem isso, arquivos em várias regiões podem ficar expostos.
+Crie-os com os quatro bloqueios ativos, pois essa opção não pode ser mudada depois.
+#sagemaker_clarify_exists
+Confere se existe pelo menos uma análise do SageMaker Clarify em cada região avaliada. Ela ajuda a detectar viés e explicar modelos de IA.
+Sem essa análise, decisões injustas ou sem explicação podem chegar aos usuários.
+Inclua o Clarify na avaliação dos modelos antes de colocá-los em uso.
+#sagemaker_domain_sso_configured
+Confere se o domínio do SageMaker usa o login central da empresa pelo IAM Identity Center.
+Sem isso, é mais difícil exigir MFA e retirar o acesso de quem sai.
+Use o modo `SSO`. Como ele não pode ser mudado depois, um domínio existente precisa ser recriado.

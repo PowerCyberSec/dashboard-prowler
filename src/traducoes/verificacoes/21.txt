@@ -1,0 +1,132 @@
+#app_ensure_java_version_is_latest
+Confere se aplicativos Java no Azure usam a versão mínima definida ou superior, por padrão a `17`.
+Versões antigas podem ter falhas conhecidas que permitem invasão.
+Atualize para uma versão com suporte de longo prazo e teste antes em homologação.
+#app_ensure_php_version_is_latest
+Confere se aplicativos PHP no Azure usam a versão mínima definida ou superior, por padrão a `8.5`.
+Versões antigas podem permitir que alguém execute comandos no servidor.
+Atualize para uma versão com suporte e teste antes em homologação.
+#app_ensure_python_version_is_latest
+Confere se aplicativos Python no Azure usam a versão mínima definida ou superior, por padrão a `3.12`.
+Versões antigas podem ter falhas conhecidas e perder o suporte.
+Atualize, teste em homologação e acompanhe o fim de suporte das versões.
+#app_ensure_using_http20
+Confere se aplicativos do Azure aceitam HTTP/2, versão mais eficiente do HTTP.
+Sem ela, o site pode ficar mais lento sob muita carga.
+Defina `http20_enabled=true` e teste a compatibilidade.
+#app_ftp_deployment_disabled
+Confere se aplicativos do Azure bloqueiam a publicação por FTP sem criptografia.
+Senhas capturadas podem permitir que um invasor altere o site.
+Defina `ftpsState` como `Disabled` ou, se precisar, `FtpsOnly`. Prefira publicação automatizada.
+#app_function_access_keys_configured
+Confere se funções do Azure têm pelo menos uma chave de acesso configurada.
+Sem controle, alguém pode acionar funções, acessar dados e gerar custos.
+Exija chave ou login nas funções privadas, troque as chaves e guarde-as no Key Vault.
+#app_function_application_insights_enabled
+Confere se funções do Azure enviam dados de funcionamento ao Application Insights.
+Sem isso, falhas e comportamentos estranhos são difíceis de encontrar.
+Configure `APPLICATIONINSIGHTS_CONNECTION_STRING` e crie alertas de erro e lentidão.
+#app_function_ensure_http_is_redirected_to_https
+Confere se funções do Azure redirecionam HTTP para HTTPS.
+Sem criptografia, senhas e dados podem ser capturados.
+Ative `HTTPS Only` e use TLS 1.2 ou superior.
+#app_function_ftps_deployment_disabled
+Confere se funções do Azure desativam a publicação por FTP e FTPS.
+Uma senha roubada poderia permitir a troca do código.
+Defina `ftps_state: Disabled` e use publicação automatizada.
+#app_function_identity_is_configured
+Confere se funções do Azure têm identidade gerenciada para acessar recursos sem senha guardada.
+Sem ela, chaves em configurações podem vazar ou vencer.
+Ative a identidade gerenciada, dê permissões mínimas e remova as chaves antigas.
+#app_function_identity_without_admin_privileges
+Confere se a identidade de uma função do Azure tem papéis amplos, como Owner ou Contributor.
+Se a função for invadida, o atacante pode alterar ou apagar outros recursos.
+Troque por permissões específicas e limite o alcance ao que a função usa.
+#app_function_latest_runtime_version
+Confere se funções do Azure usam a versão atual do ambiente de execução, `~4`.
+Versões antigas podem não receber correções de segurança.
+Atualize para `~4`, confira a compatibilidade e teste antes.
+#app_function_not_publicly_accessible
+Confere se funções do Azure podem ser acessadas livremente pela internet.
+Isso facilita abuso, custos e acesso indevido a dados.
+Use rede privada ou restrinja os endereços e exija autenticação forte.
+#app_function_remote_debugging_disabled
+Confere se a depuração remota está desligada nas funções do Azure.
+Ela abre portas extras e pode permitir ver segredos ou alterar a execução.
+Desligue-a em produção. Se for indispensável, ative só durante o atendimento.
+#app_function_vnet_integration_enabled
+Confere se funções do Azure estão integradas à rede virtual da empresa.
+Sem isso, é mais difícil controlar a saída e alcançar recursos privados.
+Integre a uma sub-rede própria, direcione a saída pela rede e restrinja os destinos.
+#app_http_logs_enabled
+Confere se aplicativos do Azure registram os acessos HTTP.
+Sem esses registros, ataques e tentativas de senha são difíceis de investigar.
+Ative `AppServiceHTTPLogs`, envie a um local central e defina retenção.
+#app_minimum_tls_version_12
+Confere se aplicativos do Azure exigem TLS 1.2 ou superior.
+Versões antigas podem permitir a captura de senhas e sessões.
+Defina o mínimo como `1.2`, de preferência `1.3`, e atualize clientes antigos.
+#app_register_with_identity
+Confere se aplicativos do Azure têm identidade gerenciada para acessar outros recursos.
+Sem ela, senhas guardadas podem vazar ou vencer.
+Ative a identidade, dê permissões mínimas e retire segredos do código e das configurações.
+#app_remote_debugging_disabled
+Confere se a depuração remota está desligada nos aplicativos do Azure.
+Ela abre portas extras e pode expor segredos ou permitir interferência no sistema.
+Desligue-a em produção. Se for indispensável, ative só durante o atendimento.
+#appinsights_ensure_is_configured
+Confere se a assinatura Azure tem pelo menos um recurso do Application Insights para acompanhar aplicativos.
+Sem ele, falhas e ataques podem demorar a ser percebidos.
+Configure-o nos aplicativos críticos, crie alertas e controle quem vê os dados.
+#containerregistry_admin_user_disabled
+Confere se o usuário administrador compartilhado do registro de contêineres do Azure está desativado.
+Se a senha vazar, alguém pode baixar, trocar ou apagar imagens sem ser identificado.
+Desative-o e use identidades do Entra ID com permissões mínimas.
+#containerregistry_not_publicly_accessible
+Confere se o registro de contêineres do Azure aceita acesso de qualquer rede.
+Credenciais roubadas podem ser usadas de qualquer lugar para copiar ou alterar imagens.
+Desative o acesso público e use rede privada. Se não for possível, libere só alguns IPs.
+#containerregistry_uses_private_link
+Confere se o registro de contêineres do Azure tem conexão privada (Private Link).
+Sem ela, o acesso depende do endereço público, mais exposto.
+Crie um private endpoint, configure o DNS e desative o acesso público.
+#cosmosdb_account_automatic_failover_enabled
+Confere se o banco Cosmos DB troca automaticamente para outra região em caso de falha.
+Sem isso, a recuperação depende de ação manual e pode demorar.
+Use mais de uma região, ative a troca automática, defina prioridades e teste.
+#cosmosdb_account_backup_policy_continuous
+Confere se o Cosmos DB usa backup contínuo, que permite voltar a um momento específico.
+Com backup periódico, mudanças feitas entre as cópias podem se perder.
+Ative o backup contínuo com o prazo adequado. Avalie antes o custo, pois não é possível voltar ao modo periódico.
+#cosmosdb_account_firewall_use_selected_networks
+Confere se o Cosmos DB aceita só redes selecionadas.
+Aberto a todas, uma chave roubada pode ser usada de qualquer lugar.
+Libere só as redes necessárias ou use conexão privada.
+#cosmosdb_account_minimum_tls_version
+Confere se o Cosmos DB exige TLS 1.2 ou superior.
+Versões antigas têm falhas que podem expor dados e senhas.
+Defina o mínimo como TLS 1.2 e atualize antes os clientes antigos.
+#cosmosdb_account_public_network_access_disabled
+Confere se o Cosmos DB bloqueia o acesso pela internet pública.
+Uma chave vazada poderia ser usada de qualquer lugar para copiar dados.
+Prepare uma conexão privada para os aplicativos e desative o acesso público.
+#cosmosdb_account_use_aad_and_rbac
+Confere se o Cosmos DB recusa chaves fixas e usa login pelo Entra ID com perfis de acesso.
+Uma chave vazada dá acesso amplo e não identifica quem a usou.
+Migre os aplicativos para identidades gerenciadas e defina `disableLocalAuth=true`.
+#cosmosdb_account_use_private_endpoints
+Confere se o Cosmos DB tem conexão privada com sua rede.
+Sem ela, o acesso pode depender de endereços públicos.
+Crie um private endpoint, configure o DNS e desative o acesso público.
+#databricks_workspace_cmk_encryption_enabled
+Confere se o Databricks usa uma chave da própria empresa para criptografar os discos.
+Com a chave do provedor, há menos controle sobre troca e bloqueio.
+Configure uma chave no Key Vault, limite o acesso e registre o uso.
+#databricks_workspace_no_public_ip_enabled
+Confere se as máquinas do Databricks são criadas sem IP público.
+Com IP público, podem ser alvo de varreduras e ataques.
+Ative a opção `No Public IP`. Em ambientes existentes, planeje a mudança e valide a rede.
+#databricks_workspace_public_network_access_disabled
+Confere se o Databricks bloqueia o acesso pela internet pública.
+Uma credencial roubada poderia ser usada de qualquer lugar.
+Prepare a conexão privada e depois desative o acesso público.

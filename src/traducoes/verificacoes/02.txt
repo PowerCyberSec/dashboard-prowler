@@ -1,0 +1,132 @@
+#bedrock_full_access_policy_attached
+Confere se alguma função de acesso tem a política `AmazonBedrockFullAccess`, que libera todas as ações do Bedrock.
+Se essa função for invadida, o atacante pode usar qualquer modelo, desativar proteções e registros e gerar custos altos.
+Troque a política por uma própria, só com as ações necessárias, e revise os acessos com frequência.
+#bedrock_guardrail_contextual_grounding_filter_enabled
+Confere se a barreira de proteção do Bedrock bloqueia respostas sem base na fonte consultada ou fora do assunto da pergunta.
+Sem esses filtros, o modelo pode apresentar informação inventada como se fosse baseada em documentos.
+Ative os filtros `GROUNDING` e `RELEVANCE`, com ação `BLOCK` e limite acima de 0. Ajuste o limite com exemplos reais.
+#bedrock_guardrail_iam_condition_enforcement_enabled
+Confere se as políticas de acesso obrigam o uso de uma barreira de proteção em cada chamada a modelos do Bedrock.
+Sem essa exigência, quem tem a política pode chamar o modelo sem nenhum filtro e escapar das proteções.
+Adicione a condição `bedrock:GuardrailIdentifier` com a barreira aprovada e negue as chamadas que não a usam.
+#bedrock_guardrail_prompt_attack_filter_enabled
+Confere se o filtro contra instruções maliciosas do Bedrock está no nível `HIGH`.
+Com proteção menor, alguém pode convencer o modelo a revelar dados, ignorar regras ou executar ações indevidas.
+Ajuste o filtro para `HIGH`, marque textos externos como não confiáveis e exija aprovação para ações arriscadas.
+#bedrock_guardrail_sensitive_information_filter_enabled
+Confere se a barreira do Bedrock bloqueia ou oculta dados pessoais e outros padrões sensíveis.
+Sem o filtro, perguntas e respostas podem revelar dados pessoais, senhas ou informações financeiras.
+Use `BLOCK` para dados de alto risco e `ANONYMIZE` quando o contexto ainda for útil. Inclua padrões próprios da empresa.
+#bedrock_guardrail_sensitive_information_filter_enforced
+Confere se o filtro de dados sensíveis do Bedrock realmente bloqueia ou oculta o que encontra nas respostas, em vez de só registrar (`NONE`).
+O filtro parece ativo, mas os dados continuam sendo entregues, e a falha passa despercebida.
+Troque `NONE` por `BLOCK` ou `ANONYMIZE` em todos os itens e teste com `ApplyGuardrail` na saída.
+#bedrock_guardrails_configured
+Confere se existe pelo menos uma barreira de proteção do Bedrock em cada região avaliada. Não confere se ela está em uso.
+Sem nenhuma barreira, as aplicações podem usar modelos sem proteção padrão contra conteúdo nocivo e vazamento de dados.
+Crie uma barreira em cada região usada e associe-a aos agentes e às chamadas de modelo.
+#bedrock_imported_model_encrypted_with_cmk
+Confere se os modelos importados no Bedrock usam uma chave KMS da empresa.
+O modelo pode conter informação confidencial. Com a chave da AWS, a empresa não pode bloqueá-la nem auditar seu uso.
+Informe uma chave KMS própria ao importar cada modelo.
+#bedrock_knowledge_base_encrypted_with_cmk
+Confere se as fontes de dados das bases de conhecimento do Bedrock usam uma chave KMS da empresa no armazenamento temporário.
+Essas bases costumam conter documentos internos. Com a chave da AWS, a empresa não controla nem audita o acesso à chave.
+Defina uma chave KMS própria em cada fonte e dê à base apenas as permissões de uso necessárias.
+#bedrock_model_invocation_job_output_encrypted_with_cmk
+Confere se os resultados dos trabalhos em lote do Bedrock, salvos no S3, usam uma chave KMS da empresa.
+Os resultados podem conter dados confidenciais, e sem chave própria há menos controle sobre quem os lê.
+Configure a saída no S3 com uma chave KMS gerenciada pela empresa.
+#bedrock_model_invocation_logging_enabled
+Confere se as chamadas aos modelos do Bedrock são registradas no CloudWatch Logs ou no S3.
+Sem registros, uso indevido, credenciais roubadas e tentativas de manipular o modelo podem passar despercebidos.
+Ative o registro das chamadas, com criptografia, acesso restrito, prazo de retenção e alertas.
+#bedrock_model_invocation_logging_text_data_enabled
+Confere se os registros do Bedrock incluem o texto enviado e recebido, e não só o fato de que houve uma chamada.
+Sem o conteúdo, não é possível investigar vazamentos, instruções maliciosas ou abuso do modelo.
+Defina `textDataDeliveryEnabled` como verdadeiro. Restrinja o acesso, pois os registros podem conter dados sensíveis.
+#bedrock_model_invocation_logs_encryption_enabled
+Confere se os registros de chamadas do Bedrock ficam em destinos criptografados no S3 e no CloudWatch Logs.
+Sem criptografia, perguntas, respostas e imagens registradas podem ser lidas por quem não deveria.
+Ative a criptografia no bucket, de preferência `SSE-KMS`, e associe uma chave KMS aos grupos de logs.
+#bedrock_prompt_encrypted_with_cmk
+Confere se os prompts (instruções prontas) guardados no Bedrock usam uma chave KMS da empresa.
+Eles podem conter regras de negócio e dados sensíveis. Com a chave da AWS, o controle sobre acesso e troca é menor.
+Use uma chave KMS própria. Ao atualizar, mantenha os campos existentes para não apagar configurações do prompt.
+#bedrock_prompt_management_exists
+Confere se cada região avaliada tem pelo menos um prompt no gerenciador de prompts do Bedrock.
+Sem um lugar central, as instruções enviadas aos modelos ficam espalhadas, sem controle de versão nem auditoria.
+Centralize os prompts no Bedrock Prompt Management, com versões e acesso restrito para criar ou alterar.
+#bedrock_vpc_endpoints_configured
+Confere se as redes VPC têm conexões privadas (endpoints) para todos os serviços do Bedrock.
+Sem elas, o tráfego sai pela internet ou por NAT, com maior exposição e dependência de conexão externa.
+Crie endpoints de interface nas redes que usam o Bedrock, ative o DNS privado e restrinja as políticas.
+#bedrockagentcore_full_access_policy_attached
+Confere se alguma função de acesso tem as políticas `BedrockAgentCoreFullAccess` ou `AgentRegistryFullAccess`.
+Uma credencial roubada poderia desligar proteções de um agente, liberar acesso a outra conta e depois usar o agente.
+Use políticas próprias com ações e recursos específicos. Separe quem configura os agentes de quem apenas os executa.
+#bedrockagentcore_payments_process_payment_role_separation
+Confere se nenhuma função de acesso pode, ao mesmo tempo, abrir uma sessão de pagamento e executar o pagamento.
+Com as duas permissões, uma credencial roubada ou uma instrução maliciosa pode definir valor, destinatário e concluir a cobrança sozinha.
+Separe `CreatePaymentSession` e `ProcessPayment` em duas funções e negue em cada uma a ação que não lhe cabe.
+#bedrockagentcore_runtime_jwt_identity_propagation_configured
+Confere se o agente do Bedrock AgentCore recebe a identidade do usuário que fez a chamada, por meio do cabeçalho `Authorization`.
+Sem ela, o agente age com as próprias permissões, e um usuário pode alcançar dados que não deveria ver.
+Inclua `Authorization` na lista de cabeçalhos permitidos e faça o agente usar essa identidade ao chamar outros sistemas.
+#bedrockagentcore_runtime_vpc_configured
+Confere se os agentes do Bedrock AgentCore rodam na rede privada da empresa (VPC), e não na rede pública padrão.
+Na rede pública, um agente manipulado pode enviar dados para fora sem passar pelos controles da empresa.
+Use o modo VPC, com sub-redes privadas, regras restritivas e endpoints para os serviços necessários.
+#cloudformation_stack_cdktoolkit_bootstrap_version
+Confere se a estrutura inicial do AWS CDK (`CDKToolkit`) está na versão mínima recomendada, por padrão 21.
+Versões antigas podem ter funções com confiança ampla demais e facilitar a alteração de arquivos de implantação.
+Atualize a estrutura em todas as contas e regiões, limite as contas confiáveis e proteja a pilha contra exclusão.
+#cloudformation_stack_outputs_find_secrets
+Procura senhas, chaves e tokens nas saídas (Outputs) das pilhas do CloudFormation.
+Quem pode consultar a pilha consegue ler esses segredos e usá-los para acessar outros recursos.
+Remova-os das saídas e guarde-os no Secrets Manager ou no Parameter Store. Marque parâmetros sensíveis com `NoEcho`.
+#cloudformation_stacks_termination_protection_enabled
+Confere se as pilhas principais do CloudFormation têm proteção contra exclusão.
+Sem ela, um engano ou um invasor pode apagar todo o ambiente e seus dados.
+Ative a proteção nas pilhas importantes, restrinja quem pode desligá-la e use `DeletionPolicy: Retain` nos dados.
+#cloudfront_distributions_custom_ssl_certificate
+Confere se a distribuição do CloudFront usa um certificado do seu domínio, e não o padrão `*.cloudfront.net`.
+Com o certificado padrão, o seu domínio não funciona corretamente com HTTPS, e há menos controle sobre a segurança da conexão.
+Use um certificado próprio para os seus domínios, com uma política TLS atual, e monitore o vencimento.
+#cloudfront_distributions_default_root_object
+Confere se o CloudFront tem uma página inicial padrão, como `index.html`, para o endereço raiz do site.
+Sem ela, o visitante pode ver uma lista de arquivos, conteúdo indevido ou uma página de erro.
+Defina uma página inicial segura, bloqueie o acesso direto à origem e teste o endereço raiz.
+#cloudfront_distributions_field_level_encryption_enabled
+Confere se o CloudFront criptografa campos específicos dos formulários, como dados de cartão.
+Sem isso, dados sensíveis podem aparecer em texto claro em registros e sistemas intermediários.
+Ative a criptografia por campo para dados sensíveis e limite quem pode usar as chaves para decifrá-los.
+#cloudfront_distributions_geo_restrictions_enabled
+Confere se o CloudFront limita o acesso por país.
+Sem limite, o conteúdo fica acessível em regiões sem licença ou com restrições legais e mais exposto a robôs e fraudes.
+Se fizer sentido para o negócio, permita somente os países atendidos. Complete com WAF e monitoramento.
+#cloudfront_distributions_https_enabled
+Confere se o CloudFront obriga os visitantes a usar HTTPS.
+Com HTTP liberado, alguém no caminho pode ler dados, roubar sessões ou alterar as páginas.
+Defina `viewer_protocol_policy` como `https-only` ou `redirect-to-https`.
+#cloudfront_distributions_https_sni_enabled
+Confere se o CloudFront atende HTTPS pelo recurso SNI, em vez de usar um IP dedicado.
+O IP dedicado custa mais e dificulta o crescimento e a troca de certificados.
+Use `sni-only` e reserve o IP dedicado para clientes antigos que não funcionam sem ele.
+#cloudfront_distributions_logging_enabled
+Confere se o CloudFront registra os acessos por pelo menos um dos métodos disponíveis.
+Sem registros, ataques de robôs e tentativas de senha passam despercebidos, e a investigação fica limitada.
+Ative os registros em todas as distribuições, com retenção, acesso restrito e alertas.
+#cloudfront_distributions_multiple_origin_failover_configured
+Confere se o CloudFront tem pelo menos duas origens para trocar automaticamente quando uma falha.
+Com uma só origem, qualquer falha nela derruba ou atrasa o site.
+Crie um grupo com origem principal e reserva em locais independentes e teste a troca regularmente.
+#cloudfront_distributions_origin_traffic_encrypted
+Confere se a conexão entre o CloudFront e o servidor de origem é criptografada.
+Sem HTTPS nesse trecho, dados e senhas podem ser lidos ou alterados no caminho.
+Defina `origin_protocol_policy` como `https-only` e use TLS 1.2 ou superior.
+#cloudfront_distributions_pqc_tls_enabled
+Confere se o CloudFront usa a política `TLSv1.3_2025`, que resiste a computadores quânticos.
+O tráfego capturado hoje poderia ser decifrado no futuro por computadores quânticos.
+Use um certificado próprio com SNI e defina a versão mínima como `TLSv1.3_2025`. Clientes antigos sem TLS 1.3 deixarão de conectar.

@@ -1,0 +1,136 @@
+#firehose_stream_encrypted_at_rest
+Confere se cada fluxo do Firehose, serviço que entrega dados a outros destinos, criptografa os dados que guarda.
+Sem isso, quem acessar o armazenamento pode ler ou alterar informações.
+Ative a criptografia KMS no próprio fluxo, mesmo que a origem já seja criptografada, e proteja também o destino.
+#fms_policy_compliant
+Confere se as políticas do Firewall Manager existem e são cumpridas em toda a organização.
+Contas fora da regra podem ficar sem proteção contra ataques e acessos abertos.
+Defina políticas obrigatórias, corrija os recursos fora do padrão e monitore as mudanças.
+#fsx_file_system_copy_tags_to_backups_enabled
+Confere se os sistemas de arquivos FSx copiam suas etiquetas para os backups.
+Backups sem etiqueta podem escapar das regras de acesso e retenção.
+Ative `copy_tags_to_backups` e padronize etiquetas como dono, ambiente e tipo de dado.
+#fsx_file_system_copy_tags_to_volumes_enabled
+Confere se os sistemas FSx copiam suas etiquetas para os volumes.
+Volumes sem etiqueta podem ficar fora de regras de acesso, backup e monitoramento.
+Ative `copy_tags_to_volumes` e adote etiquetas obrigatórias.
+#fsx_windows_file_system_multi_az_enabled
+Confere se o FSx para Windows funciona em mais de uma zona de disponibilidade.
+Com uma só zona, uma falha pode deixar os arquivos indisponíveis por muito tempo.
+Use `MULTI_AZ_1` em produção, teste a troca e mantenha backups verificados.
+#glacier_vaults_policy_public_access
+Confere se os cofres de arquivos do Glacier permitem acesso público.
+Qualquer pessoa poderia ler ou apagar arquivos e gerar custos.
+Remova `Principal: '*'`, libere só identidades específicas e use Vault Lock para dados que não podem ser alterados.
+#glue_catalog_connection_no_secrets
+Procura senhas, chaves e tokens nas conexões do AWS Glue, serviço de preparação de dados.
+Esses valores podem ser vistos em telas e registros e usados para acessar bancos.
+Guarde-os no Secrets Manager ou no Parameter Store e troque os que foram expostos.
+#glue_data_catalogs_connection_passwords_encryption_enabled
+Confere se o catálogo do Glue criptografa as senhas das conexões.
+Sem isso, usuários com acesso ao catálogo podem descobrir senhas de bancos.
+Ative a criptografia de senhas com chave KMS e limite quem pode usar a chave.
+#glue_data_catalogs_metadata_encryption_enabled
+Confere se o catálogo do Glue criptografa as descrições dos dados, como tabelas e locais.
+Essas informações ajudam um invasor a encontrar dados valiosos.
+Ative `SSE-KMS`, de preferência com chave da empresa, e restrinja o acesso ao catálogo.
+#glue_data_catalogs_not_publicly_accessible
+Confere se o catálogo de dados do Glue está aberto ao público.
+Pessoas de fora podem conhecer sua estrutura de dados ou alterar tabelas.
+Remova `Principal: *`, libere só identidades específicas e considere o Lake Formation para compartilhar.
+#glue_database_connections_ssl_enabled
+Confere se as conexões do Glue com bancos de dados exigem criptografia.
+Sem ela, senhas, consultas e resultados podem ser lidos ou alterados no caminho.
+Defina `JDBC_ENFORCE_SSL=true`, valide certificados e use rede privada.
+#glue_development_endpoints_cloudwatch_logs_encryption_enabled
+Confere se os ambientes de desenvolvimento do Glue criptografam os registros no CloudWatch.
+Os registros podem conter senhas e amostras de dados.
+Associe uma configuração de segurança que criptografe os registros com KMS e restrinja a leitura.
+#glue_development_endpoints_job_bookmark_encryption_enabled
+Confere se os ambientes de desenvolvimento do Glue criptografam os marcadores que indicam até onde os dados foram processados.
+Sem isso, alguém pode descobrir caminhos de dados ou alterar o processamento.
+Associe uma configuração de segurança com criptografia dos marcadores e controle a chave KMS.
+#glue_development_endpoints_s3_encryption_enabled
+Confere se os ambientes de desenvolvimento do Glue criptografam o que gravam no S3.
+Resultados, arquivos temporários e códigos podem ser lidos se o acesso vazar.
+Associe uma configuração de segurança com criptografia S3, de preferência `SSE-KMS`.
+#glue_etl_jobs_amazon_s3_encryption_enabled
+Confere se as tarefas do Glue criptografam os resultados gravados no S3.
+Dados sem criptografia podem ficar expostos por erro de permissão ou credencial roubada.
+Exija uma configuração de segurança com criptografia S3, de preferência `SSE-KMS`.
+#glue_etl_jobs_cloudwatch_logs_encryption_enabled
+Confere se as tarefas do Glue criptografam seus registros no CloudWatch.
+Registros podem revelar senhas, dados pessoais e detalhes dos bancos.
+Associe uma configuração de segurança com `SSE-KMS` e limite quem lê os registros.
+#glue_etl_jobs_job_bookmark_encryption_enabled
+Confere se as tarefas do Glue criptografam os marcadores que controlam o progresso.
+Se forem alterados, dados podem ser ignorados ou processados de novo.
+Associe uma configuração de segurança e ative a criptografia dos marcadores, como `CSE-KMS`.
+#glue_etl_jobs_logging_enabled
+Confere se as tarefas do Glue enviam registros contínuos ao CloudWatch.
+Sem eles, falhas e uso indevido podem passar despercebidos.
+Ative `--enable-continuous-cloudwatch-log`, defina retenção e crie alertas.
+#glue_etl_jobs_no_secrets_in_arguments
+Procura senhas, chaves e tokens nos parâmetros padrão das tarefas do Glue.
+Quem visualizar a tarefa ou os registros pode usar esses segredos.
+Use o Secrets Manager ou o Parameter Store, informe só o nome do segredo e troque os expostos.
+#glue_ml_transform_encrypted_at_rest
+Confere se as transformações de aprendizado de máquina do Glue criptografam os dados do usuário.
+Sem isso, amostras e regras de dados podem ser lidas indevidamente.
+Ative a criptografia KMS, de preferência com chave da empresa, e monitore o uso.
+#guardduty_ai_protection_enabled
+Confere se o GuardDuty, que detecta ameaças na AWS, monitora serviços de inteligência artificial. Onde o recurso não existe, o resultado é manual.
+Sem isso, alguém com credenciais roubadas pode usar modelos, gerar custos e acessar informações sem ser notado.
+Ative a proteção de IA nas contas e regiões que usam esses serviços e revise os alertas.
+#guardduty_centrally_managed
+Confere se o GuardDuty é administrado de forma central para várias contas.
+Sem isso, ameaças em algumas contas podem passar despercebidas.
+Defina uma conta administradora, inclua todas as contas e ative a inclusão automática das novas.
+#guardduty_delegated_admin_enabled_all_regions
+Confere se o GuardDuty tem uma conta administradora, está ativo em todas as regiões habilitadas e inclui contas novas automaticamente.
+Regiões ou contas sem monitoramento podem ser usadas por invasores.
+Configure a administração pelo AWS Organizations e ative o serviço em todas as regiões habilitadas.
+#guardduty_ec2_malware_protection_enabled
+Confere se o GuardDuty procura programas maliciosos nos discos de máquinas EC2 e contêineres.
+Sem isso, uma infecção pode permanecer escondida.
+Ative a proteção contra malware em todas as contas e regiões e encaminhe os alertas à equipe responsável.
+#guardduty_eks_audit_log_enabled
+Confere se o GuardDuty analisa os registros de auditoria do Kubernetes no EKS.
+Sem isso, roubo de segredos e mudanças de permissão podem passar despercebidos.
+Ative o recurso em todas as regiões necessárias e envie os alertas para acompanhamento.
+#guardduty_eks_runtime_monitoring_enabled
+Confere se o GuardDuty acompanha processos, arquivos e conexões dentro do EKS.
+Sem isso, programas maliciosos em contêineres podem não ser detectados.
+Ative o monitoramento com instalação automática do agente e confira se todos os clusters estão cobertos.
+#guardduty_is_enabled
+Confere se o GuardDuty está ativo em cada região, sem estar suspenso.
+Sem ele, invasões, roubo de dados e uso indevido podem passar despercebidos.
+Ative o GuardDuty em todas as contas e regiões e encaminhe os alertas a quem possa agir.
+#guardduty_lambda_protection_enabled
+Confere se o GuardDuty analisa a atividade de rede das funções Lambda.
+Sem isso, uma função comprometida pode enviar dados para fora sem ser notada.
+Ative a proteção para Lambda em todas as contas e regiões e restrinja as saídas de rede.
+#guardduty_no_high_severity_findings
+Confere se há alertas de severidade alta abertos no GuardDuty.
+Eles podem indicar uma invasão em andamento.
+Trate cada um como incidente: isole o recurso, troque as credenciais e investigue.
+#guardduty_rds_protection_enabled
+Confere se o GuardDuty analisa logins em bancos RDS e Aurora.
+Sem isso, o uso de senhas roubadas pode passar despercebido.
+Ative a proteção para RDS em todas as contas e regiões e responda aos alertas.
+#guardduty_runtime_monitoring_enabled
+Confere se o GuardDuty acompanha processos, arquivos e conexões em EC2, ECS no Fargate e EKS. O recurso antigo só para EKS não basta.
+Sem isso, programas maliciosos em execução podem não ser vistos.
+Ative o monitoramento unificado com agente automático e confira a cobertura real.
+#guardduty_s3_protection_enabled
+Confere se o GuardDuty analisa a leitura, gravação e exclusão de arquivos no S3.
+Sem isso, cópia em massa e destruição de dados podem passar despercebidas.
+Ative a proteção para S3 em todas as contas e regiões e revise os alertas.
+#iam_administrator_access_with_mfa
+Confere se todos os usuários de grupos administradores têm segundo fator de autenticação (MFA).
+Sem ele, uma senha roubada pode dar controle total da conta.
+Exija MFA para todos os administradores, de preferência com chave física, e remova acessos sem uso.
+#iam_avoid_root_usage
+Confere se o usuário raiz (`root`), que tem poder total na conta, foi usado recentemente.
+O uso rotineiro aumenta o estrago possível se a credencial for roubada.
+Use funções administrativas no dia a dia, proteja o root com MFA, remova suas chaves e crie alerta de uso.

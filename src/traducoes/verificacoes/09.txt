@@ -1,0 +1,140 @@
+#ecs_cluster_container_insights_enabled
+Confere se os clusters ECS, onde rodam contêineres, coletam métricas detalhadas com o Container Insights.
+Sem elas, falhas, sobrecarga e uso indevido demoram mais a ser notados.
+Ative o Container Insights, de preferência no modo `enhanced`, e crie alertas para as métricas críticas.
+#ecs_service_fargate_latest_platform_version
+Confere se os serviços ECS no Fargate usam a versão mais recente da plataforma.
+Versões antigas podem ter falhas conhecidas que permitem invasão ou instabilidade.
+Use `platformVersion` como `LATEST`. Se fixar uma versão, acompanhe os lançamentos e atualize logo.
+#ecs_service_no_assign_public_ip
+Confere se os serviços ECS dão IP público automaticamente aos contêineres.
+Com IP público, eles podem ser varridos e atacados diretamente da internet.
+Desative `assignPublicIp` e publique o serviço por um balanceador, com a saída por NAT.
+#ecs_task_definitions_containers_readonly_access
+Confere se o sistema de arquivos principal dos contêineres ECS é somente leitura.
+Se permitir escrita, um invasor pode alterar programas e deixar código malicioso.
+Defina `readonlyRootFilesystem: true` e libere escrita só nos volumes necessários.
+#ecs_task_definitions_host_namespace_not_shared
+Confere se os contêineres ECS enxergam os processos da máquina hospedeira, com `pidMode` em `host`.
+Um contêiner invadido pode observar ou interferir em outros processos.
+Use `pidMode=task` ou o padrão isolado e reserve `host` para diagnósticos controlados.
+#ecs_task_definitions_host_networking_mode_users
+Confere se contêineres ECS usam a rede da máquina hospedeira e rodam como `root` ou sem usuário definido.
+Essa combinação facilita capturar tráfego, imitar serviços e explorar a máquina.
+Prefira a rede `awsvpc`. Se `host` for necessário, use um usuário comum e permissões mínimas.
+#ecs_task_definitions_logging_block_mode
+Confere se os contêineres ECS enviam registros sem bloquear a aplicação (`non-blocking`).
+No modo bloqueante, um problema no serviço de registros pode travar ou reiniciar a aplicação.
+Defina `logConfiguration.mode` como `non-blocking` e ajuste `max-buffer-size`. Monitore possíveis perdas de registros.
+#ecs_task_definitions_logging_enabled
+Confere se todos os contêineres da definição de tarefa ECS têm um destino para os registros.
+Sem registros, invasões e falhas ficam difíceis de descobrir e investigar.
+Configure um `logDriver` por contêiner e envie os registros a um local central, protegido e com retenção.
+#ecs_task_definitions_no_environment_secrets
+Procura senhas, chaves e tokens nas variáveis de ambiente das tarefas ECS.
+Quem vê a configuração ou acessa o contêiner pode usar esses segredos em outros sistemas.
+Use o Secrets Manager ou o Parameter Store e troque os segredos já expostos.
+#ecs_task_definitions_no_privileged_containers
+Confere se há contêineres ECS em modo privilegiado, com poderes próximos aos da máquina hospedeira.
+Se um deles for invadido, o atacante pode controlar a máquina e os outros contêineres.
+Use `privileged: false`, um usuário comum e só as permissões necessárias.
+#ecs_task_set_no_assign_public_ip
+Confere se os conjuntos de tarefas do ECS recebem IP público automaticamente.
+Os contêineres ficam diretamente expostos a varreduras e ataques.
+Desative o IP público e use sub-redes privadas atrás de um balanceador ou API Gateway.
+#efs_access_point_enforce_root_directory
+Confere se os pontos de acesso do EFS limitam o cliente a uma pasta específica, em vez da raiz `/`.
+Com acesso à raiz, um aplicativo pode ler ou apagar dados de outros.
+Defina uma pasta própria para cada aplicativo em `Path`.
+#efs_access_point_enforce_user_identity
+Confere se cada ponto de acesso do EFS impõe uma identidade de usuário definida.
+Sem isso, um cliente pode se passar por outro usuário e acessar arquivos indevidos.
+Defina `uid` e `gid` com permissões mínimas, sem usar `0`, e um ponto de acesso por aplicativo.
+#efs_encryption_at_rest_enabled
+Confere se os arquivos guardados no EFS são criptografados.
+Sem isso, quem obtiver o armazenamento ou um backup pode ler os dados.
+Crie sistemas de arquivos com criptografia KMS. Os existentes sem ela precisam ter os dados migrados.
+#efs_have_backup_enabled
+Confere se o EFS tem backup automático.
+Exclusão, erro ou sequestro de dados pode causar perda definitiva.
+Defina a política de backup como `ENABLED`, guarde cópias protegidas e teste a restauração.
+#efs_mount_target_not_publicly_accessible
+Confere se os pontos de conexão do EFS estão em sub-redes que distribuem IPs públicos.
+Isso enfraquece o isolamento e pode facilitar o acesso indevido aos arquivos.
+Use sub-redes privadas com `mapPublicIpOnLaunch=false` e libere NFS só para sistemas conhecidos.
+#efs_multi_az_enabled
+Confere se o EFS é regional e tem pontos de conexão em mais de uma zona de disponibilidade.
+Com um só ponto, uma falha na zona pode impedir o acesso aos arquivos.
+Use EFS regional para dados críticos e crie um ponto de conexão em cada zona usada.
+#efs_not_publicly_accessible
+Confere se a política do EFS permite acesso público ou a qualquer cliente da rede. Sem política, a rede toda tem acesso.
+Uma máquina invadida pode copiar, alterar ou apagar arquivos.
+Libere só as identidades necessárias, exija o ponto de conexão e ative o bloqueio de acesso público.
+#eks_cluster_deletion_protection_enabled
+Confere se o cluster EKS, serviço de Kubernetes da AWS, tem proteção contra exclusão.
+Um engano ou uma conta invadida pode remover o cluster e parar os sistemas.
+Ative `deletionProtection=true` nos clusters críticos e limite quem pode desativá-la.
+#eks_cluster_kms_cmk_encryption_in_secrets_enabled
+Confere se o EKS protege os segredos do Kubernetes com criptografia KMS.
+Sem essa camada, quem acessar os dados do cluster pode obter senhas e tokens.
+Ative a criptografia de segredos com chave da empresa e limite quem pode ler segredos e usar a chave.
+#eks_cluster_network_policy_enabled
+Confere se o EKS restringe a comunicação entre os contêineres com `NetworkPolicy`.
+Sem regras, um contêiner invadido pode alcançar todos os outros.
+Bloqueie tudo por padrão e libere só as comunicações necessárias.
+#eks_cluster_not_publicly_accessible
+Confere se o endereço de administração do EKS aceita conexões de toda a internet.
+Isso permite tentativas de invasão que podem expor segredos e alterar sistemas.
+Prefira acesso privado. Se precisar do público, libere só os endereços da administração.
+#eks_cluster_private_nodes_enabled
+Confere se o endereço de administração do EKS pode ser acessado pela rede privada (`endpointPrivateAccess`).
+Sem isso, a administração depende do endereço público, que é mais exposto.
+Ative o acesso privado e desligue ou restrinja o público.
+#eks_cluster_uses_a_supported_version
+Confere se o EKS usa uma versão do Kubernetes igual ou superior à mínima definida.
+Versões sem suporte deixam de receber correções e podem causar falhas.
+Atualize regularmente o cluster, os nós e os complementos. Teste os aplicativos antes.
+#eks_cluster_vpc_cni_network_policy_enforced
+Confere se o complemento de rede VPC CNI do EKS está configurado para aplicar as regras `NetworkPolicy`. As regras em si não são avaliadas.
+Sem essa opção, as regras podem existir e não ter efeito algum.
+Defina `enableNetworkPolicy` como `true` e crie regras que liberem só o necessário.
+#eks_control_plane_logging_all_types_enabled
+Confere se o EKS guarda todos os registros de controle: `api`, `audit`, `authenticator`, `controllerManager` e `scheduler`.
+Se faltar algum, acessos indevidos e falhas podem ficar sem explicação.
+Ative os cinco tipos, com retenção, acesso restrito e alertas.
+#elasticache_cluster_uses_public_subnet
+Confere se os caches do ElastiCache estão em sub-redes públicas.
+Uma configuração errada pode permitir leitura, alteração ou interrupção dos dados.
+Use apenas sub-redes privadas e libere o acesso só aos aplicativos necessários.
+#elasticache_redis_cluster_auto_minor_version_upgrades
+Confere se o Redis no ElastiCache recebe atualizações menores automaticamente.
+Sem elas, falhas conhecidas podem ficar abertas por mais tempo.
+Ative `AutoMinorVersionUpgrade`, escolha uma janela de manutenção e teste antes em homologação.
+#elasticache_redis_cluster_automatic_failover_enabled
+Confere se o Redis troca sozinho para uma réplica quando o servidor principal falha.
+Sem isso, o serviço pode ficar parado até uma intervenção manual.
+Ative a troca automática, mantenha uma réplica em outra zona e teste o processo.
+#elasticache_redis_cluster_backup_enabled
+Confere se o Redis tem backup automático guardado por pelo menos 7 dias.
+Sem ele, dados apagados ou corrompidos podem não ser recuperados.
+Ative os backups com retenção adequada e teste a restauração.
+#elasticache_redis_cluster_in_transit_encryption_enabled
+Confere se o Redis usa TLS nas conexões com aplicativos e entre servidores.
+Sem isso, senhas e dados podem ser lidos ou alterados no caminho.
+Ative `TransitEncryptionEnabled=true`, exija TLS 1.2 ou superior e valide os certificados.
+#elasticache_redis_cluster_multi_az_enabled
+Confere se o Redis distribui servidores em mais de uma zona, com troca automática.
+Uma falha na zona pode derrubar o cache e sobrecarregar o banco de dados.
+Ative Multi-AZ, mantenha réplicas em zonas diferentes e teste a troca.
+#elasticache_redis_cluster_rest_encryption_enabled
+Confere se o Redis criptografa os dados em disco e os backups.
+Sem isso, uma cópia pode revelar senhas, tokens e dados pessoais.
+Use criptografia KMS. Ela é definida na criação, então planeje a migração dos grupos existentes.
+#elasticache_redis_replication_group_auth_enabled
+Confere se versões do Redis anteriores à `6.0` exigem senha (`AUTH`). Da `6.0` em diante, pede a revisão das regras de acesso.
+Sem autenticação, clientes com acesso à rede podem ler, alterar ou apagar dados.
+Nas versões antigas, ative `AUTH` com TLS. Nas novas, use perfis de acesso com permissões mínimas.
+#elasticbeanstalk_environment_cloudwatch_logging_enabled
+Confere se os ambientes do Elastic Beanstalk enviam registros ao CloudWatch Logs.
+Registros guardados só na máquina podem sumir ou ser apagados por um invasor.
+Ative `StreamLogs`, defina a retenção, restrinja o acesso e crie alertas.

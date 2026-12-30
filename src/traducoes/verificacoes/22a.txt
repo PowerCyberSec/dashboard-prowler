@@ -1,0 +1,44 @@
+#defender_ensure_defender_for_app_services_is_on
+Confere se a assinatura Azure tem o plano `Standard` do Microsoft Defender para aplicativos do App Service.
+Sem ele, invasões e alterações nos aplicativos podem passar despercebidas.
+Ative o plano nas assinaturas que usam esse recurso, avalie o custo e encaminhe os alertas a quem possa agir.
+#defender_ensure_defender_for_arm_is_on
+Confere se a assinatura Azure tem o plano `Standard` do Microsoft Defender para operações de gerenciamento do Azure (Resource Manager).
+Sem ele, mudanças maliciosas, como dar permissões ou desligar registros, podem passar despercebidas.
+Ative o plano nas assinaturas que usam esse recurso, avalie o custo e encaminhe os alertas a quem possa agir.
+#defender_ensure_defender_for_azure_sql_databases_is_on
+Confere se a assinatura Azure tem o plano `Standard` do Microsoft Defender para bancos Azure SQL.
+Sem ele, tentativas de senha, consultas maliciosas e roubo de dados podem passar despercebidos.
+Ative o plano nas assinaturas que usam esse recurso, avalie o custo e encaminhe os alertas a quem possa agir.
+#defender_ensure_defender_for_containers_is_on
+Confere se a assinatura Azure tem o plano `Standard` do Microsoft Defender para contêineres e Kubernetes.
+Sem ele, imagens maliciosas, invasões e roubo de segredos podem passar despercebidos.
+Ative o plano nas assinaturas que usam esse recurso, avalie o custo e encaminhe os alertas a quem possa agir.
+#defender_ensure_defender_for_cosmosdb_is_on
+Confere se a assinatura Azure tem o plano `Standard` do Microsoft Defender para bancos Cosmos DB.
+Sem ele, acessos estranhos e roubo de dados podem passar despercebidos.
+Ative o plano nas assinaturas que usam esse recurso, avalie o custo e encaminhe os alertas a quem possa agir.
+#defender_ensure_defender_for_dns_is_on
+Confere se a assinatura Azure tem o plano `Standard` do Microsoft Defender para consultas de DNS.
+Sem ele, conexões com sites maliciosos e vazamento de dados podem passar despercebidos.
+Ative o plano nas assinaturas que usam esse recurso, avalie o custo e encaminhe os alertas a quem possa agir.
+#defender_ensure_defender_for_keyvault_is_on
+Confere se a assinatura Azure tem o plano `Standard` do Microsoft Defender para cofres de senhas e chaves (Key Vault).
+Sem ele, leitura em massa e exclusão de segredos podem passar despercebidas.
+Ative o plano nas assinaturas que usam esse recurso, avalie o custo e encaminhe os alertas a quem possa agir.
+#defender_ensure_defender_for_os_relational_databases_is_on
+Confere se a assinatura Azure tem o plano `Standard` do Microsoft Defender para bancos de código aberto, como MySQL e PostgreSQL.
+Sem ele, tentativas de senha e roubo de dados podem passar despercebidos.
+Ative o plano nas assinaturas que usam esse recurso, avalie o custo e encaminhe os alertas a quem possa agir.
+#defender_ensure_defender_for_server_is_on
+Confere se a assinatura Azure tem o plano `Standard` do Microsoft Defender para servidores e máquinas virtuais.
+Sem ele, programas maliciosos e roubo de credenciais podem passar despercebidos.
+Ative o plano nas assinaturas que usam esse recurso, avalie o custo e encaminhe os alertas a quem possa agir.
+#defender_ensure_defender_for_sql_servers_is_on
+Confere se a assinatura Azure tem o plano `Standard` do Microsoft Defender para SQL Server instalado em máquinas.
+Sem ele, tentativas de senha, consultas maliciosas e roubo de dados podem passar despercebidos.
+Ative o plano nas assinaturas que usam esse recurso, avalie o custo e encaminhe os alertas a quem possa agir.
+#defender_ensure_defender_for_storage_is_on
+Confere se a assinatura Azure tem o plano `Standard` do Microsoft Defender para contas de armazenamento.
+Sem ele, cópia, alteração ou exclusão indevida de arquivos pode passar despercebida.
+Ative o plano nas assinaturas que usam esse recurso, avalie o custo e encaminhe os alertas a quem possa agir.

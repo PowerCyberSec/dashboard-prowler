@@ -1,0 +1,132 @@
+#autoscaling_group_elb_health_check_enabled
+Confere se os grupos do Auto Scaling ligados a um balanceador usam o teste de saúde do próprio balanceador.
+Sem esse teste, o grupo pode manter máquinas que não respondem aos usuários, causando erros e custo desnecessário.
+Ative o teste de saúde do ELB no grupo e ajuste os tempos de espera para evitar trocas desnecessárias.
+#autoscaling_group_launch_configuration_no_public_ip
+Confere se o Auto Scaling cria máquinas com endereço IP público.
+Máquinas acessíveis pela internet ficam expostas a varreduras, tentativas de senha e invasões.
+Use sub-redes privadas e `AssociatePublicIpAddress=false`. Publique serviços por balanceador e administre as máquinas por SSM ou VPN.
+#autoscaling_group_launch_configuration_requires_imdsv2
+Confere se as máquinas criadas pelo Auto Scaling exigem o IMDSv2, versão mais segura do serviço que entrega dados e credenciais à instância.
+Na versão antiga, uma falha na aplicação pode permitir o roubo das credenciais da máquina.
+Defina `http_tokens=required`. Se o serviço de metadados não for usado, desative-o.
+#autoscaling_group_multiple_az
+Confere se o grupo do Auto Scaling distribui máquinas em mais de uma zona de disponibilidade.
+Com uma só zona, uma falha local pode derrubar o serviço e impedir a criação de novas máquinas.
+Distribua o grupo em pelo menos duas zonas e use um balanceador para dividir o tráfego.
+#autoscaling_group_multiple_instance_types
+Confere se o grupo do Auto Scaling usa pelo menos dois tipos de instância em cada zona e mais de uma zona.
+Com pouca variedade, a falta de um tipo de máquina pode impedir o crescimento do serviço e causar lentidão.
+Use uma política de instâncias mistas, com famílias e tamanhos diferentes em várias zonas.
+#autoscaling_group_using_ec2_launch_template
+Confere se os grupos do Auto Scaling usam um modelo de lançamento (launch template) do EC2.
+Sem o modelo, não há um padrão com histórico de versões, e as máquinas podem ser criadas com configurações diferentes e inseguras.
+Adote modelos de lançamento com versões aprovadas, IMDSv2, disco criptografado e permissões mínimas.
+#awslambda_function_env_vars_not_encrypted_with_cmk
+Confere se as variáveis de ambiente das funções Lambda são criptografadas com uma chave KMS da própria empresa.
+Com a chave padrão da AWS, a empresa não controla a troca, a auditoria nem o bloqueio da chave.
+Use uma chave KMS própria, com troca automática e acesso só para a função. Guarde senhas no Secrets Manager, não nas variáveis.
+#awslambda_function_inside_vpc
+Confere se a função Lambda está ligada a uma rede privada (VPC), com sub-redes e grupos de segurança definidos.
+Sem isso, há menos controle sobre para onde a função envia dados, e ela pode não alcançar bancos privados.
+Ligue a função a sub-redes privadas com regras restritivas. Prefira endpoints de VPC para acessar serviços da AWS.
+#awslambda_function_invoke_api_operations_cloudtrail_logging_enabled
+Confere se o CloudTrail registra cada execução das funções Lambda.
+Sem esse registro, não dá para saber quem executou a função, quando e de onde.
+Ative os eventos de dados do CloudTrail para `AWS::Lambda::Function`, centralize os registros e crie alertas para execuções estranhas.
+#awslambda_function_no_dead_letter_queue
+Confere se a função Lambda tem uma fila para guardar execuções assíncronas que falharam (Dead Letter Queue).
+Sem essa fila, os eventos com falha são perdidos depois das tentativas, sem aviso e sem chance de reprocessar.
+Configure uma fila SQS para as falhas, dê à função permissão de envio e crie um alerta quando houver mensagens.
+#awslambda_function_no_secrets_in_code
+Procura senhas, chaves e tokens escritos no código das funções Lambda.
+Se o código vazar, um invasor pode usar esses segredos para acessar bancos e outros sistemas.
+Guarde segredos no Secrets Manager ou no Parameter Store e busque-os durante a execução. Inclua uma busca por segredos no processo de publicação.
+#awslambda_function_no_secrets_in_variables
+Procura senhas, chaves e tokens nas variáveis de ambiente das funções Lambda.
+Quem pode ler a configuração ou os registros da função pode obter esses segredos e acessar outros sistemas.
+Use o Secrets Manager ou o Parameter Store, com acesso mínimo. Troque as chaves que já ficaram expostas.
+#awslambda_function_not_publicly_accessible
+Confere se a política da função Lambda permite que qualquer pessoa a execute.
+Alguém de fora poderia executar a função com as permissões dela, acessar dados, fazer alterações e gerar custos.
+Remova o acesso público. Libere somente contas, funções ou serviços específicos, com condições como `AWS:SourceAccount`.
+#awslambda_function_url_cors_policy
+Confere se a URL da função Lambda aceita chamadas vindas de qualquer site (`*` em `AllowOrigins`).
+Qualquer site poderia chamar a função pelo navegador de um usuário e ler as respostas.
+Permita somente domínios confiáveis e limite os métodos aceitos. Prefira acesso com autenticação `AWS_IAM`.
+#awslambda_function_url_public
+Confere se a URL da função Lambda exige autenticação da AWS ou aceita qualquer pessoa.
+Sem autenticação, qualquer pessoa pode executar a função, obter dados e gerar custos com muitas chamadas.
+Defina a autenticação `AWS_IAM` e libere `lambda:InvokeFunctionUrl` só para quem precisa.
+#awslambda_function_using_cross_account_layers
+Confere se as camadas (pacotes de código compartilhado) usadas pela função Lambda são da própria conta AWS.
+Se a conta externa for invadida, o código alterado passa a rodar com as permissões das suas funções.
+Hospede as camadas na sua conta. Para fornecedores aprovados, fixe uma versão específica e revise cada atualização.
+#awslambda_function_using_supported_runtimes
+Confere se as funções Lambda usam versões de linguagem que ainda recebem suporte. Exemplos sem suporte: `python3.8` e `nodejs14.x`.
+Versões antigas não recebem correções de segurança e podem impedir atualizações da função.
+Atualize para uma versão com suporte, teste antes de publicar e acompanhe os avisos de fim de suporte.
+#awslambda_function_vpc_multi_az
+Confere se as funções Lambda ligadas a uma VPC usam sub-redes em pelo menos duas zonas de disponibilidade.
+Com uma só zona, uma falha local pode impedir a execução da função e atrasar eventos importantes.
+Configure sub-redes em zonas diferentes e teste o funcionamento quando uma delas falha.
+#awslambda_layer_no_secrets_in_content
+Procura senhas, chaves e tokens dentro das camadas (pacotes de código compartilhado) das funções Lambda.
+Um segredo na camada chega a todas as funções que a usam e pode dar acesso a bancos e outros sistemas.
+Retire os segredos da camada e use o Secrets Manager ou o Parameter Store.
+#backup_plans_exist
+Confere se existe pelo menos um plano no AWS Backup que agende e mantenha cópias dos recursos.
+Sem plano, uma exclusão ou falha pode causar perda definitiva de dados e longa parada.
+Crie planos com frequência e prazo de retenção definidos. Teste a restauração regularmente e, se possível, mantenha cópias em outra região ou conta.
+#backup_recovery_point_encrypted
+Confere se as cópias guardadas no AWS Backup são criptografadas.
+Quem conseguir acesso ao cofre poderia ler ou copiar dados sem criptografia.
+Criptografe todas as cópias com KMS, de preferência com chave da empresa, e restrinja o acesso ao cofre.
+#backup_reportplans_exist
+Confere se ambientes com planos de backup também geram relatórios dos trabalhos ou da conformidade.
+Sem relatórios, falhas de backup podem ficar escondidas até o dia em que a restauração for necessária.
+Crie relatórios que cubram as contas e regiões importantes, revise-os e gere alertas para falhas.
+#backup_vaults_encrypted
+Confere se os cofres do AWS Backup usam criptografia com uma chave KMS.
+Sem criptografia, credenciais ou armazenamento comprometidos podem expor todas as cópias.
+Criptografe cada cofre com uma chave KMS da empresa e separe quem administra a chave de quem opera os backups.
+#backup_vaults_exist
+Confere se existe pelo menos um cofre do AWS Backup na conta e na região.
+Sem cofre, não há onde guardar cópias, e dados podem ser perdidos após exclusão, sequestro digital ou erro.
+Crie um cofre em cada região necessária, com criptografia, acesso restrito e proteção contra exclusão.
+#backup_vaults_lock_enabled
+Confere se os cofres do AWS Backup têm a trava Vault Lock, que impede apagar cópias antes do prazo.
+Sem a trava, um invasor com permissões altas pode apagar os backups antes de sequestrar os dados.
+Ative o Vault Lock. Valide o prazo antes: no modo de conformidade, a trava não pode ser desfeita depois do período inicial.
+#batch_job_definition_no_secrets
+Procura senhas, chaves e tokens nas variáveis e nos comandos das definições de trabalho do AWS Batch.
+Esses segredos podem aparecer em registros e consultas e dar acesso a bancos e outros serviços.
+Guarde-os no Secrets Manager ou no Parameter Store e entregue-os ao trabalho durante a execução.
+#bedrock_agent_guardrail_enabled
+Confere se os agentes do Bedrock têm uma barreira de proteção (guardrail) para filtrar entradas e respostas.
+Sem ela, o agente pode expor dados pessoais, obedecer a instruções maliciosas ou dar respostas inadequadas.
+Associe uma barreira a cada agente, com filtros de conteúdo, temas proibidos e ocultação de dados sensíveis.
+#bedrock_agent_role_least_privilege
+Confere se a função de acesso do agente do Bedrock tem só as permissões necessárias e um limite de permissões definido.
+Com permissões demais, uma instrução maliciosa enviada ao agente pode virar acesso a segredos, dados e outros recursos.
+Libere apenas as ações e os recursos necessários, evite políticas `*FullAccess` e defina um limite de permissões.
+#bedrock_agent_role_not_shared_across_agents
+Confere se cada agente do Bedrock tem sua própria função de acesso.
+Quando a função é compartilhada, um agente simples ganha as permissões de todos os outros. Também fica difícil saber qual deles fez cada ação.
+Crie uma função por agente. Depois publique uma nova versão e atualize os aliases, pois os antigos continuam usando a função compartilhada.
+#bedrock_api_key_no_administrative_privileges
+Confere se as chaves de API do Bedrock têm permissões amplas demais, como `*` ou `bedrock:*`.
+Uma chave roubada com muitas permissões pode dar acesso a dados, gerar custos altos e alterar configurações.
+Libere só as ações necessárias, impeça mudanças de identidade (`iam:*`) e prefira credenciais de curta duração.
+#bedrock_api_key_no_long_term_credentials
+Confere se há chaves de API de longa duração ativas no Bedrock. Chaves que nunca vencem recebem severidade crítica.
+Uma chave de longa duração roubada continua funcionando até vencer ou ser cancelada, com uso e custo indevidos.
+Use chaves de curta duração, válidas por até 12 horas. Apague as antigas; se precisar manter uma para testes, defina um vencimento curto.
+#bedrock_custom_model_encrypted_with_cmk
+Confere se os modelos personalizados do Bedrock usam uma chave KMS da empresa.
+O modelo pode revelar dados usados no treinamento. Com a chave da AWS, a empresa não controla nem pode bloquear a chave.
+Escolha uma chave própria ao criar a personalização. Ela não pode ser trocada depois; modelos existentes precisam ser recriados.
+#bedrock_flow_guardrail_enabled
+Confere se os fluxos do Bedrock aplicam uma barreira de proteção (guardrail) nas etapas que geram respostas.
+Sem ela, uma etapa do fluxo pode expor dados internos ou aceitar instruções maliciosas.
+Associe uma barreira a cada etapa que gera respostas e prepare o fluxo novamente para publicar a mudança.

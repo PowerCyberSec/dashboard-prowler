@@ -1,0 +1,140 @@
+#rds_cluster_non_default_port
+Confere se o cluster RDS usa uma porta diferente da padrão do banco, como `3306` ou `5432`.
+A porta padrão facilita a descoberta por programas de ataque.
+Considere outra porta como proteção extra, mas o essencial é usar rede privada, acesso restrito e TLS.
+#rds_cluster_protected_by_backup_plan
+Confere se o cluster RDS está em um plano do AWS Backup.
+Sem isso, exclusão ou corrupção pode causar perda de dados.
+Inclua o cluster em um plano, defina retenção, proteja as cópias e teste a restauração.
+#rds_cluster_storage_encrypted
+Confere se o cluster RDS criptografa os dados guardados, backups e cópias.
+Sem isso, uma cópia vazada pode ser lida diretamente.
+Crie clusters com `StorageEncrypted=true` e chave KMS. Migre os que não têm criptografia.
+#rds_instance_backup_enabled
+Confere se o banco RDS tem backup automático.
+Sem ele, dados apagados ou corrompidos podem ser perdidos.
+Defina a retenção em mais de `0` dia, conforme a necessidade do negócio, e teste a restauração.
+#rds_instance_certificate_expiration
+Confere se o certificado do banco RDS está vencido ou perto de vencer.
+Um certificado vencido pode impedir a conexão dos aplicativos.
+Troque-o com antecedência, atualize os certificados aceitos pelos aplicativos e crie alertas.
+#rds_instance_copy_tags_to_snapshots
+Confere se o banco RDS copia suas etiquetas para as cópias. No Aurora, isso é avaliado no cluster.
+Cópias sem etiqueta podem escapar das regras de acesso, retenção e custo.
+Ative `CopyTagsToSnapshot` e padronize as etiquetas.
+#rds_instance_critical_event_subscription
+Confere se há avisos de manutenção, mudança de configuração e falha nos bancos RDS.
+Sem avisos, a equipe pode demorar a perceber uma parada ou alteração.
+Assine os três tipos de evento, envie a um canal monitorado e teste.
+#rds_instance_default_admin
+Confere se o banco RDS usa um nome de administrador padrão, como `admin` ou `postgres`.
+Isso facilita tentativas de descobrir a senha.
+Use um nome próprio, contas separadas para aplicativos e senhas em um cofre.
+#rds_instance_deletion_protection
+Confere se o banco RDS tem proteção contra exclusão. No Aurora, vale a configuração do cluster.
+Um engano ou uma conta invadida pode apagar o banco.
+Ative a proteção em produção, limite quem pode desativá-la e mantenha backups.
+#rds_instance_deprecated_engine_version
+Confere se MariaDB, MySQL ou PostgreSQL usa uma versão ainda aceita pela AWS.
+Versões antigas podem ter falhas sem correção e sofrer atualização forçada.
+Planeje a atualização, faça backup, teste antes e acompanhe os prazos de suporte.
+#rds_instance_enhanced_monitoring_enabled
+Confere se o RDS envia métricas detalhadas do sistema operacional.
+Sem elas, sobrecarga e comportamentos estranhos demoram mais a aparecer.
+Ative o monitoramento avançado e crie alertas para as métricas importantes, considerando o custo.
+#rds_instance_event_subscription_parameter_groups
+Confere se há avisos quando os parâmetros dos bancos RDS mudam.
+Uma alteração pode desligar criptografia ou auditoria sem ninguém perceber.
+Assine o evento `configuration change` e envie a um canal monitorado.
+#rds_instance_event_subscription_security_groups
+Confere se há avisos de mudança ou falha nos grupos de segurança de bancos RDS.
+Uma alteração pode expor o banco sem a equipe perceber.
+Assine `configuration change` e `failure` para `db-security-group` e acompanhe os avisos.
+#rds_instance_extended_support
+Confere se o banco RDS está inscrito no suporte estendido, que é pago após o fim do suporte normal.
+Isso pode gerar custo extra e adiar uma atualização necessária.
+Atualize para uma versão com suporte normal e defina essa opção de forma consciente em novos bancos.
+#rds_instance_iam_authentication_enabled
+Confere se bancos compatíveis permitem login pelo IAM, com credenciais temporárias.
+Senhas fixas em códigos e configurações podem vazar.
+Ative a autenticação IAM, exija TLS e retire as senhas gravadas.
+#rds_instance_inside_vpc
+Confere se o banco RDS está dentro de uma rede virtual (VPC).
+Fora dela, há menos proteção contra acesso indevido.
+Mova o banco para uma VPC, de preferência em sub-redes privadas, e restrinja o acesso.
+#rds_instance_integration_cloudwatch_logs
+Confere se o banco RDS envia registros ao CloudWatch.
+Sem eles, ataques, erros e uso indevido são difíceis de investigar.
+Envie os registros adequados, como `error` e `audit`, com retenção e alertas.
+#rds_instance_minor_version_upgrade_enabled
+Confere se o banco RDS recebe atualizações menores automaticamente.
+Sem elas, falhas conhecidas podem continuar abertas.
+Ative `auto_minor_version_upgrade`, escolha uma janela de manutenção e teste antes.
+#rds_instance_multi_az
+Confere se o banco RDS tem reserva em outra zona de disponibilidade.
+Sem isso, uma falha pode deixá-lo parado por muito tempo.
+Ative Multi-AZ em produção e teste a troca automática.
+#rds_instance_no_public_access
+Confere se o banco RDS está exposto à internet, considerando a configuração, as regras e a sub-rede.
+Pessoas de fora podem tentar descobrir senhas e copiar dados.
+Defina `PubliclyAccessible` como `false`, use sub-redes privadas e feche a porta ao público.
+#rds_instance_non_default_port
+Confere se o banco RDS usa uma porta diferente da padrão, como `3306` ou `5432`.
+A porta padrão facilita a descoberta por programas de ataque.
+Considere outra porta como proteção extra. O essencial é manter rede privada, acesso restrito e autenticação forte.
+#rds_instance_protected_by_backup_plan
+Confere se o banco RDS está em um plano do AWS Backup. O Aurora é avaliado à parte.
+Sem isso, exclusão ou corrupção pode causar perda de dados.
+Inclua o banco em um plano, use etiquetas para associação automática e teste a restauração.
+#rds_instance_storage_encrypted
+Confere se o banco RDS criptografa os dados guardados, backups e cópias.
+Sem isso, uma cópia vazada pode ser lida diretamente.
+Ative a criptografia KMS. Em bancos existentes, crie uma cópia criptografada e restaure a partir dela.
+#rds_instance_transport_encrypted
+Confere se o banco RDS exige criptografia nas conexões.
+Sem isso, senhas e consultas podem ser capturadas.
+Ative `rds.force_ssl=1` ou `require_secure_transport`, conforme o banco, e valide os certificados nos aplicativos.
+#rds_snapshots_encrypted
+Confere se as cópias de bancos RDS são criptografadas.
+Quem obtiver uma cópia sem criptografia pode ler todo o banco.
+Criptografe as cópias com KMS e não compartilhe as desprotegidas.
+#rds_snapshots_public_access
+Confere se alguma cópia de banco RDS está pública.
+Qualquer conta AWS pode restaurá-la e ler os dados.
+Torne as cópias privadas e compartilhe só com contas específicas.
+#redshift_cluster_audit_logging
+Confere se o Redshift, banco para análise de grandes volumes, guarda registros de auditoria.
+Sem eles, logins e consultas indevidas podem passar despercebidos.
+Ative os registros, inclusive de atividade dos usuários, e proteja-os.
+#redshift_cluster_automated_snapshot
+Confere se o Redshift faz cópias automáticas.
+Sem elas, uma exclusão ou carga errada pode causar perda de dados.
+Defina a retenção em mais de `0` dia e teste a restauração.
+#redshift_cluster_automatic_upgrades
+Confere se o Redshift permite atualizações automáticas de versão.
+Versões antigas podem ter falhas conhecidas e instabilidade.
+Ative `AllowVersionUpgrade`, escolha uma janela de manutenção e teste em homologação.
+#redshift_cluster_encrypted_at_rest
+Confere se o Redshift criptografa os dados e as cópias guardadas.
+Sem isso, dados sensíveis podem ser lidos se uma cópia vazar.
+Ative a criptografia, de preferência com chave da empresa.
+#redshift_cluster_enhanced_vpc_routing
+Confere se o Redshift envia as transferências `COPY` e `UNLOAD` pela rede virtual da empresa.
+Sem isso, há menos controle e registro sobre a saída de dados.
+Ative `EnhancedVpcRouting`, prepare os endereços privados necessários e restrinja a saída.
+#redshift_cluster_in_transit_encryption_enabled
+Confere se o Redshift exige TLS nas conexões.
+Sem isso, senhas e resultados podem ser capturados.
+Defina `require_ssl=true` e valide os certificados nos clientes.
+#redshift_cluster_multi_az_enabled
+Confere se o Redshift funciona em duas zonas de disponibilidade.
+Com uma só zona, uma falha pode parar consultas e cargas de dados.
+Ative Multi-AZ em clusters `RA3` críticos e teste a troca.
+#redshift_cluster_non_default_database_name
+Confere se o Redshift usa o nome de banco padrão `dev`.
+Um nome previsível facilita tentativas de acesso e erros nas permissões.
+Use um nome próprio e revise as regras que citam o banco.
+#redshift_cluster_non_default_username
+Confere se o Redshift usa o administrador padrão `awsuser`.
+Um nome conhecido facilita tentativas de descobrir a senha.
+Use outro nome na criação. Em um cluster existente, planeje a migração e limite o uso do administrador.

@@ -1,0 +1,140 @@
+#sns_topics_kms_encryption_at_rest_enabled
+Confere se os tópicos de notificação do SNS usam uma chave KMS para criptografar mensagens guardadas.
+Sem isso, há menos proteção e controle sobre dados sensíveis.
+Configure uma chave KMS, de preferência da empresa, e evite colocar dados sensíveis nas mensagens.
+#sns_topics_not_publicly_accessible
+Confere se algum tópico do SNS permite acesso público sem limites.
+Qualquer pessoa pode receber mensagens, enviar conteúdo falso ou gerar custos.
+Remova `Principal:*` ou adicione condições que limitem conta, organização e origem.
+#sqs_queues_not_publicly_accessible
+Confere se alguma fila de mensagens do SQS permite acesso público sem limites.
+Pessoas de fora podem ler, enviar ou apagar mensagens.
+Remova `Principal: *`, libere só identidades específicas e revise a política.
+#sqs_queues_server_side_encryption_enabled
+Confere se as filas do SQS usam uma chave KMS para criptografar mensagens.
+Sem ela, há menos controle sobre quem pode ler dados sensíveis.
+Ative `SSE-KMS` com chave da empresa e limite as permissões.
+#ssm_document_secrets
+Procura senhas, chaves e tokens nos documentos de automação do Systems Manager.
+Quem pode ler o documento pode usar esses segredos em outros sistemas.
+Guarde-os no Secrets Manager ou como `SecureString` no Parameter Store e troque os expostos.
+#ssm_documents_set_as_public
+Confere se documentos do Systems Manager estão públicos ou compartilhados com contas não confiáveis.
+Eles podem revelar comandos, configurações e segredos.
+Torne-os privados, bloqueie o compartilhamento público e libere só contas necessárias.
+#ssm_managed_compliant_patching
+Confere se máquinas gerenciadas pelo Systems Manager estão com as correções de segurança em dia.
+Falhas sem correção podem permitir invasão e sequestro de dados.
+Defina regras de atualização, automatize a instalação e acompanhe as máquinas atrasadas.
+#ssmincidents_enabled_with_plans
+Confere se o Incident Manager está ativo e tem pelo menos um plano de resposta a incidentes.
+Sem um plano, a equipe demora mais a agir e a avisar as pessoas certas.
+Ative a replicação, crie planos com responsáveis e etapas e faça testes.
+#stepfunctions_statemachine_encrypted_with_cmk
+Confere se fluxos do Step Functions, que automatizam etapas, usam uma chave KMS da empresa.
+Sem ela, há menos controle sobre dados guardados no histórico.
+Configure uma chave própria, limite quem pode usá-la e ative a rotação.
+#stepfunctions_statemachine_logging_enabled
+Confere se os fluxos do Step Functions guardam registros de execução.
+Sem eles, falhas e uso indevido são difíceis de investigar.
+Ative os registros em `ERROR` ou `ALL`, defina retenção e evite gravar dados sensíveis.
+#stepfunctions_statemachine_no_secrets_in_definition
+Procura senhas, chaves e tokens na definição dos fluxos do Step Functions.
+Quem visualiza o fluxo pode usar esses segredos.
+Busque-os no Secrets Manager durante a execução e troque os que ficaram expostos.
+#storagegateway_fileshare_encryption_enabled
+Confere se compartilhamentos de arquivos do Storage Gateway usam uma chave KMS da empresa.
+Sem ela, há menos controle sobre quem pode ler os arquivos.
+Configure `SSE-KMS` com chave própria e limite o acesso.
+#storagegateway_gateway_fault_tolerant
+Confere se o Storage Gateway depende de uma única máquina EC2.
+Se ela falhar, o acesso aos arquivos pode parar.
+Para sistemas críticos, use EFS ou FSx em várias zonas ou mais de um gateway com troca planejada.
+#transfer_server_fips_security_policy_enabled
+Confere se servidores de transferência de arquivos usam uma política FIPS, padrão de criptografia do governo dos EUA.
+Sem ela, podem não atender a exigências para dados federais ou regulados.
+Se isso se aplica a você, use uma política como `TransferSecurityPolicy-FIPS-2025-03`.
+#transfer_server_in_transit_encryption_enabled
+Confere se servidores do Transfer Family aceitam FTP, que não usa criptografia.
+Senhas e arquivos podem ser capturados no caminho.
+Remova o FTP e use SFTP, FTPS ou AS2.
+#transfer_server_pqc_ssh_kex_enabled
+Confere se servidores do Transfer Family usam criptografia preparada para computadores quânticos.
+Dados capturados hoje poderiam ser decifrados no futuro.
+Use uma política atual compatível, como `TransferSecurityPolicy-2025-03`, e teste com seus clientes.
+#trustedadvisor_errors_and_warnings
+Confere se o Trusted Advisor, que dá recomendações da AWS, tem avisos ou erros em aberto.
+Eles podem indicar exposição, falta de proteção, limites próximos ou custos desnecessários.
+Resolva primeiro os erros, defina responsáveis e revise com frequência.
+#trustedadvisor_premium_support_plan_subscribed
+Confere se a conta tem um plano de suporte pago da AWS, como Business ou Enterprise.
+Sem ele, a ajuda em um incidente grave pode demorar mais e há menos recomendações disponíveis.
+Avalie o plano para contas críticas ou mantenha outro atendimento equivalente.
+#vpc_different_regions
+Confere se há redes virtuais (VPCs) próprias em mais de uma região.
+Com tudo em uma só região, uma falha grande pode parar a operação.
+Para sistemas críticos, prepare uma segunda região com rede, segurança e dados replicados.
+#vpc_endpoint_connections_trust_boundaries
+Confere se pontos de acesso privado (VPC endpoints) aceitam só contas confiáveis.
+Contas não autorizadas podem usar esse caminho para acessar ou copiar dados.
+Libere apenas sua conta e uma lista aprovada e evite `*` sem condições fortes.
+#vpc_endpoint_for_ec2_enabled
+Confere se cada rede tem um caminho privado para a API do EC2, usada para gerenciar máquinas.
+Sem ele, as chamadas podem depender da saída para a internet.
+Crie um ponto de acesso privado para EC2 onde for necessário e limite as permissões.
+#vpc_endpoint_multi_az_enabled
+Confere se os pontos de acesso privado estão em mais de uma sub-rede, para cobrir zonas diferentes.
+Com apenas uma, uma falha pode interromper o acesso a um serviço.
+Use sub-redes em zonas distintas e ative o DNS privado.
+#vpc_endpoint_services_allowed_principals_trust_boundaries
+Confere se serviços que você oferece por acesso privado permitem só contas confiáveis.
+Contas desconhecidas podem se conectar a sistemas internos.
+Remova `*`, libere só contas aprovadas e exija autenticação no serviço.
+#vpc_flow_logs_enabled
+Confere se as redes virtuais guardam registros do tráfego (Flow Logs).
+Sem eles, ataques e roubo de dados são difíceis de descobrir e investigar.
+Ative os registros em todas as redes, com retenção e alertas.
+#vpc_peering_routing_tables_with_least_privilege
+Confere se a ligação entre duas redes libera caminhos amplos demais.
+Um invasor em uma rede pode alcançar sistemas da outra.
+Libere só as sub-redes necessárias e evite `0.0.0.0/0` ou a faixa inteira.
+#vpc_subnet_different_az
+Confere se cada rede tem sub-redes em pelo menos duas zonas de disponibilidade.
+Com uma só zona, uma falha pode parar os sistemas.
+Crie sub-redes em outras zonas e distribua os recursos entre elas.
+#vpc_subnet_no_public_ip_by_default
+Confere se a sub-rede dá IP público automaticamente a novas máquinas.
+Um recurso pode ficar exposto à internet sem intenção.
+Defina `MapPublicIpOnLaunch` como `false` e atribua IP público só quando necessário.
+#vpc_subnet_separate_private_public
+Confere se cada rede tem pelo menos uma sub-rede pública e uma privada.
+Sem essa separação, sistemas internos podem ficar expostos ou sem uma saída controlada.
+Deixe na parte pública só o que recebe acesso externo. O Prowler também aponta redes totalmente privadas, que podem ser intencionais.
+#vpc_vpn_connection_tunnels_up
+Confere se os dois túneis de cada VPN entre a empresa e a AWS estão funcionando.
+Com só um, uma falha pode cortar a conexão.
+Restabeleça os dois, monitore-os e teste a troca.
+#waf_global_rule_with_conditions
+Confere se cada regra global do WAF Classic tem pelo menos uma condição.
+Uma regra vazia não bloqueia nada e dá falsa sensação de proteção.
+Adicione condições adequadas ou remova a regra. Planeje a migração para o WAFv2.
+#waf_global_rulegroup_not_empty
+Confere se grupos globais do WAF Classic têm pelo menos uma regra.
+Um grupo vazio não analisa nem bloqueia ataques.
+Adicione regras úteis ou remova o grupo e teste antes de usar.
+#waf_global_webacl_logging_enabled
+Confere se as listas globais do WAF Classic guardam registros das requisições.
+Sem eles, ataques e bloqueios indevidos são difíceis de investigar.
+Ative os registros, oculte dados sensíveis e crie alertas.
+#waf_global_webacl_with_rules
+Confere se listas globais do WAF Classic têm pelo menos uma regra ou grupo.
+Sem regras, só a ação padrão vale e ataques podem passar.
+Adicione regras gerenciadas e limite de requisições. Considere migrar para o WAFv2.
+#waf_regional_rule_with_conditions
+Confere se cada regra regional do WAF Classic tem pelo menos uma condição.
+Uma regra vazia não protege a aplicação.
+Adicione condições adequadas ou remova a regra e confira os resultados.
+#waf_regional_rulegroup_not_empty
+Confere se grupos regionais do WAF Classic têm pelo menos uma regra.
+Um grupo vazio não filtra ataques.
+Adicione regras úteis ou remova o grupo.

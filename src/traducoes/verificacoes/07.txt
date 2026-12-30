@@ -1,0 +1,64 @@
+#ec2_instance_internet_facing_with_instance_profile
+Confere se há máquinas EC2 com IP público e, ao mesmo tempo, uma função de acesso da AWS.
+Se a máquina for invadida, o atacante pode usar essas permissões para acessar dados e outros recursos.
+Remova o IP público e use um balanceador com WAF. Dê à função só as permissões necessárias e exija IMDSv2.
+#ec2_instance_managed_by_ssm
+Confere se as máquinas EC2 são gerenciadas pelo AWS Systems Manager.
+Sem ele, fica mais difícil aplicar correções, saber o que está instalado e acessar as máquinas com segurança.
+Registre todas as máquinas no Systems Manager e use o Session Manager em vez de abrir SSH ou RDP.
+#ec2_instance_older_than_specific_days
+Confere se há máquinas EC2 em execução há mais tempo que o limite, por padrão 180 dias.
+Máquinas antigas costumam acumular falhas sem correção e configurações fora do padrão.
+Recrie as máquinas regularmente a partir de imagens atualizadas e ajuste o limite à política da empresa.
+#ec2_instance_paravirtual_type
+Confere se há máquinas EC2 com a tecnologia de virtualização antiga (`paravirtual`).
+Ela oferece menos isolamento e desempenho e não aceita recursos atuais.
+Migre para imagens HVM em famílias de instância atuais.
+#ec2_instance_profile_attached
+Confere se as máquinas EC2 têm uma função de acesso para obter credenciais temporárias.
+Sem ela, aplicativos costumam usar chaves fixas, que podem vazar e funcionar fora da máquina.
+Associe uma função com permissões mínimas e remova chaves gravadas na máquina.
+#ec2_instance_public_ip
+Confere se as máquinas EC2 têm endereço IP público.
+Uma máquina visível na internet pode ser varrida e atacada diretamente.
+Use sub-redes privadas, publique serviços por balanceador com WAF e administre por Session Manager.
+#ec2_instance_secrets_user_data
+Procura senhas, chaves e tokens nos dados de inicialização (`User Data`) das máquinas EC2.
+Quem tem acesso à máquina ou à configuração pode ler os segredos e acessar outros sistemas.
+Guarde os segredos em um cofre e busque-os durante a execução. Troque os que já foram expostos.
+#ec2_instance_stopped_older_than_specific_days
+Confere se há máquinas EC2 paradas há mais tempo que o limite, por padrão 30 dias.
+Elas não recebem correções, mantêm discos e permissões e geram custo de armazenamento.
+Apague as que não são necessárias. Se precisar manter alguma, atualize-a antes de voltar a usar.
+#ec2_instance_uses_single_eni
+Confere se a máquina EC2 tem mais de uma placa de rede virtual.
+Várias placas podem ligar redes que deveriam ficar separadas e abrir caminhos alternativos para um invasor.
+Use uma só placa. Quando mais forem necessárias, restrinja as regras, documente a exceção e monitore o tráfego.
+#ec2_instance_with_outdated_ami
+Confere se máquinas EC2 usam imagens da Amazon que já foram descontinuadas.
+Essas imagens podem ter falhas conhecidas e dificultar a criação de novas máquinas.
+Substitua as máquinas por versões com imagens atuais e atualize os modelos de lançamento.
+#ec2_launch_template_imdsv2_required
+Confere se os modelos de lançamento do EC2 exigem o IMDSv2 ou desativam o serviço de metadados.
+Sem isso, novas máquinas podem expor suas credenciais por uma falha na aplicação.
+Defina `http_tokens` como `required` em todas as versões em uso e teste os aplicativos.
+#ec2_launch_template_no_public_ip
+Confere se os modelos de lançamento do EC2 criam máquinas com IP público.
+Cada nova máquina ficaria exposta a varreduras e ataques da internet.
+Defina `associate_public_ip_address=false` e use sub-redes privadas com balanceador ou NAT.
+#ec2_launch_template_no_secrets
+Procura senhas, chaves e tokens nos dados de inicialização dos modelos de lançamento do EC2, em todas as versões.
+Quem pode ver o modelo consegue ler os segredos, inclusive em versões antigas.
+Use o Secrets Manager ou o Parameter Store e troque os segredos que já ficaram expostos.
+#ec2_networkacl_allow_ingress_any_port
+Confere se a lista de controle da rede (NACL) aceita conexões da internet em qualquer porta.
+Se outra proteção falhar, serviços internos ficam expostos a varreduras e ataques.
+Bloqueie `0.0.0.0/0` e libere só as portas e origens necessárias.
+#ec2_networkacl_allow_ingress_tcp_port_22
+Confere se a lista de controle da rede (NACL) aceita SSH (`22`) de qualquer endereço da internet.
+Se um grupo de segurança estiver errado, a máquina fica exposta a tentativas de senha.
+Permita SSH só de origens confiáveis ou use o Session Manager.
+#ec2_networkacl_allow_ingress_tcp_port_3389
+Confere se a lista de controle da rede (NACL) aceita acesso remoto do Windows (`3389`) de qualquer endereço da internet.
+Se outra proteção falhar, um invasor pode tentar controlar a máquina.
+Permita RDP só para endereços de administração ou use o Session Manager.

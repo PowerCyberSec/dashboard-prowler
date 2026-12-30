@@ -1,0 +1,136 @@
+#iam_aws_attached_policy_no_administrative_privileges
+Confere se usuários, grupos ou funções usam políticas prontas da AWS que permitem fazer tudo (`*:*`).
+Se uma dessas credenciais for roubada, o invasor pode ler, alterar e apagar toda a conta.
+Troque por políticas com só o necessário e use acesso administrativo temporário, com MFA.
+#iam_check_saml_providers_sts
+Confere se a conta tem login federado por SAML, que usa o sistema de identidade da empresa e gera credenciais temporárias.
+Sem isso, é comum depender de chaves fixas, mais difíceis de controlar e cancelar.
+Conecte o provedor de identidade da empresa, exija MFA e retire as chaves fixas das pessoas.
+#iam_customer_attached_policy_no_administrative_privileges
+Confere se políticas criadas pela empresa e em uso permitem fazer tudo (`*:*`).
+Quem recebe essa permissão pode copiar dados, desligar registros e apagar recursos.
+Defina só as ações e os recursos necessários e revise as permissões com frequência.
+#iam_customer_unattached_policy_no_administrative_privileges
+Confere se há políticas criadas pela empresa, sem uso no momento, que permitem fazer tudo (`*:*`).
+Alguém pode associá-las por engano ou má-fé e obter controle total.
+Apague ou refaça essas políticas com permissões mínimas e revisão antes do uso.
+#iam_group_administrator_access_policy
+Confere se algum grupo tem a política `AdministratorAccess`, que dá controle total.
+Basta a conta de um membro ser roubada para comprometer todo o ambiente.
+Remova a política do grupo e use funções administrativas temporárias, com MFA e registro de uso.
+#iam_inline_policy_allows_privilege_escalation
+Confere se políticas embutidas em usuários, grupos ou funções permitem que alguém aumente o próprio acesso.
+Um invasor pode transformar uma conta comum em administradora.
+Restrinja ações como `iam:PassRole` e `sts:AssumeRole`, evite curingas (`*`) e revise mudanças.
+#iam_inline_policy_no_administrative_privileges
+Confere se políticas embutidas permitem fazer tudo (`*:*`).
+Uma credencial roubada daria controle total da conta.
+Remova essa permissão e libere só ações e recursos necessários.
+#iam_inline_policy_no_full_access_to_cloudtrail
+Confere se políticas embutidas dão controle total do CloudTrail (`cloudtrail:*`), que registra as ações na conta.
+Um invasor pode desligar os registros e esconder o que fez.
+Libere só as ações necessárias, de preferência leitura, e bloqueie ações destrutivas.
+#iam_inline_policy_no_full_access_to_kms
+Confere se políticas embutidas dão controle total das chaves de criptografia (`kms:*`).
+Isso permite ler dados protegidos ou apagar chaves e torná-los inacessíveis.
+Libere só ações e chaves necessárias e separe quem administra de quem usa.
+#iam_inline_policy_no_wildcard_marketplace_subscribe
+Confere se políticas embutidas permitem assinar qualquer produto do AWS Marketplace, inclusive modelos de IA do Bedrock.
+Isso pode gerar custos inesperados e uso sem aprovação.
+Troque `Resource: "*"` pelos produtos aprovados.
+#iam_no_custom_policy_permissive_role_assumption
+Confere se políticas criadas pela empresa permitem assumir qualquer função (`sts:AssumeRole` em `*`).
+Um invasor pode alcançar funções mais poderosas ou outras contas.
+Indique as funções exatas, exija MFA e use `ExternalId` com terceiros.
+#iam_no_expired_server_certificates_stored
+Confere se há certificados de servidor vencidos guardados no IAM.
+Se usados, causam avisos de segurança ou interrompem o acesso.
+Apague os vencidos e use o AWS Certificate Manager para renovação automática.
+#iam_no_root_access_key
+Confere se o usuário raiz (`root`) tem chaves de acesso ativas.
+Uma chave vazada dá controle quase irrestrito da conta.
+Apague essas chaves, use funções com credenciais temporárias e proteja o root com MFA.
+#iam_password_policy_expires_passwords_within_90_days_or_less
+Confere se as senhas dos usuários IAM vencem em até 90 dias.
+Sem prazo, uma senha roubada pode funcionar por muito tempo.
+Defina o vencimento em até 90 dias, impeça repetição e exija MFA.
+#iam_password_policy_lowercase
+Confere se a política de senhas exige pelo menos uma letra minúscula.
+Senhas com menos variedade são mais fáceis de adivinhar.
+Ative a exigência e combine com senhas longas e MFA.
+#iam_password_policy_minimum_length_14
+Confere se a política exige senhas com pelo menos 14 caracteres.
+Senhas curtas são mais fáceis de descobrir.
+Defina o mínimo de 14, de preferência 16 ou mais, e exija MFA.
+#iam_password_policy_number
+Confere se a política de senhas exige pelo menos um número.
+Senhas com menos variedade são mais fáceis de adivinhar.
+Ative a exigência e combine com senhas longas e MFA.
+#iam_password_policy_reuse_24
+Confere se a política impede repetir as últimas 24 senhas.
+Uma senha antiga já vazada poderia voltar a ser usada.
+Defina o histórico em `24` e exija MFA.
+#iam_password_policy_symbol
+Confere se a política de senhas exige pelo menos um símbolo.
+Senhas com menos variedade são mais fáceis de adivinhar.
+Ative a exigência e combine com senhas longas e MFA.
+#iam_password_policy_uppercase
+Confere se a política de senhas exige pelo menos uma letra maiúscula.
+Senhas com menos variedade são mais fáceis de adivinhar.
+Ative a exigência e combine com senhas longas e MFA.
+#iam_policy_allows_privilege_escalation
+Confere se políticas criadas pela empresa permitem que alguém aumente o próprio acesso.
+Uma conta comum poderia se tornar administradora e copiar ou apagar dados.
+Restrinja `iam:PassRole` e mudanças de políticas, evite curingas (`*`) e revise as alterações.
+#iam_policy_attached_only_to_group_or_roles
+Confere se há permissões ligadas diretamente a usuários, em vez de grupos ou funções.
+Isso dificulta revisar e retirar acessos e favorece permissões em excesso.
+Use grupos para pessoas e funções para sistemas. Remova as políticas diretas.
+#iam_policy_cloudshell_admin_not_attached
+Confere se alguém recebeu acesso total ao CloudShell, terminal da AWS no navegador, por `AWSCloudShellFullAccess`.
+Uma conta invadida poderia usar o terminal para transferir dados para fora.
+Remova a política e libere o CloudShell só para quem precisa, com permissões menores.
+#iam_policy_no_agentcore_workload_access_token_wildcard
+Confere se políticas permitem que um agente de IA do AgentCore obtenha credenciais de outros agentes ou usuários.
+Um agente comprometido poderia agir em nome de outras pessoas.
+Limite a permissão à identidade do próprio agente, nunca a `*`, e prefira `GetWorkloadAccessTokenForJWT`.
+#iam_policy_no_full_access_to_cloudtrail
+Confere se políticas criadas pela empresa dão controle total do CloudTrail (`cloudtrail:*`).
+Isso permite desligar ou alterar os registros de auditoria e esconder ações.
+Libere só as ações necessárias e separe a administração dos registros.
+#iam_policy_no_full_access_to_kms
+Confere se políticas criadas pela empresa dão controle total das chaves KMS (`kms:*`).
+Isso permite ler dados protegidos ou inutilizá-los ao apagar chaves.
+Libere só ações e chaves específicas e monitore o uso.
+#iam_policy_no_wildcard_marketplace_subscribe
+Confere se políticas criadas pela empresa permitem assinar qualquer produto do AWS Marketplace, inclusive modelos de IA.
+Isso pode causar custos e contratações sem controle.
+Troque `Resource: "*"` pela lista de produtos aprovados.
+#iam_policy_passrole_to_bedrock_agentcore_restricted
+Confere se políticas permitem entregar qualquer função da conta ao AgentCore, serviço de agentes de IA.
+Alguém poderia dar a um agente uma função de administrador e usar esse poder.
+Indique quais funções podem ser entregues e mantenha a condição `iam:PassedToService`.
+#iam_role_access_not_stale_to_bedrock
+Confere se funções com acesso ao Bedrock deixaram de usá-lo por mais tempo que o limite, por padrão 60 dias, ou nunca usaram.
+Permissões esquecidas podem ser aproveitadas para gerar custos ou acessar dados.
+Remova o acesso sem uso e faça revisões periódicas.
+#iam_role_administratoraccess_policy
+Confere se funções da conta têm a política `AdministratorAccess`, com controle total. Funções de serviço não entram.
+Se uma delas for usada por um invasor, toda a conta fica em risco.
+Troque por permissões específicas. Reserve o acesso total para emergências, por tempo limitado e com MFA.
+#iam_role_cross_account_readonlyaccess_policy
+Confere se funções com leitura ampla (`ReadOnlyAccess`) podem ser usadas por outras contas.
+Pessoas de fora podem ler dados e conhecer todo o ambiente.
+Use uma política menor, libere só contas específicas e exija `sts:ExternalId` de terceiros.
+#iam_role_cross_service_confused_deputy_prevention
+Confere se funções usadas por serviços da AWS aceitam pedidos só de origens esperadas.
+Sem esse limite, alguém de fora pode induzir um serviço a agir com suas permissões.
+Defina `aws:SourceArn` ou `aws:SourceAccount` na relação de confiança.
+#iam_role_github_oidc_trust_subject_restricted
+Confere se funções usadas pelo GitHub Actions aceitam só repositórios de um dono específico.
+Sem isso, automações de contas desconhecidas podem acessar sua AWS.
+Restrinja a confiança aos repositórios e donos controlados pela sua empresa.
+#iam_role_service_trust_restricts_source_to_account
+Confere se as condições das funções de serviço realmente limitam os pedidos a uma conta ou organização.
+Uma condição mal escrita parece proteger, mas pode permitir uso por outras contas.
+Use `aws:SourceAccount` ou um `aws:SourceArn` que contenha o número da conta. Evite curingas e operadores `*IfExists`.

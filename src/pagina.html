@@ -1,0 +1,698 @@
+<style>
+#dash-root{--dash-gutter:0}
+.pw{--k:#0b0711;--k2:#171021;--k3:#251a37;--w:#fff;--ink:#f6f2fc;--mut:#b9adcc;--v:#8f5bff;--vd:#5a21b5;--vl:#c4a6ff;
+ --s0:#e5383b;--s1:#ff8c2b;--s2:#ffd84d;--s3:#4c8dff;--s4:#8a8296;
+ container-type:inline-size;background:var(--k);color:var(--ink);color-scheme:dark;font:400 16px/1.5 "Schibsted Grotesk",var(--font-anthropic-sans,system-ui),system-ui,sans-serif;overflow-x:clip}
+.pw *{box-sizing:border-box;min-width:0}
+.pw h1,.pw h2,.pw h3,.pw p,.pw ul,.pw ol,.pw dl,.pw dd{margin:0;padding:0}
+.pw h1,.pw h2{font-weight:800;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+.pw h1{font-size:clamp(34px,5.2cqw,60px)}.pw h2{font-size:clamp(28px,3.4cqw,42px)}
+.pw h3{font-size:18px;font-weight:600;line-height:1.3}
+.pw-band{padding:clamp(32px,5cqw,72px) max(16px,calc((100cqw - 1240px)/2),4cqw)}
+.pw-white{background:var(--w);color:#120b1d;color-scheme:light;--mut:#5d5170;--ln:#e2dbec}
+.pw-purple{background:var(--vd);--mut:#e0d0ff}
+.pw-lead{color:var(--mut);max-width:66ch;margin-top:12px!important}
+.pw-lead b{color:var(--ink);font-weight:600}
+.pw-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 28px;margin:18px 0 0!important}.pw-res dt{font-weight:600;color:var(--ink)}.pw-res dt code{margin-right:6px}.pw-res dd{margin:6px 0 0;color:var(--mut)}
+.pw button,.pw select,.pw input{font:inherit;color:inherit}
+.pw button{cursor:pointer;background:none;border:0;padding:0;text-align:start}
+.pw :is(button,select,input,a,summary):focus-visible{outline:2px solid var(--v);outline-offset:2px}
+.pw-hero :is(button,a):focus-visible,.pw-purple :focus-visible{outline-color:#fff}
+.pw a{color:inherit;text-underline-offset:3px}
+.pw code{font:500 .88em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.pw-seg{display:inline-flex;align-self:flex-start;border:1px solid #4b3a68;border-radius:999px;padding:3px}
+.pw-seg button{padding:8px 18px;min-height:40px;border-radius:999px;color:var(--mut);font-weight:500}
+.pw-seg button[aria-pressed=true]{background:var(--w);color:#120b1d}
+.pw-white .pw-seg{border-color:#cfc4df}.pw-white .pw-seg button[aria-pressed=true]{background:var(--vd);color:#fff}
+/* abertura */
+.pw-hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4cqw,64px);align-items:stretch}
+.pw-hl{display:flex;flex-direction:column;gap:24px;justify-content:space-between}
+.pw-k{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px}
+.pw-k b{display:block;font-size:clamp(34px,4cqw,54px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.pw-k span{color:var(--mut);font-size:15px}
+.pw-nav{display:flex;flex-wrap:wrap;gap:0 18px;font-size:15px}
+.pw-nav button{min-height:44px;color:var(--vl);text-decoration:underline;text-underline-offset:4px;font-weight:500}
+.pw-box{position:relative}
+.pw-w svg{display:block;width:100%;cursor:pointer}
+.pw-w rect{transition:opacity .2s}
+.pw-w rect:hover{stroke:#fff;stroke-width:2}
+.pw-leg{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pw-leg button{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:1px solid #3a2c52;border-radius:10px}
+.pw-leg button[aria-pressed=true],.pw-leg button:hover{border-color:var(--vl);background:var(--k3)}
+.pw-leg b{font-weight:600}.pw-leg span{color:var(--mut)}
+.pw-sw{width:13px;height:13px;border-radius:3px;flex:none;display:inline-block}
+.pw-tip{position:absolute;z-index:5;pointer-events:none;max-width:290px;background:#fff;color:#120b1d;border-radius:10px;padding:10px 13px;font-size:14px;line-height:1.35;box-shadow:0 8px 30px #0009}
+.pw-tip b{display:block;font-weight:600}.pw-tip span{color:#5d5170}
+/* filtros */
+.pw-f{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:12px;margin-top:28px}
+.pw-f label{font-size:14px;color:var(--mut);display:grid;gap:5px}
+.pw input[type=search],.pw .dash-select{height:46px;border:1px solid #4b3a68;border-radius:10px;background-color:var(--k2);padding-inline-start:14px;font-size:16px;width:100%;color:inherit}
+.pw-white input[type=search],.pw-white .dash-select{background-color:#fff;border-color:#cfc4df}
+.pw-row{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.pw-link{min-height:44px;text-decoration:underline!important;text-underline-offset:4px;color:var(--vl)}
+.pw-white .pw-link{color:var(--vd)}
+.pw-two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4cqw,64px);margin-top:36px}
+.pw-bars{display:grid;gap:2px;margin-top:14px}
+.pw-bar{display:grid;grid-template-columns:minmax(96px,34%) minmax(0,1fr) 40px;gap:12px;align-items:center;min-height:34px;padding:3px 8px!important;margin-inline:-8px;border-radius:8px;width:calc(100% + 16px)}
+.pw-bar:hover{background:var(--k2)}.pw-bar[aria-pressed=true]{background:var(--k3);box-shadow:inset 0 0 0 1px var(--vl)}
+.pw-bar .n{font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.pw-bar .n i{font-style:normal;color:var(--mut);font-size:13px}
+.pw-bar .t{display:flex;gap:2px;height:14px}.pw-bar .t span{border-radius:2px}.pw-bar .t span:last-child{border-radius:2px 4px 4px 2px}
+.pw-bar .v{text-align:end;font-variant-numeric:tabular-nums;font-weight:600;font-size:15px}
+/* explorador */
+.pw-cmd{display:flex;align-items:center;gap:12px;background:var(--k2);border-radius:10px;padding:6px 6px 6px 16px;margin-top:16px}
+.pw-cmd code{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pw-cmd button,.pw-btn{min-height:40px;padding:8px 16px!important;border-radius:8px;background:var(--v)!important;color:#120b1d!important;font-weight:600!important;flex:none}
+.pw-white .pw-cmd{background:#f3eefa}.pw-white .pw-cmd button{background:var(--vd)!important;color:#fff!important}
+.pw-t{width:100%;border-collapse:collapse;margin-top:18px;table-layout:fixed}
+.pw-t th{text-align:start;font-size:14px;font-weight:500;color:var(--mut);padding:10px 12px;border-bottom:1px solid #4b3a68}
+.pw-t td{padding:14px 12px;border-bottom:1px solid #2a1f3b;vertical-align:top;font-size:15px}
+.pw-t :is(th,td):first-child{padding-inline-start:0;width:48%}
+.pw-t td button{font-weight:500;line-height:1.35;font-size:16px}.pw-t td button:hover{color:var(--vl)}
+.pw-t td code{color:var(--mut);display:block;margin-top:3px;font-size:13px}
+.pw-sev{display:inline-flex;align-items:center;gap:8px}
+.pw-t tr.d td{padding:0;border:0}
+.pw-sheet{--mut:#5d5170;background:#fff;color:#120b1d;color-scheme:light;border-radius:14px;padding:clamp(18px,3cqw,34px);margin:6px 0 20px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:20px clamp(20px,4cqw,56px)}
+.pw-sheet h4{margin:0 0 6px;font-size:15px;font-weight:600;color:var(--vd)}
+.pw-sheet .m{display:grid;gap:18px;align-content:start}
+.pw-sheet p+p,.pw-sheet ul{margin-top:8px}.pw-sheet ul{padding-inline-start:20px}
+.pw-sheet .pw-cmd{background:#f3eefa;margin-top:6px}.pw-t .pw-sheet code{color:#120b1d;display:inline;margin:0}
+.pw-sheet .pw-cmd code{white-space:pre-wrap;padding-block:8px}
+.pw-sheet .pw-cmd button{font-size:15px;background:var(--vd)!important;color:#fff!important}
+.pw-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pw .pw-chips button{border:1px solid #cfc4df;border-radius:8px;padding:6px 10px;font-size:14px;font-weight:400;color:#120b1d;overflow-wrap:anywhere}
+.pw .pw-chips button:hover{border-color:var(--vd);background:#f3eefa;color:var(--vd)}
+.pw-pg{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:16px;font-size:15px}
+.pw-pg button{min-height:44px;padding:8px 16px;border:1px solid #6a5a85;border-radius:8px}.pw-pg button:disabled{opacity:.35;cursor:default}
+.pw details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:500}
+.pw details>summary::before{content:"+";font-weight:600;width:14px}.pw details[open]>summary::before{content:"–"}
+.pw-defs{display:grid;gap:8px;max-width:80ch;color:var(--mut)}.pw-defs b{color:var(--ink);font-weight:600}
+/* frameworks */
+.pw-fw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4cqw,56px);margin-top:28px}
+.pw-list{max-height:720px;overflow-y:auto;margin-top:14px;border-block:1px solid var(--ln)}
+.pw-list button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;padding:12px;border-bottom:1px solid var(--ln)}
+.pw-list button:hover{background:#f7f3fc}.pw-list button[aria-pressed=true]{background:#ece2fb}
+.pw-list .n{font-weight:500;line-height:1.3}.pw-list .n i,.pw-list .v{font-style:normal;color:var(--mut);font-size:14px;font-weight:400}
+.pw-list .v{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pw-m{grid-column:1/-1;height:7px;border-radius:4px;background:#ded3ee;overflow:hidden}.pw-m span{display:block;height:100%;background:var(--vd);border-radius:4px}
+.pw-st{display:flex;flex-wrap:wrap;gap:8px 32px;margin:16px 0}.pw-st b{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1;display:block}.pw-st span{color:var(--mut);font-size:14px}
+.pw-rq{margin-top:10px}.pw-rq article{border-top:1px solid var(--ln);padding:14px 0;display:grid;grid-template-columns:112px minmax(0,1fr);gap:2px 16px}
+.pw-rq article>b{font-weight:600;color:var(--vd);overflow-wrap:anywhere;font-size:15px}
+.pw-rq p{line-height:1.45;font-size:15px}.pw-rq p.no{color:var(--mut);margin-top:8px}
+.pw-rq summary{color:var(--vd);font-size:15px}
+/* threatscore */
+.pw-scale{display:grid;grid-template-columns:60fr 10fr 10fr 10fr 10fr;gap:2px;margin-top:32px}
+.pw-scale div{height:56px;border-radius:3px;background:var(--c)}
+.pw-bandas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:18px!important}
+.pw-bandas dt{font-weight:600;display:flex;gap:8px;align-items:center}.pw-bandas dd{color:var(--mut);font-size:15px}
+.pw-purple .pw-sw{box-shadow:0 0 0 1px #fff8}
+.pw-pil{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px clamp(28px,5cqw,72px);margin-top:36px}
+.pw-pil table{width:100%;border-collapse:collapse;margin-top:10px}
+.pw-pil td,.pw-pil th{padding:7px 0;font-size:15px;font-weight:400;text-align:start}
+.pw-pil tr.p :is(td,th){font-weight:600;font-size:17px;padding-top:18px;border-bottom:1px solid #ffffff4d}
+.pw-pil td{text-align:end;width:92px}.pw-pil thead :is(td,th){color:var(--mut);font-size:14px}
+.pw-form{background:#fff;color:#120b1d;border-radius:14px;padding:18px 22px;margin-top:32px;overflow-x:auto}
+/* guia */
+.pw-esc{justify-content:flex-start;margin-top:28px}.pw-comp{margin-top:14px}
+.pw-cmp{width:100%;border-collapse:collapse;margin:6px 0 10px}.pw-cmp :is(th,td){text-align:start;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--ln);font-size:15px;font-weight:400}
+.pw-cmp thead th{color:var(--mut);font-size:14px}.pw-cmp tbody th{font-weight:600;width:22%}
+.pw-guia{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5cqw,80px);margin-top:28px;align-items:start}
+.pw-idx{position:sticky;top:20px}.pw-idx>p{font-weight:600}
+.pw .pw-idx ol{list-style:none;margin-top:10px}.pw-idx button{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;width:100%;padding:9px 8px;border-radius:8px;font-size:15px;line-height:1.3}
+.pw-idx button:hover{background:#f3eefa}.pw-idx i{font-style:normal;color:var(--vd);font-weight:600;font-variant-numeric:tabular-nums}.pw-idx .ok span{color:var(--mut)}
+.pw-passos{counter-reset:p;max-width:800px;width:100%}
+.pw-passo{counter-increment:p;border-top:1px solid var(--ln);padding:26px 0 30px;scroll-margin-top:8px;display:grid;gap:12px}
+#preparo [hidden]{display:none!important}.pw-passos>.pw-note{padding-bottom:18px!important;margin-top:0!important}.pw-g{display:grid;gap:12px}
+.pw-passo>label{display:flex;gap:14px;align-items:flex-start;cursor:pointer}.pw-passo>label input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--vd);flex:none}
+.pw-passo h3{font-size:22px;font-weight:800;letter-spacing:-.015em;line-height:1.25}.pw-passo h3::before{content:counter(p) ". ";color:var(--vd)}
+.pw .pw-passo ul{padding-inline-start:22px;display:grid;gap:6px}
+.pw-passo .pw-cmd{margin:0;align-items:flex-start;padding:10px 10px 10px 16px}.pw-passo .pw-cmd code{white-space:pre;overflow-x:auto;text-overflow:clip;overflow-wrap:normal;padding-block:8px}
+.pw-alerta{background:#120b1d;color:#f6f2fc;border-radius:10px;padding:14px 18px!important}.pw-alerta b{color:var(--vl);font-weight:600}
+.pw-nossa{color:var(--mut);font-size:15px}.pw-passo .pw-note{margin-top:0!important}
+.pw-erros{display:grid;gap:14px}.pw-erros dt{font-weight:600}.pw-erros dd{color:var(--mut)}
+.pw-note{color:var(--mut);font-size:15px;margin-top:12px!important}
+.pw .pw-glos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px 40px;margin:14px 0 10px}.pw-glos dt{font-weight:600}.pw-glos dd{color:var(--mut);font-size:15px}
+.pw-exp{color:var(--mut);margin-top:6px!important}.pw-sheet details{grid-column:1/-1;border-top:1px solid #e2dbec;padding-top:8px}.pw-sheet details>div{display:grid;gap:14px;padding-top:8px}
+.pw-foot{border-top:1px solid #2a1f3b;color:var(--mut);font-size:15px}.pw-foot div{display:grid;gap:10px;max-width:90ch}
+@container (max-width:900px){.pw-hero,.pw-two,.pw-fw,.pw-guia,.pw-sheet{grid-template-columns:minmax(0,1fr)}.pw-f{grid-template-columns:repeat(2,minmax(0,1fr))}.pw-f label:first-child{grid-column:1/-1}.pw-list{max-height:420px}.pw-idx{position:static}.pw-bandas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:620px){.pw-cmp,.pw-cmp tbody,.pw-cmp tr,.pw-cmp :is(th,td){display:block;width:100%}.pw-cmp thead{display:none}.pw-cmp tr{padding:12px 0;border-bottom:1px solid var(--ln)}.pw-cmp tbody :is(th,td){border:0;padding:2px 0;width:100%}.pw-cmp td:nth-child(2)::before{content:"Laboratório: ";color:var(--mut)}.pw-cmp td:nth-child(3)::before{content:"Empresa: ";color:var(--mut)}.pw-passo .pw-cmd{flex-direction:column}.pw-passo .pw-cmd code{width:100%}.pw-t,.pw-t tbody{display:block}.pw-t thead{display:none}.pw-t tr{display:flex;flex-wrap:wrap;gap:6px 18px;padding:14px 0;border-bottom:1px solid #2a1f3b}.pw-t td{padding:0;border:0;display:block}.pw-t :is(td,tr.d td):first-child{width:100%}.pw-t td:nth-child(4){display:none}.pw-t td:nth-child(5)::after{content:" padrões"}
+.pw-t tr.d{padding:0;border:0}.pw-rq article{grid-template-columns:minmax(0,1fr)}.pw-bandas{grid-template-columns:minmax(0,1fr);gap:12px}.pw-seg button{padding:8px 13px}.pw-bar{grid-template-columns:minmax(0,40%) minmax(0,1fr) 34px}}
+@media (prefers-reduced-motion:reduce){.pw-w rect{transition:none}}
+</style>
+<div class="pw">
+<section class="pw-band pw-hero" id="abertura">
+  <div class="pw-hl">
+    <div>
+      <h1>O que o Prowler exige e avalia na sua nuvem</h1>
+      <p class="pw-lead">Prowler é uma ferramenta gratuita e de código aberto. Ela verifica as configurações da sua nuvem e as compara com padrões de segurança reconhecidos. Na versão 5.55.0, <b data-draw="pct" data-source="resumo" data-field="pct_criticos_altos" data-row="0">—</b> das verificações desta seleção têm severidade crítica ou alta. Cada quadrado é uma verificação automática.</p>
+    </div>
+    <div class="pw-seg" role="group" aria-label="Provedor">
+      <button type="button" data-prov="" aria-pressed="true">AWS e Azure</button><button type="button" data-prov="aws" aria-pressed="false">AWS</button><button type="button" data-prov="azure" aria-pressed="false">Azure</button>
+    </div>
+    <div class="pw-k" id="numeros" data-embeddable>
+      <div><b data-draw="k-checks" data-source="resumo" data-field="checks" data-row="0">—</b><span>verificações</span></div>
+      <div><b data-draw="k-serv" data-source="resumo" data-field="servicos" data-row="0">—</b><span>serviços</span></div>
+      <div><b data-draw="k-fw" data-source="resumo" data-field="mapeamentos" data-row="0">—</b><span>padrões mapeados</span></div>
+    </div>
+    <div class="pw-nav" role="navigation" aria-label="Seções"><button type="button" data-ir="preparo">Como executar</button><button type="button" data-ir="painel">Ver as verificações</button><button type="button" data-ir="frameworks">Padrões</button><button type="button" data-ir="threatscore">Pontuação</button></div>
+  </div>
+  <div id="mosaico" data-embeddable data-source="checks por_severidade">
+    <div class="pw-box pw-w" data-draw="mosaico" style="min-height:340px"></div>
+    <div class="pw-leg" data-draw="legenda" aria-label="Filtrar por severidade"></div>
+  </div>
+</section>
+
+<section class="pw-band pw-white" id="preparo">
+  <h2>O que você precisa para executar o Prowler</h2>
+  <p class="pw-lead">Escolha o ambiente e a nuvem. O guia mostra só os passos que valem para você, do acesso até a limpeza.</p>
+  <div class="pw-row pw-esc">
+    <div class="pw-seg" role="group" aria-label="Ambiente"><button type="button" data-g-amb="lab" aria-pressed="true">Laboratório</button><button type="button" data-g-amb="emp" aria-pressed="false">Empresa</button></div>
+    <div class="pw-seg" role="group" aria-label="Nuvem"><button type="button" data-g-nuvem="aws" aria-pressed="true">AWS</button><button type="button" data-g-nuvem="azure" aria-pressed="false">Azure</button></div>
+  </div>
+  <details class="pw-comp"><summary>Comparar laboratório e empresa</summary><table class="pw-cmp"><thead><tr><th>Requisito</th><th>Laboratório</th><th>Empresa</th></tr></thead><tbody><tr><th>Escopo</th><td>Conta ou assinatura de testes</td><td>Todas as contas ou assinaturas autorizadas</td></tr><tr><th>Identidade em AWS</th><td>Usuário de laboratório ou IAM Identity Center</td><td>IAM role <code>ProwlerScan</code> com External ID</td></tr><tr><th>Identidade em Azure</th><td>Seu login do Azure CLI</td><td>Identidade própria (service principal) ou gerenciada</td></tr><tr><th>Segredos</th><td>Chave temporária, apagada ao final</td><td>Sem chave fixa, ou segredo em cofre com troca agendada</td></tr><tr><th>Máquina</th><td>Seu computador ou o CloudShell</td><td>Máquina dedicada e restrita</td></tr><tr><th>Resultados</th><td>Pasta local</td><td>Armazenamento privado, com retenção e acesso controlado</td></tr><tr><th>Interface web</th><td>Opcional</td><td>Local Server com HTTPS, SSO e senhas próprias, ou Prowler Cloud</td></tr></tbody></table></details>
+  <details class="pw-comp" style="margin-top:0"><summary>Termos que você vai encontrar em inglês</summary><p>Ficam em inglês os comandos, os nomes de produtos e os termos que aparecem assim nas telas da AWS, do Azure e do Prowler. Traduzi-los dificultaria encontrar a opção certa.</p><dl class="pw-glos"><div><dt>Check</dt><dd>Verificação automática.</dd></div><div><dt>Framework</dt><dd>Padrão de segurança com uma lista de requisitos.</dd></div><div><dt>CLI</dt><dd>Ferramenta usada por comandos no terminal.</dd></div><div><dt>IAM role</dt><dd>Função de acesso temporário da AWS, sem senha própria.</dd></div><div><dt>External ID</dt><dd>Código combinado que impede outra pessoa de usar a mesma função de acesso.</dd></div><div><dt>Service principal</dt><dd>Identidade de um aplicativo no Azure, separada das pessoas.</dd></div><div><dt>Tenant</dt><dd>O diretório da sua empresa no Microsoft Entra ID.</dd></div><div><dt>Bucket</dt><dd>Pasta de armazenamento do Amazon S3.</dd></div><div><dt>Mutelist</dt><dd>Lista de exceções aceitas.</dd></div><div><dt>StackSet</dt><dd>Recurso da AWS que aplica a mesma configuração em várias contas.</dd></div><div><dt>Script</dt><dd>Arquivo com uma sequência de comandos.</dd></div><div><dt>Pipeline</dt><dd>Sequência automática de tarefas.</dd></div><div><dt>Firewall e proxy</dt><dd>Barreiras que controlam o tráfego de rede.</dd></div><div><dt>Cluster</dt><dd>Grupo de servidores que trabalham juntos.</dd></div><div><dt>Endpoint</dt><dd>Endereço de rede de um serviço.</dd></div><div><dt>Token</dt><dd>Credencial digital temporária.</dd></div><div><dt>Snapshot</dt><dd>Cópia do estado de um disco ou banco.</dd></div><div><dt>Log</dt><dd>Registro do que aconteceu em um sistema.</dd></div><div><dt>MFA</dt><dd>Segunda confirmação de identidade ao entrar.</dd></div></dl></details>
+  <div class="pw-guia">
+    <nav class="pw-idx" aria-label="Passos do guia"><p data-draw="g-prog">—</p><ol data-draw="g-idx"></ol></nav>
+    <div class="pw-passos" id="guia-passos">
+<p class="pw-note">Nos comandos, troque o que está em MAIÚSCULAS. Eles são para terminal Linux ou macOS; no Windows, use o WSL.</p>
+<article class="pw-passo" id="passo-escopo" data-passo="escopo">
+<label><input type="checkbox" data-feito="escopo"><h3>Defina o escopo e a autorização</h3></label>
+<div class="pw-g" data-amb="lab" data-nuvem="aws"><p>Use uma conta AWS só de testes, sem dados reais. O Prowler lê a configuração dela, e parte dos resultados revela nomes, permissões e exposições.</p></div>
+<div class="pw-g" data-amb="lab" data-nuvem="azure" hidden><p>Use uma assinatura Azure só de testes, sem dados reais. As verificações do Entra ID leem o tenant inteiro, então prefira também um tenant de testes.</p></div>
+<div class="pw-g" data-amb="emp" hidden><ul><li>Autorização por escrito do dono do ambiente, com contas ou assinaturas, regiões, período e responsáveis.</li><li>Aviso ao time de monitoramento: a varredura faz muitas chamadas de leitura e pode gerar alertas.</li><li>Quem recebe os resultados, onde eles ficam e por quanto tempo.</li><li>Padrão de referência, por exemplo CIS, ISO 27001 ou PCI DSS.</li></ul><p class="pw-nossa">Boa prática nossa. A documentação do Prowler não traz esta lista.</p></div>
+</article>
+<article class="pw-passo" id="passo-maquina" data-passo="maquina">
+<label><input type="checkbox" data-feito="maquina"><h3>Prepare a máquina</h3></label>
+<ul><li>Python 3.10 a 3.13, ou Docker.</li><li>Mais de 1 GB de memória para a CLI.</li><li>Terminal Linux, macOS ou Windows. No Windows, o clone do repositório exige <code>git config core.longpaths true</code>.</li><li>Cerca de 1,4 GB de disco para a CLI 5.55.0 e suas dependências, medido por nós em Linux com Python 3.13.</li></ul>
+<p data-nuvem="aws"><code>aws</code> (AWS CLI v2) para configurar o acesso.</p>
+<p data-nuvem="azure" hidden><code>az</code> (Azure CLI) para configurar o acesso.</p>
+<p data-amb="lab" data-nuvem="aws">Sem máquina disponível, use o AWS CloudShell. Lá a instalação é diferente, porque o Python do sistema é antigo: siga os comandos próprios no próximo passo.</p>
+<p data-amb="lab" data-nuvem="azure" hidden>Sem máquina disponível, use o Azure Cloud Shell. Ele já entra com a sua conta, então basta instalar no próximo passo e executar com <code>--az-cli-auth</code>.</p>
+<div class="pw-g" data-amb="emp" hidden><p>Use uma máquina dedicada, com acesso administrativo restrito e disco criptografado, porque ela guarda credenciais e achados.</p><p class="pw-nossa">Boa prática nossa. O Prowler não publica um dimensionamento oficial de processador e disco: comece pequeno, meça a primeira execução e ajuste.</p></div>
+<p class="pw-note">Documentação: <a href="https://docs.prowler.com/getting-started/installation/prowler-cli" target="_blank" rel="noopener">Instalação da CLI</a></p>
+</article>
+<article class="pw-passo" id="passo-instalar" data-passo="instalar">
+<label><input type="checkbox" data-feito="instalar"><h3>Instale e fixe a versão</h3></label>
+<div class="pw-cmd"><code>pipx install prowler==5.55.0
+prowler -v</code><button type="button" data-copiar>Copiar</button></div>
+<div class="pw-g" data-amb="lab" data-nuvem="aws"><p>No AWS CloudShell, use estes comandos no lugar dos anteriores, uma linha por vez. O <code>uv</code> baixa um Python compatível:</p><div class="pw-cmd"><code>sudo bash
+adduser prowler
+su prowler
+curl -LsSf https://astral.sh/uv/install.sh | sh
+source $HOME/.local/bin/env
+uv tool install --python 3.12 prowler==5.55.0
+cd /tmp</code><button type="button" data-copiar>Copiar</button></div><p>Nesse caso, o Prowler usa as permissões do usuário que abriu o CloudShell. Execute sem <code>--profile</code>.</p></div>
+<div class="pw-g" data-amb="lab" data-nuvem="azure" hidden><p>No Azure Cloud Shell, instale antes o <code>pipx</code>:</p><div class="pw-cmd"><code>python3 -m pip install --user pipx
+python3 -m pipx ensurepath
+pipx install prowler==5.55.0
+cd /tmp</code><button type="button" data-copiar>Copiar</button></div></div>
+<p>Com Docker, use a tag da versão. A tag <code>latest</code> acompanha o desenvolvimento e não é estável; <code>stable</code> aponta para a última versão lançada.</p>
+<div class="pw-cmd" data-nuvem="aws"><code>docker run -ti --rm \
+  -v "$PWD/output:/home/prowler/output" \
+  --env AWS_ACCESS_KEY_ID --env AWS_SECRET_ACCESS_KEY --env AWS_SESSION_TOKEN \
+  toniblyx/prowler:5.55.0 aws</code><button type="button" data-copiar>Copiar</button></div>
+<div class="pw-cmd" data-nuvem="azure" hidden><code>docker run -ti --rm \
+  -v "$PWD/output:/home/prowler/output" \
+  --env AZURE_CLIENT_ID --env AZURE_TENANT_ID --env AZURE_CLIENT_SECRET \
+  toniblyx/prowler:5.55.0 azure --sp-env-auth</code><button type="button" data-copiar>Copiar</button></div>
+<p>Execute o contêiner só depois de criar a identidade no próximo passo. As credenciais vêm das variáveis de ambiente do seu terminal. A pasta <code>output</code> precisa aceitar escrita do usuário do contêiner.</p>
+<div class="pw-g" data-amb="emp" hidden><p>Fixe a mesma versão em todas as execuções. Trocar de versão muda a lista de verificações e atrapalha a comparação entre meses.</p></div>
+<p class="pw-note">Documentação: <a href="https://docs.prowler.com/getting-started/installation/prowler-cli" target="_blank" rel="noopener">Instalação da CLI</a></p>
+</article>
+<article class="pw-passo" id="passo-identidade" data-passo="identidade">
+<label><input type="checkbox" data-feito="identidade"><h3>Crie a identidade e as permissões</h3></label>
+<div class="pw-g" data-nuvem="aws"><p>O Prowler precisa de três políticas:</p><ul><li><code>SecurityAudit</code>, gerenciada pela AWS</li><li><code>ViewOnlyAccess</code>, gerenciada pela AWS</li><li><a href="https://github.com/prowler-cloud/prowler/blob/5.55.0/permissions/prowler-additions-policy.json" target="_blank" rel="noopener">Política adicional do Prowler</a>, exigida por parte das verificações</li></ul></div>
+<p class="pw-alerta" data-nuvem="aws"><b>Atenção.</b> A política adicional não é só de leitura. Ela inclui <code>securityhub:BatchImportFindings</code>, que grava achados no Security Hub. Ela também permite ler conteúdo sensível, como código de funções Lambda, eventos de log e imagens do ECR. Se não for enviar achados ao Security Hub, remova essa ação.</p>
+<div class="pw-g" data-amb="lab" data-nuvem="aws"><p>Crie um usuário de laboratório e anexe as políticas:</p><div class="pw-cmd"><code>curl -sLO https://raw.githubusercontent.com/prowler-cloud/prowler/refs/tags/5.55.0/permissions/prowler-additions-policy.json
+aws iam create-user --user-name prowler-lab
+aws iam attach-user-policy --user-name prowler-lab --policy-arn arn:aws:iam::aws:policy/SecurityAudit
+aws iam attach-user-policy --user-name prowler-lab --policy-arn arn:aws:iam::aws:policy/job-function/ViewOnlyAccess
+aws iam create-policy --policy-name prowler-additions --policy-document file://prowler-additions-policy.json
+aws iam attach-user-policy --user-name prowler-lab --policy-arn arn:aws:iam::ID_DA_CONTA:policy/prowler-additions</code><button type="button" data-copiar>Copiar</button></div><p>Gere uma chave de acesso para esse usuário no console e grave-a em um perfil local. Apague a chave ao terminar.</p><div class="pw-cmd"><code>aws configure --profile prowler-lab
+aws sts get-caller-identity --profile prowler-lab</code><button type="button" data-copiar>Copiar</button></div><p>Se você já usa o IAM Identity Center, prefira <code>aws configure sso</code>, que dispensa chave fixa.</p></div>
+<div class="pw-g" data-amb="emp" data-nuvem="aws" hidden><p>O método recomendado para produção é uma função de acesso temporário, chamada <i>IAM role</i>, que o Prowler assume durante a execução. O modelo oficial cria a role <code>ProwlerScan</code> com <code>SecurityAudit</code>, <code>ViewOnlyAccess</code> e as permissões adicionais, e exige um External ID. Ele não inclui <code>s3:GetObjectAcl</code> nem <code>s3:ListBucket</code>, que estão no arquivo da política adicional. Quem usa <code>s3:GetObjectAcl</code> é a verificação <code>s3_bucket_object_public</code>, desativada por padrão.</p><div class="pw-cmd"><code>curl -sLO https://raw.githubusercontent.com/prowler-cloud/prowler/refs/tags/5.55.0/permissions/templates/cloudformation/prowler-scan-role.yml
+aws cloudformation deploy --stack-name Prowler \
+  --template-file prowler-scan-role.yml \
+  --capabilities CAPABILITY_NAMED_IAM \
+  --parameter-overrides ExternalId=EXTERNAL_ID AccountId=CONTA_DO_PROWLER \
+    IAMPrincipal=role/ROLE_DA_MAQUINA</code><button type="button" data-copiar>Copiar</button></div><p class="pw-alerta"><b>Atenção.</b> Informe <code>AccountId</code> e <code>IAMPrincipal</code>. Os valores padrão confiam na conta do Prowler Cloud, e a sua própria identidade receberia <code>AccessDenied</code>.</p><p>A identidade da máquina que executa o Prowler só precisa desta permissão:</p><div class="pw-cmd"><code>{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Action": "sts:AssumeRole",
+    "Resource": "arn:aws:iam::*:role/ProwlerScan"
+  }]
+}</code><button type="button" data-copiar>Copiar</button></div><p>Se a máquina for uma instância EC2, use uma IAM role na instância e nenhuma chave fica gravada. O repositório também traz um <a href="https://github.com/prowler-cloud/prowler/tree/5.55.0/permissions/templates/terraform" target="_blank" rel="noopener">modelo em Terraform</a>.</p></div>
+<div class="pw-g" data-nuvem="azure" hidden><p>O Prowler precisa de dois tipos de permissão:</p><ul><li><b>Na assinatura:</b> <code>Reader</code> e, para quatro verificações de Function Apps, o papel personalizado <a href="https://github.com/prowler-cloud/prowler/blob/5.55.0/permissions/prowler-azure-custom-role.json" target="_blank" rel="noopener">ProwlerRole</a></li><li><b>No Microsoft Graph:</b> <code>AuditLog.Read.All</code>, <code>Directory.Read.All</code> e <code>Policy.Read.All</code>, com consentimento de administrador, para as verificações do Entra ID</li></ul></div>
+<p class="pw-alerta" data-nuvem="azure" hidden><b>Atenção.</b> O <code>ProwlerRole</code> não altera recursos, mas lê segredos: as chaves das Function Apps e, em texto claro, as configurações e as cadeias de conexão de todos os aplicativos do App Service no escopo. Se isso não for aceitável, deixe-o de fora com <code>--skip-custom-role</code> e perca só as quatro verificações. Se um recurso tiver um bloqueio do tipo <code>ReadOnly</code>, essas verificações podem falhar nele mesmo com o papel.</p>
+<div class="pw-g" data-amb="lab" data-nuvem="azure" hidden><p>O caminho mais curto usa o seu próprio login do Azure CLI, sem criar segredo. Sua conta precisa ter <code>Reader</code> na assinatura:</p><div class="pw-cmd"><code>az login
+az account show
+az role assignment create --role "Reader" \
+  --assignee SEU_USUARIO --scope /subscriptions/ID_DA_ASSINATURA</code><button type="button" data-copiar>Copiar</button></div><p>Com esse login, as verificações do Entra ID dependem do que a sua conta pode ler no tenant.</p></div>
+<div class="pw-g" data-amb="emp" data-nuvem="azure" hidden><p>O método recomendado é uma identidade própria para a ferramenta, chamada <i>service principal</i>. O script oficial cria o aplicativo, os papéis e as permissões do Graph. Sem <code>--apply</code>, ele só mostra o que faria:</p><div class="pw-cmd"><code>curl -sLO https://raw.githubusercontent.com/prowler-cloud/prowler/refs/tags/5.55.0/permissions/prowler-azure-m365-scan-identity.sh
+az login
+bash prowler-azure-m365-scan-identity.sh --azure --subscription ID_DA_ASSINATURA --client-secret</code><button type="button" data-copiar>Copiar</button></div><p>Leia o script e a saída. Depois repita o comando com <code>--apply</code>:</p><div class="pw-cmd"><code>bash prowler-azure-m365-scan-identity.sh --azure --subscription ID_DA_ASSINATURA --client-secret --apply</code><button type="button" data-copiar>Copiar</button></div><ul><li>Quem executa precisa ser Privileged Role Administrator ou Global Administrator no Entra ID.</li><li>Também precisa ser Owner ou User Access Administrator na assinatura ou no grupo de gerenciamento.</li><li>O segredo aparece uma única vez e vence em 180 dias. Guarde-o em um cofre e agende a troca.</li><li>Espere cerca de um minuto antes da primeira execução.</li></ul><p>Se a CLI rodar em uma máquina do Azure, a identidade gerenciada (<code>--managed-identity-auth</code>) dispensa segredo. Os papéis precisam ser concedidos a ela explicitamente.</p></div>
+<p data-nuvem="aws" class="pw-note">Documentação: <a href="https://docs.prowler.com/user-guide/providers/aws/authentication" target="_blank" rel="noopener">Autenticação AWS</a>, <a href="https://docs.prowler.com/user-guide/providers/aws/role-assumption" target="_blank" rel="noopener">Role assumption</a></p>
+<p data-nuvem="azure" hidden class="pw-note">Documentação: <a href="https://docs.prowler.com/user-guide/providers/azure/authentication" target="_blank" rel="noopener">Autenticação Azure</a>, <a href="https://docs.prowler.com/user-guide/providers/azure/create-prowler-service-principal" target="_blank" rel="noopener">Service principal</a></p>
+</article>
+<article class="pw-passo" id="passo-rede" data-passo="rede">
+<label><input type="checkbox" data-feito="rede"><h3>Libere a saída de rede</h3></label>
+<p>Tudo é saída por HTTPS (443). O Prowler não instala agente e a ferramenta não precisa de porta de entrada.</p>
+<ul data-nuvem="aws"><li>Endereços dos serviços AWS em cada região avaliada, incluindo IAM e STS</li><li><code>ip-ranges.amazonaws.com</code>, lista pública de IPs da AWS</li><li>Endereços de repositórios usados por projetos do CodeBuild em pipelines, para testar se são públicos</li></ul>
+<ul data-nuvem="azure" hidden><li><code>login.microsoftonline.com</code>, autenticação</li><li><code>management.azure.com</code>, recursos</li><li><code>graph.microsoft.com</code>, Entra ID</li><li><code>api.loganalytics.io</code>, logs</li><li><code>*.vault.azure.net</code>, chaves do Key Vault</li></ul>
+<ul><li>PyPI ou Docker Hub e <code>raw.githubusercontent.com</code>, para instalar</li><li><code>api.github.com</code>, consulta da versão mais recente</li><li>Shodan, Slack ou Jira, somente se você ativar essas integrações</li></ul>
+<p class="pw-nossa">O Prowler não publica uma lista desses endereços para instalação própria. Montamos esta a partir do código da versão 5.55.0, então confirme com os bloqueios do seu firewall na primeira execução.</p>
+<p data-amb="emp" hidden>Se usar o Prowler Cloud em vez da instalação própria e restringir acesso por IP, libere a origem <code>52.48.254.174</code> (<code>egress.prowler.com</code>).</p>
+</article>
+<article class="pw-passo" id="passo-primeira" data-passo="primeira">
+<label><input type="checkbox" data-feito="primeira"><h3>Faça uma primeira execução pequena</h3></label>
+<p data-nuvem="aws">Comece por um serviço em uma região. Isso confirma acesso e rede em pouco tempo.</p>
+<p data-nuvem="azure" hidden>Comece por um serviço em uma assinatura. Isso confirma acesso e rede em pouco tempo.</p>
+<div class="pw-cmd" data-amb="lab" data-nuvem="aws"><code>prowler aws --profile prowler-lab --region us-east-1 --services s3 --log-level ERROR</code><button type="button" data-copiar>Copiar</button></div>
+<div class="pw-cmd" data-amb="emp" data-nuvem="aws" hidden><code>prowler aws --role arn:aws:iam::ID_DA_CONTA:role/ProwlerScan \
+  --external-id EXTERNAL_ID \
+  --region us-east-1 --services s3 --log-level ERROR</code><button type="button" data-copiar>Copiar</button></div>
+<div class="pw-cmd" data-amb="lab" data-nuvem="azure" hidden><code>prowler azure --az-cli-auth \
+  --subscription-ids ID_DA_ASSINATURA --services storage --log-level ERROR</code><button type="button" data-copiar>Copiar</button></div>
+<div class="pw-g" data-amb="emp" data-nuvem="azure" hidden><div class="pw-cmd"><code>export AZURE_CLIENT_ID=ID_DO_APLICATIVO
+export AZURE_TENANT_ID=ID_DO_TENANT
+read -rs AZURE_CLIENT_SECRET &amp;&amp; export AZURE_CLIENT_SECRET
+prowler azure --sp-env-auth \
+  --subscription-ids ID_DA_ASSINATURA --services storage --log-level ERROR</code><button type="button" data-copiar>Copiar</button></div><p>O comando <code>read -rs</code> evita que o segredo fique no histórico do terminal. Em execução automática, busque-o no cofre.</p></div>
+<p>Erros de permissão aparecem no log. Resolva todos antes de ampliar, porque uma verificação sem acesso não produz um resultado confiável.</p>
+</article>
+<article class="pw-passo" id="passo-completa" data-passo="completa">
+<label><input type="checkbox" data-feito="completa"><h3>Execute a avaliação completa</h3></label>
+<p data-nuvem="aws">Sem filtro, a CLI avalia todas as regiões habilitadas da conta.</p>
+<p data-nuvem="azure" hidden>Sem filtro, a CLI avalia todas as assinaturas que a identidade consegue acessar.</p>
+<div class="pw-cmd" data-amb="lab" data-nuvem="aws"><code>prowler aws --profile prowler-lab</code><button type="button" data-copiar>Copiar</button></div>
+<div class="pw-cmd" data-amb="lab" data-nuvem="azure" hidden><code>prowler azure --az-cli-auth</code><button type="button" data-copiar>Copiar</button></div>
+<div class="pw-cmd" data-amb="emp" data-nuvem="aws" hidden><code>prowler aws --role arn:aws:iam::ID_DA_CONTA:role/ProwlerScan \
+  --external-id EXTERNAL_ID --ignore-exit-code-3</code><button type="button" data-copiar>Copiar</button></div>
+<div class="pw-cmd" data-amb="emp" data-nuvem="azure" hidden><code>prowler azure --sp-env-auth --subscription-ids ID_1 ID_2 --ignore-exit-code-3</code><button type="button" data-copiar>Copiar</button></div>
+<p>Para avaliar só um padrão:</p>
+<div class="pw-cmd" data-amb="lab" data-nuvem="aws"><code>prowler aws --profile prowler-lab --compliance cis_7.0_aws</code><button type="button" data-copiar>Copiar</button></div>
+<div class="pw-cmd" data-amb="lab" data-nuvem="azure" hidden><code>prowler azure --az-cli-auth --compliance cis_6.0_azure</code><button type="button" data-copiar>Copiar</button></div>
+<div class="pw-cmd" data-amb="emp" data-nuvem="aws" hidden><code>prowler aws --role arn:aws:iam::ID_DA_CONTA:role/ProwlerScan \
+  --external-id EXTERNAL_ID --compliance cis_7.0_aws</code><button type="button" data-copiar>Copiar</button></div>
+<div class="pw-cmd" data-amb="emp" data-nuvem="azure" hidden><code>prowler azure --sp-env-auth --subscription-ids ID_1 --compliance cis_6.0_azure</code><button type="button" data-copiar>Copiar</button></div>
+<p data-amb="emp" hidden>O código de saída 3 significa que houve verificações reprovadas, não que a execução falhou. A opção <code>--ignore-exit-code-3</code> evita que isso interrompa uma automação.</p>
+<p class="pw-alerta" data-nuvem="aws"><b>Atenção.</b> Não use <code>--fixer</code> nesta etapa. Essa opção corrige recursos, ou seja, altera o ambiente.</p>
+<ul data-amb="emp" data-nuvem="aws" hidden><li>Limite regiões com <code>--region</code> ou <code>--excluded-region</code>.</li><li>Em contas grandes, divida por serviço. O exemplo oficial roda até cinco em paralelo.</li><li>Se a AWS limitar as chamadas, ajuste <code>--aws-retries-max-attempts</code> (padrão 3).</li><li>Contas na China, GovCloud e nuvem soberana europeia usam outra partição, definida em <code>PROWLER_AWS_PARTITION</code>.</li></ul>
+<p data-amb="emp" data-nuvem="azure" hidden>Nuvens governamentais ou soberanas usam <code>--azure-region</code>, por exemplo <code>AzureUSGovernment</code>.</p>
+</article>
+<article class="pw-passo" id="passo-varias" data-passo="varias" data-amb="emp" data-nuvem="aws" hidden>
+<label><input type="checkbox" data-feito="varias"><h3>Cubra todas as contas da organização</h3></label>
+<p>Implante a role <code>ProwlerScan</code> em todas as contas com StackSets, a partir da conta de gerenciamento. Antes, habilite o acesso confiável do CloudFormation StackSets no AWS Organizations.</p>
+<div class="pw-cmd"><code>aws cloudformation deploy --stack-name Prowler \
+  --template-file prowler-scan-role.yml \
+  --capabilities CAPABILITY_NAMED_IAM \
+  --parameter-overrides ExternalId=EXTERNAL_ID AccountId=CONTA_DO_PROWLER \
+    IAMPrincipal=role/ROLE_DA_MAQUINA EnableOrganizations=true \
+    DeployStackSet=true AWSOrganizationalUnitId=ID_DA_OU_OU_RAIZ</code><button type="button" data-copiar>Copiar</button></div>
+<ul><li>O StackSet não cobre a conta de gerenciamento. Mantenha <code>DeployLocalRole=true</code>, que é o padrão.</li><li><code>EnableOrganizations=true</code> acrescenta à role da conta de gerenciamento permissões que não são só de leitura, como registrar administrador delegado. Avalie isso com o time de identidade.</li><li>Para usar uma conta de administrador delegado, defina <code>DeployFromDelegatedAdmin=true</code>.</li></ul>
+<p>Depois, percorra as contas ativas:</p>
+<div class="pw-cmd"><code>CONTAS=$(aws organizations list-accounts \
+  --query "Accounts[?Status=='ACTIVE'].Id" --output text)
+for CONTA in $CONTAS; do
+  prowler aws --role "arn:aws:iam::$CONTA:role/ProwlerScan" \
+    --external-id EXTERNAL_ID --ignore-exit-code-3
+done</code><button type="button" data-copiar>Copiar</button></div>
+<p>O exemplo oficial em paralelo roda três contas por vez.</p>
+<p class="pw-note">Documentação: <a href="https://docs.prowler.com/user-guide/providers/aws/multiaccount" target="_blank" rel="noopener">Várias contas</a>, <a href="https://docs.prowler.com/user-guide/providers/aws/organizations" target="_blank" rel="noopener">AWS Organizations</a></p>
+</article>
+<article class="pw-passo" id="passo-varias-az" data-passo="varias-az" data-amb="emp" data-nuvem="azure" hidden>
+<label><input type="checkbox" data-feito="varias-az"><h3>Cubra todas as assinaturas</h3></label>
+<p>Atribua os papéis em um grupo de gerenciamento e as assinaturas abaixo dele herdam o acesso:</p>
+<div class="pw-cmd"><code>bash prowler-azure-m365-scan-identity.sh --azure --management-group ID_DO_GRUPO --client-secret</code><button type="button" data-copiar>Copiar</button></div>
+<ul><li>O grupo de gerenciamento é só o escopo da permissão. O que o Prowler avalia são as assinaturas.</li><li>A CLI avalia várias de uma vez com <code>--subscription-ids</code>. A interface web avalia uma por execução.</li><li>Confira o acesso em cada assinatura, porque a herança depende da hierarquia.</li></ul>
+<p class="pw-note">Documentação: <a href="https://docs.prowler.com/user-guide/providers/azure/management-groups" target="_blank" rel="noopener">Grupos de gerenciamento</a>, <a href="https://docs.prowler.com/user-guide/providers/azure/subscriptions" target="_blank" rel="noopener">Assinaturas</a></p>
+</article>
+<article class="pw-passo" id="passo-resultados" data-passo="resultados">
+<label><input type="checkbox" data-feito="resultados"><h3>Leia e proteja os resultados</h3></label>
+<p>Os arquivos ficam em <code>output/</code>, em CSV, JSON-OCSF e HTML. Os de conformidade ficam em <code>output/compliance/</code>. Para navegar neles:</p>
+<div class="pw-cmd"><code>prowler dashboard</code><button type="button" data-copiar>Copiar</button></div>
+<p class="pw-alerta"><b>Atenção.</b> Esse painel local não tem autenticação. Não o exponha na rede. Os arquivos descrevem as fraquezas do ambiente, então não os publique nem os envie a serviços externos sem autorização.</p>
+<div class="pw-g" data-amb="emp" data-nuvem="aws" hidden><p>Para guardar os resultados em um bucket S3, a identidade que grava precisa de <code>s3:PutObject</code> nele. A opção <code>--output-bucket-no-assume</code> grava com a credencial inicial, útil para reunir todas as contas em um bucket central:</p><div class="pw-cmd"><code>prowler aws --role arn:aws:iam::ID_DA_CONTA:role/ProwlerScan \
+  --external-id EXTERNAL_ID \
+  --output-bucket-no-assume NOME_DO_BUCKET</code><button type="button" data-copiar>Copiar</button></div><p>Para enviar ao AWS Security Hub, habilite o serviço em cada região e aceite a integração do Prowler. O Security Hub cobra por isso; envie só as falhas para reduzir o custo:</p><div class="pw-cmd"><code>prowler aws --role arn:aws:iam::ID_DA_CONTA:role/ProwlerScan \
+  --external-id EXTERNAL_ID --region us-east-1 \
+  --security-hub --send-sh-only-fails</code><button type="button" data-copiar>Copiar</button></div></div>
+<p class="pw-nossa" data-amb="emp" hidden>Boa prática nossa: bucket ou armazenamento privado, criptografado, com acesso restrito e prazo de retenção definido.</p>
+<p class="pw-note">Documentação: <a href="https://docs.prowler.com/user-guide/cli/tutorials/reporting" target="_blank" rel="noopener">Relatórios</a>, <a href="https://docs.prowler.com/user-guide/cli/tutorials/dashboard" target="_blank" rel="noopener">Dashboard local</a></p>
+</article>
+<article class="pw-passo" id="passo-tratar" data-passo="tratar">
+<label><input type="checkbox" data-feito="tratar"><h3>Trate exceções e acompanhe</h3></label>
+<ul><li>Comece pelas falhas críticas e altas expostas à internet.</li><li>Dê a cada achado um responsável e um prazo.</li><li>Registre os requisitos sem verificação automática, que pedem avaliação manual.</li></ul>
+<p>Para um risco aceito, use uma lista de exceções, chamada <i>mutelist</i>. O achado continua no relatório, marcado como silenciado:</p>
+<div class="pw-cmd" data-nuvem="aws"><code>Mutelist:
+  Accounts:
+    "123456789012":
+      Checks:
+        "s3_bucket_secure_transport_policy":
+          Regions:
+            - "*"
+          Resources:
+            - "bucket-de-teste"
+          Description: "Aceito por NOME até 30/06/2027"</code><button type="button" data-copiar>Copiar</button></div>
+<div class="pw-cmd" data-nuvem="azure" hidden><code>Mutelist:
+  Accounts:
+    "NOME_DA_ASSINATURA":
+      Checks:
+        "storage_ensure_minimum_tls_version_12":
+          Regions:
+            - "*"
+          Resources:
+            - "conta-de-teste"
+          Description: "Aceito por NOME até 30/06/2027"</code><button type="button" data-copiar>Copiar</button></div>
+<p>Salve como <code>mutelist.yaml</code> e acrescente <code>--mutelist-file mutelist.yaml</code> ao comando.</p>
+<p data-nuvem="azure" hidden>Em Azure, <code>Accounts</code> recebe o nome da assinatura e <code>Regions</code> recebe a localização.</p>
+<p>Limites como idade máxima de chaves podem ser alterados com <code>--config-file</code>. Documente cada mudança, porque ela altera o resultado.</p>
+<p class="pw-note">Documentação: <a href="https://docs.prowler.com/user-guide/cli/tutorials/mutelist" target="_blank" rel="noopener">Mutelist</a>, <a href="https://docs.prowler.com/user-guide/cli/tutorials/configuration_file" target="_blank" rel="noopener">Arquivo de configuração</a></p>
+</article>
+<article class="pw-passo" id="passo-servidor" data-passo="servidor">
+<label><input type="checkbox" data-feito="servidor"><h3>Instale a interface web, se precisar</h3></label>
+<p data-amb="lab">O Prowler Local Server traz usuários, histórico e execução diária. Para estudar só a ferramenta, a CLI basta.</p>
+<p data-amb="emp" hidden>O Prowler Local Server traz usuários com papéis (RBAC), SSO por SAML, histórico, integrações com Jira e Slack e uma execução diária automática. Outras frequências só existem no Prowler Cloud e no Private Cloud.</p>
+<div class="pw-cmd"><code>curl -sLO https://raw.githubusercontent.com/prowler-cloud/prowler/refs/tags/5.55.0/docker-compose.yml
+curl -sLO https://raw.githubusercontent.com/prowler-cloud/prowler/refs/tags/5.55.0/.env</code><button type="button" data-copiar>Copiar</button></div>
+<p>Antes de iniciar, fixe <code>PROWLER_UI_VERSION</code> e <code>PROWLER_API_VERSION</code> em <code>5.55.0</code> no <code>.env</code>. Os dois arquivos precisam ser da mesma versão.</p>
+<div class="pw-g" data-amb="emp" hidden><p>A documentação não recomenda os valores padrão do <code>.env</code> em produção. Troque antes da primeira inicialização:</p><ul><li><code>AUTH_SECRET</code>, gerado com <code>openssl rand -base64 32</code></li><li><code>POSTGRES_ADMIN_PASSWORD</code>, <code>POSTGRES_PASSWORD</code> e <code>NEO4J_PASSWORD</code></li><li><code>DJANGO_SECRETS_ENCRYPTION_KEY</code>, gerada do mesmo modo, que protege as credenciais de nuvem salvas</li><li><code>AUTH_URL</code>, <code>UI_API_BASE_URL</code> e <code>DJANGO_ALLOWED_HOSTS</code>, com o seu domínio</li></ul><p class="pw-alerta"><b>Atenção.</b> O arquivo Compose publica no servidor as portas 3000 (interface), 8080 (API), 5432 (Postgres), 6379 (Valkey), 7687 (Neo4j) e 8000 (MCP). Restrinja todas com um firewall fora do servidor e exponha apenas o proxy com HTTPS. O Docker pode contornar regras do <code>ufw</code>.</p><p>O repositório traz um <a href="https://github.com/prowler-cloud/prowler/tree/5.55.0/contrib/reverse-proxy" target="_blank" rel="noopener">modelo de proxy reverso</a>. Atrás de um proxy, o SSO também precisa de <code>SAML_ACS_BASE_URL</code>.</p></div>
+<div class="pw-cmd"><code>docker compose up -d</code><button type="button" data-copiar>Copiar</button></div>
+<p>Abra <code>http://localhost:3000</code> e crie sua conta. O Neo4j sozinho reserva 1 GB de heap e 1 GB de cache, então a máquina precisa de bem mais memória que a CLI.</p>
+<p data-nuvem="aws">Os contêineres não têm credencial AWS por padrão. Use uma IAM role na máquina ou preencha o <code>.env</code> e recrie <code>api</code>, <code>worker</code> e <code>worker-beat</code> com <code>docker compose up -d --force-recreate</code>.</p>
+<p data-nuvem="azure" hidden>Para Azure, a interface aceita somente service principal e uma assinatura por provedor cadastrado.</p>
+<p class="pw-note">Documentação: <a href="https://docs.prowler.com/getting-started/installation/prowler-app" target="_blank" rel="noopener">Instalação do Local Server</a>, <a href="https://docs.prowler.com/user-guide/tutorials/prowler-app-sso" target="_blank" rel="noopener">SSO</a>, <a href="https://docs.prowler.com/user-guide/tutorials/prowler-app-rbac" target="_blank" rel="noopener">Papéis</a></p>
+</article>
+<article class="pw-passo" id="passo-operar" data-passo="operar" data-amb="emp" hidden>
+<label><input type="checkbox" data-feito="operar"><h3>Coloque em operação contínua</h3></label>
+<ul><li>Agende a execução. Uma tarefa agendada, um pipeline ou a execução diária do Local Server resolvem.</li><li>No GitHub, existe a <a href="https://docs.prowler.com/user-guide/tutorials/prowler-app-github-action" target="_blank" rel="noopener">ação oficial do Prowler</a>, que funciona com OIDC em vez de chaves fixas.</li><li>Planeje a atualização de versão e guarde a anterior. No Local Server, a versão é definida no <code>.env</code>.</li><li>Faça backup do banco e do <code>.env</code> do Local Server, guardando o segundo em um cofre.</li></ul>
+<p data-nuvem="aws">Troque o External ID e revise a relação de confiança quando a máquina ou a equipe mudar.</p>
+<p data-nuvem="azure" hidden>Troque o segredo do service principal antes dos 180 dias.</p>
+<p class="pw-nossa">Frequência, backup e rotação são boas práticas nossas. Adapte às políticas da empresa.</p>
+</article>
+<article class="pw-passo" id="passo-problemas" data-passo="problemas">
+<label><input type="checkbox" data-feito="problemas"><h3>Resolva os erros comuns</h3></label>
+<dl class="pw-erros"><div data-nuvem="aws"><dt><code>AccessDenied</code> ao assumir a role</dt><dd>Compare External ID, <code>AccountId</code> e <code>IAMPrincipal</code> com a identidade em uso.</dd></div><div data-nuvem="aws"><dt><code>InvalidClientTokenId</code> no Local Server</dt><dd>Os contêineres estão sem credencial AWS válida.</dd></div><div data-nuvem="aws"><dt>Lentidão ou <code>Throttling</code></dt><dd>Reduza regiões, divida por serviço e diminua o paralelismo.</dd></div><div data-nuvem="azure" hidden><dt>Nenhuma assinatura encontrada</dt><dd>Falta <code>Reader</code> na assinatura, ou o login está em outro tenant.</dd></div><div data-nuvem="azure" hidden><dt>Verificações do Entra ID sem resultado</dt><dd>Faltam as permissões do Graph ou o consentimento de administrador.</dd></div><div data-nuvem="azure" hidden><dt>Falha logo após criar o aplicativo</dt><dd>Espere cerca de um minuto e tente de novo.</dd></div><div><dt><code>OSError[13]</code></dt><dd>Aumente o limite de arquivos abertos com <code>ulimit -n 1000</code>.</dd></div><div><dt><code>Too many open files</code> no Local Server</dt><dd>Mantenha o limite <code>nofile</code> em 65536 nos serviços <code>worker</code> e <code>worker-beat</code>, como no Compose oficial.</dd></div><div><dt>Memória alta no Local Server</dt><dd>Defina <code>DJANGO_CELERY_WORKER_CONCURRENCY</code> para limitar os processos do worker.</dd></div></dl>
+<p class="pw-note">Documentação: <a href="https://docs.prowler.com/troubleshooting" target="_blank" rel="noopener">Solução de problemas</a></p>
+</article>
+<article class="pw-passo" id="passo-limpar" data-passo="limpar">
+<label><input type="checkbox" data-feito="limpar"><h3>Encerre e remova o acesso</h3></label>
+<div class="pw-g" data-amb="lab" data-nuvem="aws"><div class="pw-cmd"><code>aws iam list-access-keys --user-name prowler-lab
+aws iam delete-access-key --user-name prowler-lab --access-key-id ID_DA_CHAVE
+aws iam detach-user-policy --user-name prowler-lab --policy-arn arn:aws:iam::ID_DA_CONTA:policy/prowler-additions
+aws iam delete-policy --policy-arn arn:aws:iam::ID_DA_CONTA:policy/prowler-additions
+aws iam detach-user-policy --user-name prowler-lab --policy-arn arn:aws:iam::aws:policy/SecurityAudit
+aws iam detach-user-policy --user-name prowler-lab --policy-arn arn:aws:iam::aws:policy/job-function/ViewOnlyAccess
+aws iam delete-user --user-name prowler-lab</code><button type="button" data-copiar>Copiar</button></div></div>
+<div class="pw-g" data-amb="lab" data-nuvem="azure" hidden><p>Remova o papel que você criou para o teste e saia do Azure CLI:</p><div class="pw-cmd"><code>az role assignment delete --role "Reader" \
+  --assignee SEU_USUARIO --scope /subscriptions/ID_DA_ASSINATURA
+az logout</code><button type="button" data-copiar>Copiar</button></div></div>
+<div class="pw-g" data-amb="emp" data-nuvem="aws" hidden><p>Ao fim de um projeto com prazo, exclua a pilha. Isso remove a role e, se usado, o StackSet:</p><div class="pw-cmd"><code>aws cloudformation delete-stack --stack-name Prowler</code><button type="button" data-copiar>Copiar</button></div></div>
+<div class="pw-g" data-amb="emp" data-nuvem="azure" hidden><p>O script oficial também remove o que criou. Sem <code>--apply</code>, ele só mostra o que faria:</p><div class="pw-cmd"><code>bash prowler-azure-m365-scan-identity.sh --uninstall --azure --subscription ID_DA_ASSINATURA</code><button type="button" data-copiar>Copiar</button></div><p class="pw-alerta"><b>Atenção.</b> Não use <code>--uninstall</code> se o aplicativo já existia e outros sistemas dependem dele.</p><p>O script deixa a definição do <code>ProwlerRole</code>. Apague-a à parte se ninguém mais a usar.</p></div>
+<p>Apague ou arquive os resultados conforme o combinado no primeiro passo.</p>
+</article>
+    </div>
+  </div>
+</section>
+
+<section class="pw-band" id="painel" style="background:#110b1a">
+  <h2>Onde as verificações se concentram</h2>
+  <p class="pw-lead">Os filtros valem para o mosaico, os gráficos e a lista. Clicar em uma barra também filtra.</p>
+  <div class="pw-f">
+    <label for="pw-q">Buscar<input type="search" id="pw-q" placeholder="Ex.: s3 público, senha, criptografia" autocomplete="off"></label>
+    <label for="pw-sev">Severidade<select class="dash-select" id="pw-sev" data-draw="f-sev"></select></label>
+    <label for="pw-serv">Serviço<select class="dash-select" id="pw-serv" data-draw="f-serv" data-source="checks"></select></label>
+    <label for="pw-cat">Categoria<select class="dash-select" id="pw-cat" data-draw="f-cat" data-source="checks"></select></label>
+    <label for="pw-fwf">Padrão<select class="dash-select" id="pw-fwf" data-draw="f-fw" data-source="frameworks"></select></label>
+  </div>
+  <div class="pw-two">
+    <div id="servicos" data-embeddable data-source="por_servico">
+      <h3>Verificações por serviço e severidade</h3>
+      <div class="pw-bars pw-box" data-draw="servicos" style="min-height:460px"></div>
+      <button type="button" class="pw-link" id="pw-mais" aria-expanded="false"><span data-draw="mais">—</span></button>
+    </div>
+    <div id="categorias" data-embeddable data-source="por_categoria">
+      <h3>Verificações por categoria</h3>
+      <div class="pw-bars pw-box" data-draw="categorias" style="min-height:460px"></div>
+      <p class="pw-note">Uma verificação pode ter mais de uma categoria.</p>
+    </div>
+  </div>
+
+  <div id="explorador" style="margin-top:56px;scroll-margin-top:16px">
+    <div class="pw-row"><h2><span data-draw="achados" data-source="filtrados" data-field="checks" data-row="0">—</span> verificações na seleção</h2>
+    <button type="button" class="pw-link" id="pw-limpar" hidden>Limpar filtros</button></div>
+    <p class="pw-lead"><b>Esta lista mostra o que o Prowler confere, não resultados do seu ambiente.</b> O resultado só aparece depois que você executa a ferramenta:</p>
+    <dl class="pw-res">
+      <div><dt><code>PASS</code> Aprovado</dt><dd>O recurso está na situação segura descrita no título.</dd></div>
+      <div><dt><code>FAIL</code> Reprovado</dt><dd>O recurso não está nessa situação. É um problema a corrigir ou uma exceção a justificar.</dd></div>
+      <div><dt><code>MANUAL</code> Conferir à mão</dt><dd>O Prowler não conseguiu concluir sozinho. Se uma verificação não trouxer resultado nenhum, isso não é aprovação: pode ter faltado permissão ou não existir o recurso.</dd></div>
+    </dl>
+    <p class="pw-note">Exemplo: em “Verifica se o código da função Lambda não contém segredos fixos”, <code>PASS</code> quer dizer que nenhum segredo foi encontrado e <code>FAIL</code> que há um possível segredo no código.</p>
+    <p class="pw-lead">Abra uma verificação para ver o que ela confere, o risco e o que fazer.</p>
+    <div data-draw="cmd"></div>
+    <table class="pw-t" data-source="checks" data-row-key="id">
+      <thead><tr><th data-field="titulo_pt">Verificação</th><th data-field="servico">Serviço</th><th data-field="severidade">Severidade</th><th data-field="categorias">Categorias</th><th data-field="frameworks">Padrões</th></tr></thead>
+      <tbody data-draw="tabela"></tbody>
+    </table>
+    <div class="pw-pg" data-draw="paginas"></div>
+    <details style="margin-top:20px"><summary>O que significa cada severidade</summary>
+      <div class="pw-defs">
+        <p><b>Crítica.</b> No Prowler, <code>critical</code>. Maior impacto potencial, com exposição ampla que pode afetar limites centrais de segurança ou a operação do negócio.</p>
+        <p><b>Alta.</b> No Prowler, <code>high</code>. Impacto potencial substancial, com exposição significativa de controles ou recursos importantes.</p>
+        <p><b>Média.</b> No Prowler, <code>medium</code>. Impacto potencial moderado e exposição limitada: enfraquece camadas de defesa, mas com alcance contido.</p>
+        <p><b>Baixa.</b> No Prowler, <code>low</code>. Impacto potencial mínimo e exposição desprezível.</p>
+        <p><b>Informativa.</b> No Prowler, <code>informational</code>. Traz informação útil, mas não afeta a segurança do ambiente.</p>
+        <p>A severidade é a definida pelo Prowler em cada verificação, não pela AWS ou pela Microsoft. Algumas verificações podem ajustá-la durante a execução.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="pw-band pw-white" id="frameworks">
+  <h2>Quanto de cada padrão o Prowler verifica sozinho</h2>
+  <p class="pw-lead">Padrões (<i>frameworks</i>) são listas de requisitos criadas por governos e entidades de segurança. A barra mostra a parcela dos requisitos que tem pelo menos uma verificação automática. Os demais precisam de avaliação manual. Passar na verificação também não prova que o requisito inteiro foi atendido.</p>
+  <div class="pw-fw">
+    <div>
+      <label for="pw-ord" style="display:grid;gap:5px;font-size:14px;color:var(--mut)">Ordenar por
+        <select class="dash-select" id="pw-ord"><option value="nome">Nome</option><option value="cob">Maior parcela automática</option><option value="checks">Mais verificações associadas</option></select></label>
+      <div class="pw-list" data-draw="lista-fw" data-source="frameworks" tabindex="0" aria-label="Lista de padrões" style="min-height:300px"></div>
+    </div>
+    <div id="requisitos" style="scroll-margin-top:16px">
+      <div data-draw="fw-topo" data-source="frameworks"></div>
+      <div class="pw-row" style="margin-top:18px">
+        <div class="pw-seg" role="group" aria-label="Mostrar requisitos"><button type="button" data-rt="" aria-pressed="true">Todos</button><button type="button" data-rt="com" aria-pressed="false">Automáticos</button><button type="button" data-rt="sem" aria-pressed="false">Manuais</button></div>
+        <input type="search" id="pw-rq" placeholder="Buscar código, título ou verificação" aria-label="Buscar requisito" autocomplete="off" style="flex:1 1 200px;width:auto">
+      </div>
+      <div class="pw-rq" data-draw="reqs" data-source="requisitos_aws requisitos_azure" style="min-height:420px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="pw-band pw-purple" id="threatscore">
+  <h2>Uma nota de 0 a 100 resume a segurança do ambiente</h2>
+  <p class="pw-lead">Essa pontuação é do próprio Prowler e se chama ThreatScore. Para medir maturidade no sentido formal, o catálogo também inclui o ASD Essential Eight (nível de maturidade 1, em AWS) e o CMMC 2.0 (AWS e Azure).</p>
+  <div class="pw-scale" role="img" aria-label="Escala do ThreatScore de 0 a 100: abaixo de 60 crítico, 60 a 69 precisa melhorar, 70 a 79 aceitável, 80 a 89 bom, 90 a 100 excelente">
+    <div style="--c:#120b1d"></div><div style="--c:#7d4bd0"></div><div style="--c:#a57ff0"></div><div style="--c:#d2bcff"></div><div style="--c:#fff"></div></div>
+  <dl class="pw-bandas">
+    <div><dt><i class="pw-sw" style="background:#120b1d"></i>Abaixo de 60: crítico</dt><dd>Resposta emergencial; possíveis problemas regulatórios.</dd></div>
+    <div><dt><i class="pw-sw" style="background:#7d4bd0"></i>60 a 69: precisa melhorar</dt><dd>Atenção imediata; pode não passar em auditoria.</dd></div>
+    <div><dt><i class="pw-sw" style="background:#a57ff0"></i>70 a 79: aceitável</dt><dd>Priorizar falhas de alto risco e montar um plano.</dd></div>
+    <div><dt><i class="pw-sw" style="background:#d2bcff"></i>80 a 89: bom</dt><dd>Fechar lacunas e preparar auditorias.</dd></div>
+    <div><dt><i class="pw-sw" style="background:#fff"></i>90 a 100: excelente</dt><dd>Manter os controles e a melhoria contínua.</dd></div>
+  </dl>
+  <div class="pw-form"><code>Nota = Σ(taxa de aprovação × achados × peso × risco) ÷ Σ(achados × peso × risco) × 100</code></div>
+  <p class="pw-lead">O peso vai de 1 a 1000 e o risco de 1 a 5. A influência abaixo é a parcela de peso × risco de cada pilar, antes de contar os achados do seu ambiente, que mudam o resultado. Achado é cada resultado de uma verificação em um recurso.</p>
+  <div class="pw-pil" data-draw="pilares" data-source="por_pilar"></div>
+</section>
+
+<section class="pw-band pw-foot" id="fontes"><div>
+  <p>Fonte: <a href="https://github.com/prowler-cloud/prowler/tree/5.55.0">repositório oficial do Prowler, versão 5.55.0</a> (código 1fe7b9b, de 11/12/2026), e a documentação incluída nele. Verificado em 30/12/2026.</p>
+  <p>No guia de execução, os comandos do Prowler foram conferidos na CLI 5.55.0 instalada. Os comandos que dependem de uma conta AWS ou Azure não foram executados em uma nuvem real. O que é recomendação nossa está identificado.</p>
+  <p>Os números foram contados nos arquivos dessa versão. A página de apresentação do projeto traz totais menores (662 verificações em AWS e 191 em Azure, contra 687 e 210 arquivos).</p>
+  <p>Os padrões são contados por provedor e por versão: o CIS 6.0 para AWS e o CIS 6.0 para Azure são dois. Só entram os que têm alguma verificação automática no provedor.</p>
+  <p>Os textos em português das verificações são tradução nossa, resumida e não oficial. O original aparece em cada ficha. Este é um projeto independente. Não é um produto oficial do Prowler, da AWS, da Microsoft nem das entidades que publicam os padrões, e não substitui uma auditoria.</p>
+  <p>Os textos dos padrões pertencem a quem os publica. Por isso, esta versão mostra o texto completo só dos padrões do governo dos EUA. Nos demais, mostra o código e, quando possível, o título, com link para a fonte.</p>
+  <p>Os dados do Prowler são usados sob a licença <a href="https://github.com/prowler-cloud/prowler/blob/5.55.0/LICENSE">Apache 2.0</a>. Esta página não coleta dados: os filtros e o progresso do guia ficam só no seu navegador.</p>
+</div></section>
+</div>
+<script>
+{
+const SEV=['critical','high','medium','low','informational'];
+const SN={critical:'Crítica',high:'Alta',medium:'Média',low:'Baixa',informational:'Informativa'};
+const SC={critical:'var(--s0)',high:'var(--s1)',medium:'var(--s2)',low:'var(--s3)',informational:'var(--s4)'};
+const PN={aws:'AWS',azure:'Azure'};
+const CN={'internet-exposed':'Exposição à internet','identity-access':'Identidade e acesso','encryption':'Criptografia','resilience':'Resiliência','logging':'Logs','gen-ai':'IA generativa','trust-boundaries':'Limites de confiança','secrets':'Segredos','forensics-ready':'Prontidão forense','vulnerabilities':'Vulnerabilidades','container-security':'Segurança de contêineres','software-supply-chain':'Cadeia de software','threat-detection':'Detecção de ameaças','ci-cd':'CI/CD','cluster-security':'Segurança de clusters','ec2-imdsv1':'EC2 IMDSv1','node-security':'Segurança de nós','privilege-escalation':'Escalação de privilégio','email-security':'Segurança de e-mail','e3':'Licença E3'};
+const cn=c=>CN[c]||c, nf=new Intl.NumberFormat('pt-BR'), VAZIO={sev:'',serv:'',cat:'',fw:'',q:'',pag:0,sel:''};
+const lista=s=>s?s.split(' '):[], sem=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const cache=new Map();
+const texto=r=>{let t=cache.get(r.id);if(!t){t=sem([r.id,r.titulo_pt,r.titulo,r.servico,r.verifica_pt,r.descricao,SN[r.severidade],lista(r.categorias).map(cn).join(' ')].join(' '));cache.set(r.id,t)}return t};
+const passa=(r,p,menos)=>(!p.provedor||r.provedor===p.provedor)&&(menos==='sev'||!p.sev||r.severidade===p.sev)&&(menos==='serv'||!p.serv||r.provedor+'/'+r.servico===p.serv)
+  &&(menos==='cat'||!p.cat||lista(r.categorias).includes(p.cat))&&(!p.fw||lista(r.frameworks).some(f=>r.provedor+'/'+f===p.fw))
+  &&(!p.q||sem(p.q).split(/\s+/).every(w=>texto(r).includes(w)));
+const ordem=(a,b)=>SEV.indexOf(a.severidade)-SEV.indexOf(b.severidade)||a.servico.localeCompare(b.servico)||a.id.localeCompare(b.id);
+
+dash.calc('resumo',{inputs:['checks','frameworks'],title:'Totais por provedor',description:'Verificações, serviços e padrões do provedor escolhido.',fn:(checks,frameworks)=>{
+  const prov=dash.params().provedor, c=checks.filter(r=>!prov||r.provedor===prov);
+  const ca=c.filter(r=>r.severidade==='critical'||r.severidade==='high').length;
+  return [{checks:c.length,servicos:new Set(c.map(r=>r.provedor+'/'+r.servico)).size,mapeamentos:frameworks.filter(r=>!prov||r.provedor===prov).length,pct_criticos_altos:c.length?Math.round(100*ca/c.length):0}]}});
+dash.calc('filtrados',{inputs:['checks'],title:'Verificações na seleção',description:'Quantas verificações passam pelos filtros em uso.',fn:(checks)=>[{checks:checks.filter(r=>passa(r,dash.params())).length}]});
+dash.calc('por_severidade',{inputs:['checks'],title:'Verificações por severidade',description:'Contagem com os outros filtros aplicados.',fn:(checks)=>{
+  const c=checks.filter(r=>passa(r,dash.params(),'sev'));return SEV.map(s=>({severidade:s,checks:c.filter(r=>r.severidade===s).length}))}});
+dash.calc('por_servico',{inputs:['checks'],title:'Verificações por serviço',description:'Contagem por serviço e severidade, com os outros filtros aplicados.',fn:(checks)=>{
+  const m=new Map();for(const r of checks.filter(r=>passa(r,dash.params(),'serv'))){const k=r.provedor+'/'+r.servico;
+    if(!m.has(k))m.set(k,{chave:k,provedor:r.provedor,servico:r.servico,total:0,critical:0,high:0,medium:0,low:0,informational:0});const o=m.get(k);o.total++;o[r.severidade]++}
+  return [...m.values()].sort((a,b)=>b.total-a.total||a.chave.localeCompare(b.chave))}});
+dash.calc('por_categoria',{inputs:['checks'],title:'Verificações por categoria',description:'Contagem com os outros filtros aplicados; uma verificação pode ter várias categorias.',fn:(checks)=>{
+  const m={};for(const r of checks.filter(r=>passa(r,dash.params(),'cat')))for(const c of lista(r.categorias))m[c]=(m[c]||0)+1;
+  return Object.entries(m).map(([categoria,checks])=>({categoria,checks})).sort((a,b)=>b.checks-a.checks)}});
+dash.calc('por_pilar',{inputs:['threatscore'],title:'Pilares do ThreatScore',description:'Requisitos por pilar e a parcela da soma de peso × risco.',fn:(threatscore)=>{
+  const out=[];for(const p of ['aws','azure']){const rows=threatscore.filter(r=>r.provedor===p),tot=rows.reduce((s,r)=>s+r.peso*r.risco,0),m=new Map();
+    for(const r of rows)for(const [nivel,nome] of [['pilar',r.pilar],['subpilar',r.subpilar]]){const k=p+'/'+nome;if(!m.has(k))m.set(k,{chave:k,provedor:p,nivel,nome,requisitos:0,influencia_pct:0});const o=m.get(k);o.requisitos++;o.influencia_pct+=100*r.peso*r.risco/tot}
+    out.push(...[...m.values()].sort((a,b)=>parseFloat(a.nome)-parseFloat(b.nome)||(a.nivel==='pilar'?-1:b.nivel==='pilar'?1:0)))}
+  return out}});
+
+const todos=(s,f)=>document.querySelectorAll('#dash-root '+s).forEach(f);
+// guia: passos marcados ficam só neste navegador
+const feitos=new Set();try{JSON.parse(localStorage.getItem('prowler-guia')||'[]').forEach(x=>feitos.add(x))}catch{}
+const chave=(id,p=P())=>p.amb+'/'+p.guia+'/'+id;
+const passos=()=>{const p=P(),o=[];todos('[data-passo]',e=>{if((!e.dataset.amb||e.dataset.amb===p.amb)&&(!e.dataset.nuvem||e.dataset.nuvem===p.guia))o.push({id:e.dataset.passo,titulo:e.querySelector('h3').textContent,ok:feitos.has(chave(e.dataset.passo,p))})});return o};
+const el=(tag,cls,...kids)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.append(...kids.filter(k=>k!=null));return e};
+const bt=(txt,fn,cls)=>{const b=el('button',cls,txt);b.type='button';b.onclick=fn;return b};
+const sw=s=>{const i=el('i','pw-sw');i.style.background=SC[s];return i};
+const P=()=>({...VAZIO,provedor:'',mfw:'aws/cis_7.0_aws',rt:'',rq:'',rpag:0,ord:'nome',todos:false,amb:'lab',guia:'aws',...dash.params()});
+const set=o=>dash.setParams(o), filtra=o=>set({pag:0,sel:'',...o});
+const pronto=(id,box)=>{const d=dash.data(id);if(d.status==='ok')return d.data;
+  if(box)box.replaceChildren(d.status==='error'||d.status==='missing'?'Não foi possível carregar estes dados. Recarregue a página.':'Carregando…');return null};
+const rola=id=>{const m=matchMedia('(prefers-reduced-motion:reduce)').matches;document.querySelectorAll('#'+id).forEach(e=>e.scrollIntoView({behavior:m?'auto':'smooth',block:'start'}))};
+const copia=async(b,t)=>{const a='Copiar';try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch{b.textContent='Selecione e copie'}setTimeout(()=>{b.textContent=a},1600)};
+const cmd=t=>{const b=bt('Copiar',()=>copia(b,t));return el('div','pw-cmd',el('code','',t),b)};
+const abre=id=>{set({...VAZIO,q:id,sel:id});rola('explorador')};
+const md=(t)=>{const f=document.createDocumentFragment();let ul=null;
+  const inl=(e,s)=>{for(const m of s.split(/(\*\*[^*]+\*\*|`[^`]+`)/))e.append(/^\*\*/.test(m)?el('strong','',m.slice(2,-2)):/^`/.test(m)?el('code','',m.slice(1,-1)):m.replace(/\*([^*\s][^*]*)\*/g,'$1'));return e};
+  for(const l of (t||'').split('\n')){if(!l.trim()){ul=null;continue}const m=l.match(/^\s*(?:[-*]|\d+\.)\s+(.*)/);if(m){if(!ul){ul=el('ul');f.append(ul)}ul.append(inl(el('li'),m[1]))}else{ul=null;f.append(inl(el('p'),l))}}return f};
+const num=(name,campo,fmt)=>dash.draw(name,e=>{const d=dash.data(e.dataset.source);e.textContent=d.status==='ok'&&d.data[0]?fmt(d.data[0][campo]):'—'});
+num('pct','pct_criticos_altos',v=>v+'%');num('k-checks','checks',nf.format);num('k-serv','servicos',nf.format);num('k-fw','mapeamentos',nf.format);num('achados','checks',nf.format);
+
+const dica=(box,ev,a,b)=>{let t=box.querySelector('.pw-tip');if(!t){t=el('div','pw-tip');box.append(t)}t.replaceChildren(el('b','',a),el('span','',b));
+  const r=box.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;t.style.left=Math.max(0,Math.min(x+14,r.width-t.offsetWidth))+'px';t.style.top=(y+18)+'px'};
+const semDica=box=>box.querySelectorAll('.pw-tip').forEach(t=>t.remove());
+
+dash.draw('mosaico',box=>{const all=pronto('checks',box);if(!all)return;const p=P(),rows=all.filter(r=>!p.provedor||r.provedor===p.provedor).sort(ordem);
+  const w=box.clientWidth;if(!w)return;const alvo=w<500?330:Math.min(470,w*.66);
+  const n0=Math.ceil(Math.sqrt(rows.length*w/alvo)),st=w/n0,h=Math.ceil(rows.length/n0)*st;
+  semDica(box);if(!box.querySelector('svg'))box.replaceChildren();
+  const svg=d3.select(box).selectAll('svg').data([0]).join('svg').attr('viewBox',`0 0 ${w} ${h}`).attr('height',h).attr('role','img').attr('aria-label',`Mosaico de ${rows.length} verificações ordenadas da severidade crítica à informativa. A lista abaixo traz as mesmas verificações.`);
+  svg.selectAll('rect').data(rows,d=>d.id).join('rect').attr('x',(d,i)=>i%n0*st+1).attr('y',(d,i)=>Math.floor(i/n0)*st+1).attr('width',st-2).attr('height',st-2).attr('rx',Math.min(4,st/5))
+    .style('fill',d=>SC[d.severidade]).style('opacity',d=>passa(d,p)?1:.13);
+  const n=svg.node();n.onpointermove=e=>{const d=d3.select(e.target).datum();e.target.tagName==='rect'?dica(box,e,d.titulo_pt,`${PN[d.provedor]} · ${d.servico} · ${SN[d.severidade]}`):semDica(box)};
+  n.onpointerleave=()=>semDica(box);n.onclick=e=>{if(e.target.tagName==='rect')abre(d3.select(e.target).datum().id)}});
+dash.draw('legenda',box=>{const d=dash.data('por_severidade');if(d.status!=='ok'){box.replaceChildren();return}const p=P();
+  d3.select(box).selectAll('button').data(d.data,r=>r.severidade).join(en=>{const b=en.append('button').attr('type','button');b.append(r=>sw(r.severidade));b.append('span').text(r=>SN[r.severidade]);b.append('b');return b})
+   .attr('aria-pressed',r=>p.sev===r.severidade).on('click',(e,r)=>filtra({sev:p.sev===r.severidade?'':r.severidade})).select('b').text(r=>nf.format(r.checks))});
+
+const opts=(s,vazio,ls,v,k)=>{s.replaceChildren(new Option(vazio,''),...ls.map(([t,x])=>new Option(t,x)));s.value=v;s.onchange=()=>filtra({[k]:s.value})};
+dash.draw('f-sev',s=>opts(s,'Todas',SEV.map(x=>[SN[x],x]),P().sev,'sev'));
+dash.draw('f-serv',s=>{const p=P(),m=new Set();for(const r of dash.data('checks').data)if(!p.provedor||r.provedor===p.provedor)m.add(r.servico+' '+r.provedor);
+  opts(s,'Todos',[...m].sort().map(x=>{const [a,b]=x.split(' ');return [a+(p.provedor?'':' ('+PN[b]+')'),b+'/'+a]}),p.serv,'serv')});
+dash.draw('f-cat',s=>{const p=P(),m=new Set();for(const r of dash.data('checks').data)if(!p.provedor||r.provedor===p.provedor)lista(r.categorias).forEach(c=>m.add(c));
+  opts(s,'Todas',[...m].map(c=>[cn(c),c]).sort((a,b)=>a[0].localeCompare(b[0])),p.cat,'cat')});
+const CURTO={'ASD-Essential-Eight':'ASD Essential Eight','AWS-Account-Security-Onboarding':'','AWS-AI-Security-Framework':'','AWS-Audit-Manager-Control-Tower-Guardrails':'','AWS-Foundational-Security-Best-Practices':'','AWS-Foundational-Technical-Review':'','AWS-Well-Architected-Framework-Reliability-Pillar':'','AWS-Well-Architected-Framework-Security-Pillar':'','FedRAMP-Low-Revision-4':'','FedRamp-Moderate-Revision-4':'','FedRAMP-20x-FRR-Class-C':'','FedRAMP-20x-KSI':'','NIST-800-171-Revision-2':'NIST 800-171','NIST-800-53-Revision-4':'NIST 800-53','NIST-800-53-Revision-5':'NIST 800-53','ISO27001':'ISO 27001','PCI':'PCI DSS','GxP-21-CFR-Part-11':'21 CFR Part 11','GxP-EU-Annex-11':'EU GxP','MITRE-ATTACK':'MITRE ATT&CK','ProwlerThreatScore':'ThreatScore','RBI-Cyber-Security-Framework':'RBI','CIS-Controls':'CIS Controls','Cyber-Essentials':'Cyber Essentials','CIS':'CIS'};
+const sigla=f=>{const c=f.framework in CURTO?CURTO[f.framework]:f.framework;return c?(c+(f.versao&&!/^(AWS|NIST-800)/.test(f.framework)?' '+f.versao.replace('-korean',', em coreano'):'')).trim():''};
+const rot=f=>{const s=sigla(f);return (s?s+': ':'')+f.nome_pt};
+dash.draw('f-fw',s=>{const p=P();opts(s,'Todos',dash.data('frameworks').data.filter(f=>!p.provedor||f.provedor===p.provedor).map(f=>[rot(f)+(p.provedor?'':' · '+PN[f.provedor]),f.chave]).sort((a,b)=>a[0].localeCompare(b[0])),p.fw,'fw')});
+
+const barras=(box,rows,key,nome,extra,segs,tot,ativo,clica,dicaTxt)=>{if(!rows.length){box.replaceChildren('Nenhuma verificação com estes filtros.');return}
+  for(const n of [...box.childNodes])if(n.nodeType===3)n.remove();semDica(box);const max=d3.max(rows,tot);
+  const b=d3.select(box).selectAll('button').data(rows,key).join(en=>{const b=en.append('button').attr('type','button').attr('class','pw-bar');b.append('span').attr('class','n');b.append('span').attr('class','t');b.append('span').attr('class','v');return b}).order();
+  b.attr('aria-pressed',ativo).on('click',(e,d)=>clica(d)).on('pointermove',(e,d)=>dica(box,e,nome(d),dicaTxt(d))).on('pointerleave',()=>semDica(box));
+  b.select('.n').each(function(d){this.replaceChildren(nome(d),...(extra(d)?[' ',el('i','',extra(d))]:[]))});b.select('.v').text(d=>nf.format(tot(d)));
+  b.select('.t').selectAll('span').data(d=>segs(d).filter(s=>s.n)).join('span').style('width',s=>100*s.n/max+'%').style('background',s=>s.c)};
+dash.draw('servicos',box=>{const r=pronto('por_servico',box);if(!r)return;const p=P();
+  barras(box,p.todos?r:r.slice(0,19),d=>d.chave,d=>d.servico,d=>p.provedor?'':PN[d.provedor],d=>SEV.map(s=>({n:d[s],c:SC[s]})),d=>d.total,d=>p.serv===d.chave,d=>filtra({serv:p.serv===d.chave?'':d.chave}),d=>SEV.filter(s=>d[s]).map(s=>`${SN[s]}: ${d[s]}`).join(' · '))});
+dash.draw('mais',e=>{const d=dash.data('por_servico');e.textContent=d.status!=='ok'?'—':P().todos?'Mostrar só os 19 maiores':`Mostrar todos os ${d.data.length} serviços`});
+dash.draw('categorias',box=>{const r=pronto('por_categoria',box);if(!r)return;const p=P();
+  barras(box,r.slice(0,20),d=>d.categoria,d=>cn(d.categoria),()=>'',d=>[{n:d.checks,c:'var(--v)'}],d=>d.checks,d=>p.cat===d.categoria,d=>filtra({cat:p.cat===d.categoria?'':d.categoria}),d=>nf.format(d.checks)+' verificações')});
+
+const TAM=20, sel=()=>{const p=P();return dash.data('checks').data.filter(r=>passa(r,p)).sort(ordem)};
+dash.draw('cmd',box=>{const rows=sel(),p=P();if(!rows.length){box.replaceChildren();return}
+  const provs=[...new Set(rows.map(r=>r.provedor))].sort(),linhas=provs.map(pr=>{const ids=rows.filter(r=>r.provedor===pr).map(r=>r.id),um=[p.cat,p.fw,p.q].filter(Boolean).length,ss=p.sev||p.serv;let a='';
+    if(!um)a=(p.sev?' --severity '+p.sev:'')+(p.serv?' --services '+p.serv.split('/')[1]:'');
+    else if(um===1&&!ss&&p.cat)a=' --categories '+p.cat;else if(um===1&&!ss&&p.fw)a=' --compliance '+p.fw.split('/')[1];else a=' --checks '+ids.join(' ');
+    return cmd('prowler '+pr+a)});
+  box.replaceChildren(...linhas)});
+const ficha=r=>{const p=el('div','m'),q=el('div','m'),bl=(t,...k)=>{const d=el('div','',el('h4','',t),...k);return d};
+  const pt=r.verifica_pt;
+  if(pt)p.append(bl('O que é verificado',md(pt)),bl('Risco',md(r.risco_pt)),bl('O que fazer',md(r.fazer_pt)));
+  else p.append(bl('O que é verificado (em inglês)',md(r.descricao)),bl('Risco (em inglês)',md(r.risco)),bl('O que fazer (em inglês)',md(r.recomendacao)));
+  if(r.cli)p.append(bl('Correção por linha de comando',cmd(r.cli),el('p','pw-note','Altera o ambiente. Revise e teste antes de executar.')));
+  q.append(bl('Executar só esta verificação',cmd(`prowler ${r.provedor} --checks ${r.id}`)));
+  if(r.recurso)q.append(bl('Tipo de recurso',el('code','',r.recurso)));
+  const fs=lista(r.frameworks),nm=new Map(dash.data('frameworks').data.map(f=>[f.chave,f]));
+  const ch=el('div','pw-chips',...fs.map(f=>{const k=r.provedor+'/'+f,o=nm.get(k);return bt(o?sigla(o)||o.nome_pt:f,()=>{set({mfw:k,rq:r.id,rt:'',rpag:0});rola('requisitos')})}));
+  q.append(bl(fs.length?`Padrões associados (${fs.length})`:'Padrões associados',fs.length?ch:el('p','','Nenhum nesta versão.')));
+  if(/^https:\/\//.test(r.link)){const a=el('a','','Abrir no Prowler Hub');a.href=r.link;a.target='_blank';a.rel='noopener';q.append(a)}
+  const o=el('details','',el('summary','','Ver o texto original em inglês'),el('div','',bl('Título',el('p','',r.titulo)),bl('Descrição',md(r.descricao)),bl('Risco',md(r.risco)),bl('Recomendação',md(r.recomendacao))));
+  return el('div','pw-sheet',p,q,o)};
+dash.draw('tabela',tb=>{const d=dash.data('checks'),aviso=t=>{const c=el('td','',t);c.colSpan=5;tb.replaceChildren(el('tr','',c))};
+  if(d.status!=='ok')return aviso(d.status==='error'?'Não foi possível carregar as verificações.':'Carregando…');
+  const p=P(),rows=sel();if(!rows.length)return aviso('Nenhuma verificação com estes filtros. Limpe a busca ou remova um filtro.');
+  const foco=tb.contains(document.activeElement)&&document.activeElement.dataset.id, out=[];
+  for(const r of rows.slice(p.pag*TAM,p.pag*TAM+TAM)){const on=p.sel===r.id,b=bt(r.titulo_pt,()=>set({sel:on?'':r.id}));b.dataset.id=r.id;b.setAttribute('aria-expanded',on);
+    const tr=el('tr','',el('td','',b,el('code','',r.id)),el('td','',`${r.servico} (${PN[r.provedor]})`),el('td','',el('span','pw-sev',sw(r.severidade),SN[r.severidade])),el('td','',lista(r.categorias).map(cn).join(', ')||'Sem categoria'),el('td','',String(lista(r.frameworks).length)));
+    tr.dataset.key=r.id;out.push(tr);if(on){const c=el('td','',ficha(r));c.colSpan=5;out.push(el('tr','d',c))}}
+  tb.replaceChildren(...out);if(foco)[...tb.querySelectorAll('button[data-id]')].find(b=>b.dataset.id===foco)?.focus({preventScroll:true})});
+const pagina=(box,n,tam,k,extra)=>{const p=P(),u=Math.max(1,Math.ceil(n/tam));if(n<=tam){box.replaceChildren();return}
+  const a=bt('Anterior',()=>set({[k]:p[k]-1,...extra})),b=bt('Próxima',()=>set({[k]:p[k]+1,...extra}));a.disabled=!p[k];b.disabled=p[k]>=u-1;box.replaceChildren(el('span','',`Página ${p[k]+1} de ${u}`),a,b)};
+dash.draw('paginas',box=>pagina(box,sel().length,TAM,'pag',{sel:''}));
+
+const atual=()=>{const p=P(),f=dash.data('frameworks').data;return f.find(x=>x.chave===p.mfw&&(!p.provedor||x.provedor===p.provedor))||f.find(x=>x.provedor===p.provedor&&/cis_6/.test(x.id))||f[0]};
+const parc=f=>f.com_check/f.requisitos;
+dash.draw('lista-fw',box=>{const f=pronto('frameworks',box);if(!f)return;const p=P(),a=atual();for(const n of [...box.childNodes])if(n.nodeType===3)n.remove();
+  const rows=f.filter(x=>!p.provedor||x.provedor===p.provedor).sort((x,y)=>(p.ord==='cob'?parc(y)-parc(x):p.ord==='checks'?y.checks-x.checks:0)||x.nome.localeCompare(y.nome,undefined,{numeric:true})||x.provedor.localeCompare(y.provedor));
+  const b=d3.select(box).selectAll('button').data(rows,x=>x.chave).join(en=>{const b=en.append('button').attr('type','button');b.append('span').attr('class','n');b.append('span').attr('class','v');b.append('span').attr('class','pw-m').append('span');return b}).order();
+  b.attr('aria-pressed',x=>x===a).on('click',(e,x)=>{set({mfw:x.chave,rpag:0,rq:''});if(box.closest('.pw').clientWidth<=900)rola('requisitos')});
+  b.select('.n').each(function(x){this.replaceChildren(rot(x),' ',el('i','',PN[x.provedor]))});b.select('.v').text(x=>`${nf.format(x.com_check)} de ${nf.format(x.requisitos)}`);b.select('.pw-m span').style('width',x=>100*parc(x)+'%')});
+const NOTA={completo:'Os textos abaixo estão no idioma da fonte.',titulo:'Esta versão pública mostra só o código e o título de cada requisito.',codigo:'Esta versão pública mostra só o código de cada requisito, sem o texto.'};
+const lk=(t,u)=>{const a=el('a','',t);a.href=u;a.target='_blank';a.rel='noopener';return a};
+dash.draw('fw-topo',box=>{const f=pronto('frameworks',box);if(!f)return;const x=atual(),w='chave='+encodeURIComponent(x.chave);
+  const st=(c,t)=>{const b=el('b','',nf.format(x[c]));Object.assign(b.dataset,{source:'frameworks',field:c,where:w});return el('div','',b,el('span','',t))};
+  box.replaceChildren(el('h3','',`${rot(x)} · ${PN[x.provedor]}`),el('p','pw-exp',x.explicacao),el('p','pw-exp','Nome oficial: '+x.nome+'. '+NOTA[x.texto]+' Abra as verificações de cada requisito para ver em português o que o Prowler confere.',' ',lk('Ver os requisitos no repositório do Prowler',x.fonte),...(x.oficial?[' · ',lk('Site da entidade',x.oficial)]:[])),el('div','pw-st',st('requisitos','requisitos'),st('com_check','automáticos'),st('sem_check','manuais'),st('checks','verificações associadas')),
+    cmd(`prowler ${x.provedor} --compliance ${x.id}`),bt('Ver só as verificações deste padrão',()=>{set({...VAZIO,fw:x.chave});rola('explorador')},'pw-link'))});
+dash.draw('reqs',box=>{const x=atual();if(!x){box.replaceChildren('Carregando…');return}const all=pronto('requisitos_'+x.provedor,box);if(!all)return;const tit=new Map(dash.data('checks').data.map(r=>[r.id,r.titulo_pt]));const p=P(),q=sem(p.rq);
+  const rows=all.filter(r=>r.framework===x.id&&(!p.rt||(p.rt==='com')===!!r.checks)&&(!q||sem([r.id,r.nome,r.descricao,r.checks,...lista(r.checks).map(i=>tit.get(i)||'')].join(' ')).includes(q)));
+  if(!rows.length){box.replaceChildren(el('p','no','Nenhum requisito encontrado.'));return}
+  const pg=el('div','pw-pg');box.replaceChildren(...rows.slice(p.rpag*8,p.rpag*8+8).map(r=>{const cs=lista(r.checks),c=el('div','');if(r.nome)c.append(el('h3','',r.nome));
+    if(r.descricao){const t=el('p','',r.descricao.length>420?r.descricao.slice(0,400).replace(/\s\S*$/,'')+'…':r.descricao);c.append(t);
+    if(r.descricao.length>420){const m=bt('Ler o texto completo',()=>{t.textContent=r.descricao;m.remove()},'pw-link');c.append(m)}}
+    if(cs.length)c.append(el('details','',el('summary','',cs.length===1?'1 verificação':`${cs.length} verificações`),el('div','pw-chips',...cs.map(i=>bt(tit.get(i)||i,()=>abre(i))))));else c.append(el('p','no','Sem verificação automática: avalie manualmente.'));
+    return el('article','',el('b','',r.id),c)}),pg);pagina(pg,rows.length,8,'rpag',{})});
+
+dash.draw('g-prog',e=>{const s=passos();e.textContent=`${s.filter(x=>x.ok).length} de ${s.length} passos concluídos`});
+dash.draw('g-idx',e=>e.replaceChildren(...passos().map((x,i)=>{const b=bt('',()=>rola('passo-'+x.id),x.ok?'ok':'');b.append(el('i','',x.ok?'✓':String(i+1)),el('span','',x.titulo));return el('li','',b)})));
+dash.draw('pilares',box=>{const r=pronto('por_pilar',box);if(!r)return;const p=P(),pct=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
+  box.replaceChildren(...['aws','azure'].filter(v=>!p.provedor||v===p.provedor).map(v=>{const tb=el('tbody'),NM={'1. IAM':'Identidade e acesso (IAM)','2. Attack Surface':'Superfície de ataque','3. Logging and Monitoring':'Logs e monitoramento','4. Encryption':'Criptografia','1.1 Authentication':'Autenticação','1.2 Authorization':'Autorização','1.3 Privilege Escalation Prevention':'Prevenção de escalação de privilégio','2.1 Network':'Rede','2.2 Storage':'Armazenamento','2.3 Application':'Aplicação','3.1 Logging':'Registro','3.2 Retention':'Retenção','3.3 Monitoring':'Monitoramento','4.1 In-Transit':'Em trânsito','4.2 At-Rest':'Em repouso'};
+    for(const x of r.filter(x=>x.provedor===v))tb.append(el('tr',x.nivel==='pilar'?'p':'',el('th','',NM[x.nome]||x.nome),el('td','',nf.format(x.requisitos)),el('td','',pct.format(x.influencia_pct)+'%')));
+    const t=el('table','',el('thead','',el('tr','',el('th','','Pilar'),el('td','','Requisitos'),el('td','','Influência'))),tb);return el('div','',el('h3','',PN[v]),t)}))});
+
+
+todos('[data-prov]',b=>b.addEventListener('click',()=>set({...VAZIO,provedor:b.dataset.prov,rpag:0,rq:'',...(b.dataset.prov?{guia:b.dataset.prov}:{})})));
+todos('[data-rt]',b=>b.addEventListener('click',()=>set({rt:b.dataset.rt,rpag:0})));
+todos('[data-ir]',b=>b.addEventListener('click',()=>rola(b.dataset.ir)));
+todos('#pw-ord',s=>s.addEventListener('change',()=>set({ord:s.value})));
+todos('#pw-limpar',b=>b.addEventListener('click',()=>set(VAZIO)));
+todos('#pw-mais',b=>b.addEventListener('click',()=>set({todos:!P().todos})));
+todos('[data-copiar]',b=>b.addEventListener('click',()=>copia(b,b.previousElementSibling.textContent)));
+todos('[data-g-amb]',b=>b.addEventListener('click',()=>set({amb:b.dataset.gAmb})));todos('[data-g-nuvem]',b=>b.addEventListener('click',()=>set({guia:b.dataset.gNuvem})));
+todos('[data-feito]',i=>i.addEventListener('change',()=>{const k=chave(i.dataset.feito);i.checked?feitos.add(k):feitos.delete(k);try{localStorage.setItem('prowler-guia',JSON.stringify([...feitos]))}catch{}set({amb:P().amb})}));
+for(const [id,k,pg] of [['#pw-q','q','pag'],['#pw-rq','rq','rpag']])todos(id,i=>{let t;i.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>set({[k]:i.value.trim(),[pg]:0,...(k==='q'?{sel:''}:{})}),220)})});
+dash.onData(()=>{const p=P();
+  todos('#preparo :is([data-amb],[data-nuvem])',e=>{e.hidden=!!(e.dataset.amb&&e.dataset.amb!==p.amb||e.dataset.nuvem&&e.dataset.nuvem!==p.guia)});
+  todos('[data-g-amb]',b=>b.setAttribute('aria-pressed',b.dataset.gAmb===p.amb));todos('[data-g-nuvem]',b=>b.setAttribute('aria-pressed',b.dataset.gNuvem===p.guia));
+  todos('[data-feito]',i=>{i.checked=feitos.has(chave(i.dataset.feito,p))});
+  todos('[data-prov]',b=>b.setAttribute('aria-pressed',b.dataset.prov===p.provedor));todos('[data-rt]',b=>b.setAttribute('aria-pressed',b.dataset.rt===p.rt));
+  todos('#pw-ord',s=>{s.value=p.ord});todos('#pw-mais',b=>b.setAttribute('aria-expanded',!!p.todos));
+  todos('#pw-limpar',b=>{b.hidden=!(p.sev||p.serv||p.cat||p.fw||p.q)});
+  for(const [id,k] of [['#pw-q','q'],['#pw-rq','rq']])todos(id,i=>{if(document.activeElement!==i&&i.value!==p[k])i.value=p[k]})});
+}
+</script>

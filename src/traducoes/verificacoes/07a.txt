@@ -1,0 +1,68 @@
+#ec2_instance_port_cassandra_exposed_to_internet
+Confere se máquinas EC2 têm portas do banco Cassandra (`7000`, `7001`, `7199`, `9042`, `9160`) abertas para a internet.
+Qualquer pessoa pode tentar ler ou alterar dados e tomar o controle do banco.
+Remova regras abertas para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, mantenha o serviço em rede privada e exija autenticação e TLS.
+#ec2_instance_port_cifs_exposed_to_internet
+Confere se máquinas EC2 têm portas de compartilhamento de arquivos SMB (`139` e `445`) abertas para a internet.
+Qualquer pessoa pode tentar roubar arquivos, invadir a máquina e espalhar programas que sequestram dados.
+Remova regras abertas para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, mantenha o serviço em rede privada e exija autenticação e TLS.
+#ec2_instance_port_elasticsearch_kibana_exposed_to_internet
+Confere se máquinas EC2 têm portas do Elasticsearch e do Kibana (`9200`, `9300`, `5601`) abertas para a internet.
+Qualquer pessoa pode tentar consultar, copiar ou alterar os dados indexados.
+Remova regras abertas para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, mantenha o serviço em rede privada e exija autenticação e TLS.
+#ec2_instance_port_ftp_exposed_to_internet
+Confere se máquinas EC2 têm portas de FTP (`20` e `21`) abertas para a internet.
+Qualquer pessoa pode tentar capturar senhas, que trafegam sem criptografia, e enviar arquivos maliciosos.
+Feche essas portas ao público. Troque FTP por SFTP ou FTPS e libere somente origens confiáveis.
+#ec2_instance_port_kafka_exposed_to_internet
+Confere se máquinas EC2 têm portas do Kafka (`9092`) abertas para a internet.
+Qualquer pessoa pode tentar ler ou publicar mensagens e sobrecarregar o serviço.
+Remova regras abertas para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, mantenha o serviço em rede privada e exija autenticação e TLS.
+#ec2_instance_port_kerberos_exposed_to_internet
+Confere se máquinas EC2 têm portas do Kerberos (`88`, `464`, `749`, `750`), usadas na autenticação de rede abertas para a internet.
+Qualquer pessoa pode tentar testar senhas, descobrir usuários e avançar pela rede.
+Remova regras abertas para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, mantenha o serviço em rede privada e exija autenticação e TLS.
+#ec2_instance_port_ldap_exposed_to_internet
+Confere se máquinas EC2 têm portas do diretório LDAP (`389` e `636`) abertas para a internet.
+Qualquer pessoa pode tentar listar usuários, testar senhas e capturar credenciais sem criptografia.
+Remova regras abertas para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, mantenha o serviço em rede privada e exija autenticação e TLS.
+#ec2_instance_port_memcached_exposed_to_internet
+Confere se máquinas EC2 têm portas do Memcached (`11211`) abertas para a internet.
+Qualquer pessoa pode tentar ler ou alterar dados em cache e usar o serviço para atacar terceiros.
+Remova regras abertas para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, mantenha o serviço em rede privada e exija autenticação e TLS.
+#ec2_instance_port_mongodb_exposed_to_internet
+Confere se máquinas EC2 têm portas do banco MongoDB (`27017` e `27018`) abertas para a internet.
+Qualquer pessoa pode tentar copiar, apagar ou sequestrar os dados.
+Remova regras abertas para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, mantenha o serviço em rede privada e exija autenticação e TLS.
+#ec2_instance_port_mysql_exposed_to_internet
+Confere se máquinas EC2 têm portas do banco MySQL (`3306`) abertas para a internet.
+Qualquer pessoa pode tentar testar senhas e copiar, alterar ou apagar dados.
+Remova regras abertas para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, mantenha o serviço em rede privada e exija autenticação e TLS.
+#ec2_instance_port_oracle_exposed_to_internet
+Confere se máquinas EC2 têm portas do banco Oracle (`1521`, `2483`, `2484`) abertas para a internet.
+Qualquer pessoa pode tentar testar senhas e copiar ou alterar dados.
+Remova regras abertas para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, mantenha o serviço em rede privada e exija autenticação e TLS.
+#ec2_instance_port_postgresql_exposed_to_internet
+Confere se máquinas EC2 têm portas do banco PostgreSQL (`5432`) abertas para a internet.
+Qualquer pessoa pode tentar testar senhas e copiar ou alterar dados.
+Remova regras abertas para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, mantenha o serviço em rede privada e exija autenticação e TLS.
+#ec2_instance_port_rdp_exposed_to_internet
+Confere se máquinas EC2 têm portas de acesso remoto do Windows, RDP (`3389`) abertas para a internet.
+Qualquer pessoa pode tentar testar senhas, controlar a máquina e instalar programas que sequestram dados.
+Libere somente endereços confiáveis. Prefira VPN ou Session Manager e exija autenticação forte.
+#ec2_instance_port_redis_exposed_to_internet
+Confere se máquinas EC2 têm portas do Redis (`6379`) abertas para a internet.
+Qualquer pessoa pode tentar ler segredos em cache, alterar ou apagar dados.
+Remova regras abertas para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, mantenha o serviço em rede privada e exija autenticação e TLS.
+#ec2_instance_port_sqlserver_exposed_to_internet
+Confere se máquinas EC2 têm portas do banco SQL Server (`1433` e `1434`) abertas para a internet.
+Qualquer pessoa pode tentar testar senhas, executar comandos e copiar dados.
+Remova regras abertas para `0.0.0.0/0` e `::/0`. Libere só origens confiáveis, mantenha o serviço em rede privada e exija autenticação e TLS.
+#ec2_instance_port_ssh_exposed_to_internet
+Confere se máquinas EC2 têm portas de acesso remoto SSH (`22`) abertas para a internet.
+Qualquer pessoa pode tentar testar senhas e chaves e controlar a máquina.
+Libere somente endereços confiáveis. Prefira o Session Manager ou uma VPN e use chaves em vez de senhas.
+#ec2_instance_port_telnet_exposed_to_internet
+Confere se máquinas EC2 têm portas de acesso remoto Telnet (`23`) abertas para a internet.
+Qualquer pessoa pode tentar capturar senhas, que trafegam sem criptografia, e controlar a máquina.
+Desative o Telnet e bloqueie a porta. Use SSH por VPN ou o Session Manager.

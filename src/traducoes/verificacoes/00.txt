@@ -1,0 +1,140 @@
+#accessanalyzer_enabled
+Confere se o IAM Access Analyzer está ativo em cada conta e região. Ele procura acessos externos, internos e sem uso.
+Sem ele, acessos públicos ou de outras contas passam despercebidos. Um invasor pode aproveitar buckets, cópias de disco ou chaves expostas para copiar dados.
+Ative o IAM Access Analyzer em todas as contas e regiões em uso. Revise os alertas com frequência e remova acessos indevidos ou sem uso.
+#accessanalyzer_enabled_without_findings
+Confere se os analisadores do IAM Access Analyzer estão ativos e sem nenhum alerta pendente.
+Alertas pendentes indicam caminhos de acesso não planejados, que podem permitir leitura de dados, mudanças indevidas e avanço para outras contas.
+Avalie cada alerta ativo. Restrinja as políticas que dão acesso indevido e arquive somente os acessos confirmados como necessários.
+#account_maintain_current_contact_details
+Confere se os contatos da conta AWS estão atualizados: o principal e os de segurança, cobrança e operações.
+Contatos antigos ou de uma só pessoa atrasam avisos de segurança e a recuperação da conta. A AWS pode até limitar serviços durante um abuso sem conseguir avisar você.
+Use e-mails e telefones de equipe, monitorados. Revise os contatos periodicamente e teste se as mensagens chegam.
+#account_maintain_different_contact_details_to_security_billing_and_operations
+Confere se há contatos de segurança, cobrança e operações, diferentes entre si e diferentes do contato principal.
+Contatos ausentes ou repetidos atrasam a resposta a abusos, credenciais roubadas ou cobranças estranhas.
+Cadastre um contato próprio para cada área, com e-mail de equipe e telefone disponível 24 horas. Teste-os regularmente.
+#account_security_contact_information_is_registered
+Confere se a conta AWS tem um contato de segurança cadastrado, com nome, e-mail e telefone.
+Sem esse contato, avisos da AWS podem não chegar a quem responde a incidentes, e um ataque dura mais tempo.
+Cadastre um e-mail de equipe monitorado e um telefone em todas as contas. Revise-os quando a equipe mudar.
+#account_security_questions_are_registered_in_the_aws_account
+Verificação descontinuada. Confere se a conta principal tem perguntas de segurança cadastradas. A AWS não permite mais novas configurações desse recurso.
+Sem as perguntas, a recuperação da conta pelo suporte pode ficar mais difícil. Por outro lado, respostas pessoais podem ser descobertas por golpistas.
+Prefira proteções mais fortes: MFA no usuário root, contatos atualizados e um acesso de emergência controlado e testado.
+#acm_certificates_expiration_check
+Confere se algum certificado do ACM já venceu ou está perto de vencer, conforme o prazo configurado.
+Um certificado vencido pode derrubar sites e integrações. Correções às pressas também podem deixar a conexão menos segura.
+Use certificados emitidos pelo ACM com renovação automática. Crie alertas de vencimento e remova os que não são usados.
+#acm_certificates_transparency_logs_enabled
+Confere se os certificados emitidos pelo ACM são registrados nos logs públicos de transparência. Certificados importados não são avaliados.
+Sem esse registro, fica difícil descobrir certificados falsos em nome da sua empresa. Navegadores também podem não confiar no certificado.
+Ative o registro nos certificados públicos e monitore emissões inesperadas para os seus domínios. Para nomes internos, use uma autoridade certificadora privada.
+#acm_certificates_with_secure_key_algorithms
+Confere se os certificados do ACM usam chaves fortes, como `RSA-2048` ou maior e ECDSA `P-256` ou maior.
+Chaves fracas podem ser quebradas. Um invasor conseguiria ler conexões ou se passar pelo seu site.
+Substitua certificados com chaves fracas por `RSA-2048+` ou ECDSA `P-256/P-384` e automatize a renovação.
+#acmpca_certificate_authority_pqc_key_algorithm
+Confere se as autoridades certificadoras privadas da AWS usam algoritmos resistentes a computadores quânticos (`ML_DSA_44`, `ML_DSA_65` ou `ML_DSA_87`).
+Computadores quânticos potentes poderão quebrar RSA e ECC no futuro. Um invasor poderia então emitir certificados falsos aceitos pela empresa.
+Crie as novas autoridades com um algoritmo `ML_DSA` e planeje a migração gradual das que usam RSA ou ECC.
+#acmpca_certificate_authority_revocation_enabled
+Confere se as autoridades certificadoras privadas oferecem uma forma de cancelar certificados: lista CRL, protocolo OCSP ou ambos. Autoridades com certificados de curta duração são aceitas.
+Sem isso, um certificado vazado continua aceito até vencer, o que pode levar meses ou anos.
+Ative OCSP, CRL ou ambos. Confira também se os sistemas que recebem os certificados consultam o cancelamento.
+#amplify_app_no_secrets_in_environment
+Procura senhas, chaves e tokens escritos nas variáveis de ambiente ou nas configurações de compilação do AWS Amplify.
+Qualquer pessoa com leitura no console pode ver esses segredos. Eles também podem vazar durante a compilação.
+Guarde segredos no AWS Secrets Manager ou no Parameter Store, nunca em texto claro nas configurações.
+#apigateway_domain_name_pqc_tls_enabled
+Confere se os domínios próprios do API Gateway usam uma política TLS resistente a computadores quânticos, como `SecurityPolicy_TLS13_1_2_PQ_2025_09`.
+O tráfego capturado hoje poderia ser decifrado no futuro por um computador quântico, expondo dados e credenciais.
+Migre os domínios para uma política TLS pós-quântica. Ela exige o modo de acesso estrito e não aceita TLS mútuo.
+#apigateway_restapi_authorizers_enabled
+Confere se as APIs REST do API Gateway exigem autorização, na API inteira ou em cada método. O valor `NONE` indica acesso sem identificação.
+Qualquer pessoa pode chamar um método sem autenticação, ler dados, executar ações ou gerar custo e lentidão.
+Exija autenticação em todos os métodos com Cognito, um autorizador Lambda ou IAM. Limite o volume de chamadas e proteja a API com WAF.
+#apigateway_restapi_cache_encrypted
+Confere se os dados em cache das APIs REST do API Gateway são criptografados.
+Respostas guardadas sem criptografia podem expor dados pessoais e tokens, facilitando o roubo de sessões.
+Ative a opção `Encrypt cache data`. Evite guardar em cache respostas sensíveis e use prazos curtos.
+#apigateway_restapi_client_certificate_enabled
+Confere se o estágio do API Gateway usa um certificado para provar sua identidade ao sistema de destino.
+Sem essa prova, alguém pode chamar o sistema de destino diretamente, fugindo das regras do API Gateway.
+Configure um certificado de cliente e faça o sistema de destino aceitar somente ele. Bloqueie o acesso público direto e troque o certificado periodicamente.
+#apigateway_restapi_logging_enabled
+Confere se os estágios das APIs REST do API Gateway enviam registros de execução ou de acesso ao CloudWatch.
+Sem registros, abusos e ataques deixam poucos rastros, o que dificulta a detecção e a investigação.
+Ative o CloudWatch Logs em todos os estágios. Defina retenção e alertas e não grave dados sensíveis.
+#apigateway_restapi_no_secrets_in_stage_variables
+Procura senhas, chaves e tokens escritos nas variáveis de estágio das APIs REST do API Gateway.
+Esses valores ficam em texto claro para quem tem leitura da configuração e podem dar acesso a outros sistemas.
+Remova os segredos das variáveis e use o AWS Secrets Manager ou o Parameter Store.
+#apigateway_restapi_public
+Confere se as APIs REST do API Gateway podem ser acessadas pela internet ou somente pela rede privada.
+Uma API pública fica mais exposta a vazamentos, chamadas indevidas e ataques que geram indisponibilidade e custo.
+Prefira APIs privadas (`PRIVATE`). Se precisar de acesso público, exija autenticação e use WAF, limites de chamadas e registros.
+#apigateway_restapi_public_with_authorizer
+Confere se as APIs REST públicas do API Gateway têm um autorizador que identifica quem faz a chamada.
+Sem ele, pessoas anônimas podem ler ou alterar dados, acionar sistemas internos e aumentar custos.
+Associe um autorizador Cognito ou Lambda a toda API pública. Complete com WAF, limites de chamadas e registros.
+#apigateway_restapi_tracing_enabled
+Confere se os estágios das APIs REST do API Gateway usam o AWS X-Ray para acompanhar o caminho das requisições.
+Sem esse rastreamento, erros e lentidão demoram mais para ser encontrados e corrigidos.
+Ative o rastreamento do X-Ray em todos os estágios e crie alertas para erros e lentidão.
+#apigateway_restapi_waf_acl_attached
+Confere se cada estágio das APIs REST do API Gateway está protegido por uma lista de regras do AWS WAF, o firewall de aplicações web.
+Sem o WAF, a API fica mais exposta a injeção de código, manipulação de parâmetros, robôs e excesso de requisições.
+Associe uma `web ACL` a cada estágio exposto. Use regras gerenciadas, limite a taxa de chamadas e ajuste os falsos positivos.
+#apigatewayv2_api_access_logging_enabled
+Confere se os estágios do API Gateway v2 registram os acessos em um destino como CloudWatch Logs ou Firehose.
+Sem esses registros, fica difícil perceber credenciais roubadas, abuso de rotas ou tráfego estranho.
+Ative o registro de acessos em cada estágio, centralize os dados e defina retenção, alertas e acesso restrito.
+#apigatewayv2_api_authorizers_enabled
+Confere se as APIs do API Gateway v2 têm um autorizador (JWT, Cognito ou Lambda) para identificar quem chama.
+Sem autorizador, qualquer pessoa pode usar as rotas, ver dados, fazer alterações e gerar custos.
+Configure um autorizador e dê a cada identidade só o acesso necessário. Evite rotas públicas sem motivo claro.
+#appstream_fleet_default_internet_access_disabled
+Confere se as frotas do AppStream têm acesso direto à internet por padrão (`EnableDefaultInternetAccess`).
+O acesso direto facilita invasões, programas maliciosos e cópia de dados. Também limita a frota a cerca de 100 instâncias.
+Desative a opção e use sub-redes privadas, com saída controlada por NAT ou proxy.
+#appstream_fleet_maximum_session_duration
+Confere se a duração máxima das sessões do AppStream fica dentro do limite configurado, que por padrão é de 10 horas.
+Sessões longas dão mais tempo para alguém usar um acesso roubado e também aumentam custos.
+Defina 10 horas ou menos, conforme a sensibilidade dos dados. Peça novo login na renovação e encerre sessões paradas.
+#appstream_fleet_session_disconnect_timeout
+Confere se a sessão do AppStream termina em até 5 minutos (300 segundos) depois que o usuário se desconecta.
+Uma sessão que continua ativa pode ser retomada por outra pessoa em um aparelho perdido ou roubado.
+Defina `DisconnectTimeoutInSeconds` como `300` ou menos e exija novo login ao reconectar.
+#appstream_fleet_session_idle_disconnect_timeout
+Confere se o AppStream desconecta usuários parados em até 10 minutos.
+Uma sessão aberta sem ninguém por perto pode ser usada por outra pessoa, além de consumir recursos.
+Configure 10 minutos ou menos de inatividade e exija novo login ao reconectar.
+#appsync_field_level_logging_enabled
+Confere se as APIs GraphQL do AppSync registram o que acontece em cada campo, nos níveis `ERROR` ou `ALL`.
+Sem esse detalhe, fica difícil perceber cópia ou alteração indevida de dados e descobrir a causa de falhas.
+Ative o registro com pelo menos o nível `ERROR`. Evite gravar dados sensíveis e defina um prazo de retenção.
+#appsync_graphql_api_no_api_key_authentication
+Confere se as APIs GraphQL do AppSync usam uma chave fixa (`API_KEY`) como autorização padrão.
+Uma chave fixa pode vazar e ser reutilizada. Ela também não mostra qual usuário fez cada ação.
+Troque a chave por IAM, Cognito, OIDC ou um autorizador Lambda. Se o acesso de visitantes for inevitável, limite-o à leitura.
+#athena_workgroup_encryption
+Confere se os resultados de consultas do Athena são guardados com criptografia.
+Resultados sem criptografia podem ser lidos por quem não deveria, por erro de configuração no S3 ou acesso de outra conta.
+Ative a criptografia no grupo de trabalho, de preferência com chave KMS da empresa, e impeça que os usuários a desativem.
+#athena_workgroup_enforce_configuration
+Confere se o grupo de trabalho do Athena obriga todos a usar suas configurações (`enforce_workgroup_configuration=true`).
+Sem isso, cada usuário pode desativar a criptografia ou enviar resultados para um local indevido.
+Ative a opção, exija resultados criptografados e permita somente locais aprovados no S3.
+#athena_workgroup_logging_enabled
+Confere se os grupos de trabalho do Athena enviam a atividade das consultas ao CloudWatch.
+Sem esses dados, consultas suspeitas ou cópias de dados por contas roubadas podem passar despercebidas.
+Ative `PublishCloudWatchMetricsEnabled` em todos os grupos, crie alertas e cruze os dados com o CloudTrail.
+#autoscaling_find_secrets_ec2_launch_configuration
+Verificação descontinuada. Procura senhas, tokens e chaves nos dados de inicialização (`User Data`) das configurações do EC2 Auto Scaling.
+Usuários e programas da máquina podem ler esses segredos e usá-los para acessar outros recursos.
+Nunca coloque segredos em `User Data`. Busque-os em um cofre durante a execução, usando a função da instância.
+#autoscaling_group_capacity_rebalance_enabled
+Confere se os grupos do Auto Scaling substituem instâncias Spot antes que elas sejam interrompidas pela AWS.
+Sem essa troca antecipada, interrupções podem reduzir a capacidade e causar erros e lentidão.
+Ative o Capacity Rebalancing nos grupos com instâncias Spot e prepare a aplicação para suportar interrupções.

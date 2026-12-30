@@ -1,0 +1,88 @@
+#databricks_workspace_uses_private_endpoint
+Confere se o Databricks tem pelo menos uma conexão privada aprovada com sua rede.
+Sem ela, o acesso passa pelo endereço público e fica mais exposto.
+Crie e aprove um private endpoint, configure o DNS e depois desative o acesso público.
+#databricks_workspace_vnet_injection_enabled
+Confere se o Databricks usa uma rede virtual controlada pela empresa.
+Na rede padrão, há menos controle sobre conexões e saída de dados.
+Use VNet injection, restrinja as saídas e prefira conexões privadas.
+#defender_additional_email_configured_with_a_security_contact
+Confere se há e-mails adicionais cadastrados para receber alertas do Defender for Cloud.
+Se só o dono da assinatura recebe avisos, um alerta importante pode se perder.
+Cadastre uma lista de e-mail da equipe, acompanhada o tempo todo, e teste o recebimento.
+#defender_assessments_vm_endpoint_protection_installed
+Confere se as máquinas virtuais têm antivírus ou proteção semelhante instalada e funcionando.
+Sem isso, programas maliciosos podem roubar ou sequestrar dados.
+Instale a proteção em todas, mantenha-a atualizada e acompanhe as que estão com problema.
+#defender_attack_path_notifications_properly_configured
+Confere se o Defender for Cloud avisa por e-mail sobre caminhos que um invasor poderia usar para chegar a recursos importantes.
+Sem aviso, a equipe pode não corrigir a exposição a tempo.
+Ative as notificações com o nível mínimo adequado, como `High`, e envie a uma equipe.
+#defender_auto_provisioning_log_analytics_agent_vms_on
+Confere se o Defender for Cloud instala automaticamente o agente do Log Analytics nas máquinas virtuais.
+Máquinas sem agente podem ficar sem monitoramento.
+Garanta o monitoramento automático. A Microsoft aposentou esse agente antigo, então confira qual substituto usar antes de ativar.
+#defender_auto_provisioning_vulnerabilty_assessments_machines_on
+Confere se as máquinas têm uma ferramenta que procura vulnerabilidades e envia resultados.
+Sem ela, falhas conhecidas podem ficar abertas sem ninguém saber.
+Ative a avaliação em todas as máquinas do Azure e do Arc e corrija o que for encontrado.
+#defender_container_images_resolved_vulnerabilities
+Confere se imagens de contêiner em execução têm falhas ainda não corrigidas.
+Elas podem permitir invasão, roubo de segredos e avanço pelo ambiente.
+Atualize e reconstrua as imagens, publique as versões corrigidas e bloqueie novas falhas graves.
+#defender_container_images_scan_enabled
+Confere se o Defender procura falhas nas imagens guardadas no registro de contêineres.
+Sem isso, imagens vulneráveis podem chegar à produção.
+Ative a análise e impeça a publicação de imagens com falhas graves.
+#defender_ensure_defender_cspm_is_on
+Confere se o plano pago Defender CSPM, que analisa riscos de configuração na nuvem, está ativo.
+No plano gratuito, não há recursos como análise de caminhos de ataque.
+Avalie o custo e ative o plano `Standard` nas assinaturas importantes.
+#defender_ensure_iot_hub_defender_is_on
+Confere se o Defender protege os IoT Hubs, usados para conectar dispositivos.
+Sem ele, um dispositivo invadido pode passar despercebido.
+Ative a proteção em todos os hubs e encaminhe os alertas.
+#defender_ensure_mcas_is_enabled
+Confere se o Defender for Cloud está integrado ao Defender for Cloud Apps, que acompanha aplicativos na nuvem.
+Sem a ligação, sinais de roubo de dados podem ficar separados.
+Ative a integração, confira as licenças e revise os alertas.
+#defender_ensure_notify_alerts_severity_is_high
+Confere se o Defender envia e-mail para alertas de severidade alta ou também de níveis menores.
+Se avisar só no nível crítico, ameaças graves podem ser perdidas.
+Defina o mínimo como `High`, `Medium` ou `Low` e envie a uma equipe responsável.
+#defender_ensure_notify_emails_to_owners
+Confere se os donos da assinatura recebem os alertas do Defender por e-mail.
+Sem aviso, a resposta a um ataque pode atrasar.
+Ative a notificação para `Owner` e inclua também a equipe de segurança.
+#defender_ensure_system_updates_are_applied
+Confere se as máquinas virtuais têm agente, procuram atualizações e instalaram as correções importantes.
+Falhas sem correção facilitam invasão e sequestro de dados.
+Automatize as atualizações, defina prazos e teste por etapas.
+#defender_ensure_wdatp_is_enabled
+Confere se o Defender for Cloud está integrado ao Defender for Endpoint, que protege servidores.
+Sem a ligação, ataques em máquinas podem demorar a ser vistos.
+Ative a integração e confirme que os agentes estão instalados.
+#entra_app_registration_credential_not_expired
+Confere se senhas e certificados de aplicativos no Entra ID estão vencidos, vencem em 30 dias ou não têm prazo.
+O vencimento pode parar o sistema, e uma senha sem prazo pode ser usada por muito tempo se vazar.
+Troque com antecedência, limite a 6 a 12 meses e prefira identidades gerenciadas.
+#entra_authentication_methods_policy_strong_auth_enforced
+Confere se o Entra ID oferece um método de login forte e convida os usuários a cadastrá-lo.
+Só com senha, uma conta pode ser tomada por golpe ou tentativa repetida.
+Ative Microsoft Authenticator e chaves FIDO2 e a campanha de cadastro. Exija o uso por acesso condicional.
+#entra_conditional_access_policy_require_mfa_for_admin_portals
+Confere se todos precisam de segundo fator (MFA) para entrar nos portais administrativos da Microsoft.
+Sem isso, uma senha roubada pode permitir mudanças em toda a empresa.
+Crie uma política de acesso condicional, preserve uma conta de emergência e teste no modo de relatório antes de exigir.
+#entra_conditional_access_policy_require_mfa_for_management_api
+Confere se todos precisam de segundo fator (MFA) para gerenciar o Azure por comandos ou API.
+Sem isso, uma senha roubada pode permitir alterar ou apagar recursos.
+Crie uma política para `Windows Azure Service Management API` que exija MFA. Exclua só contas de emergência e teste no modo de relatório.
+#entra_global_admin_in_less_than_five_users
+Confere se há menos de 5 administradores globais no Entra ID.
+Quanto mais contas com poder total, maior a chance de uma ser roubada.
+Use papéis menores, acesso administrativo temporário, MFA e contas de emergência controladas.
+#entra_non_privileged_user_has_mfa
+Confere se usuários comuns têm pelo menos dois métodos de autenticação cadastrados.
+Sem segundo fator, uma senha roubada pode dar acesso a e-mails e arquivos.
+Exija MFA para todos, de preferência com chave de acesso ou Authenticator.

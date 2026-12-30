@@ -1,0 +1,132 @@
+#waf_regional_webacl_logging_enabled
+Confere se listas regionais do WAF Classic guardam registros das requisições.
+Sem eles, ataques e bloqueios indevidos são difíceis de investigar.
+Ative os registros, oculte dados sensíveis e crie alertas.
+#waf_regional_webacl_with_rules
+Confere se listas regionais do WAF Classic têm pelo menos uma regra ou grupo.
+Sem regras, nada é analisado e ataques podem passar.
+Adicione regras gerenciadas e próprias, com limite de requisições quando fizer sentido.
+#wafv2_webacl_logging_enabled
+Confere se as listas do WAFv2 guardam registros das requisições.
+Sem eles, tentativas de ataque podem passar despercebidas.
+Ative os registros, oculte dados sensíveis e crie alertas.
+#wafv2_webacl_managed_rule_groups_enabled
+Confere se o WAFv2 usa pelo menos um grupo de regras gerenciadas, atualizado pelo fornecedor.
+Só com regras próprias, ataques novos podem passar até alguém criar um bloqueio.
+Adicione as regras básicas da AWS e as adequadas à sua tecnologia. Teste em modo de contagem antes de bloquear.
+#wafv2_webacl_rule_logging_enabled
+Confere se todas as regras do WAFv2 enviam métricas ao CloudWatch.
+Sem elas, é difícil perceber picos de ataque ou regras que não funcionam.
+Ative as métricas em todas as regras e grupos e crie alertas.
+#wafv2_webacl_with_rules
+Confere se as listas do WAFv2 têm pelo menos uma regra ou grupo.
+Sem regras, só a ação padrão vale e ataques podem passar.
+Adicione regras gerenciadas, proteção contra ataques comuns e limite de requisições.
+#wellarchitected_workload_no_high_or_medium_risks
+Confere se avaliações do AWS Well-Architected, guia de boas práticas, têm riscos altos ou médios em aberto.
+Eles indicam falhas que podem causar invasão, perda de dados ou parada.
+Resolva primeiro os altos, depois os médios, e refaça a avaliação com frequência.
+#workspaces_volume_encryption_enabled
+Confere se os discos dos computadores virtuais WorkSpaces são criptografados.
+Sem isso, arquivos e senhas podem ser lidos a partir de uma cópia do disco.
+Ative a criptografia no disco do sistema e no do usuário ao criar cada WorkSpace.
+#workspaces_vpc_2private_1public_subnets_nat
+Confere se os WorkSpaces estão em sub-rede privada, em uma rede com duas privadas, uma pública e saída por NAT.
+Sem essa estrutura, podem ficar expostos à internet ou sem atualizações.
+Use essa divisão, distribua as sub-redes entre zonas e não dê IP público aos WorkSpaces.
+#aisearch_service_not_publicly_accessible
+Confere se o Azure AI Search, serviço de busca, bloqueia o acesso público pela internet.
+Pessoas com uma chave roubada poderiam consultar ou alterar os dados.
+Desative o acesso público, use conexão privada e prefira login pelo Entra ID em vez de chaves.
+#aiservices_account_diagnostic_logging_enabled
+Confere se contas de serviços de IA do Azure, como Azure OpenAI, enviam registros de auditoria.
+Sem eles, não dá para saber quem usou os modelos ou se uma chave foi roubada.
+Envie os registros `Audit` ao Log Analytics e crie alertas para uso estranho.
+#aiservices_account_encrypted_with_cmk
+Confere se serviços de IA do Azure criptografam os dados guardados com uma chave da própria empresa.
+Com a chave da Microsoft, a empresa não controla a troca nem o bloqueio.
+Use uma chave no Key Vault, com proteção contra exclusão, e limite o acesso.
+#aiservices_account_local_auth_disabled
+Confere se os serviços de IA do Azure recusam chaves fixas e exigem login pelo Entra ID.
+Uma chave vazada não vence sozinha e não mostra quem a usou.
+Defina `disableLocalAuth` como `true` depois de migrar os aplicativos para identidades gerenciadas.
+#aiservices_account_managed_identity_enabled
+Confere se serviços de IA do Azure têm uma identidade gerenciada, que acessa outros recursos sem senha guardada.
+Sem ela, é comum usar chaves que podem vazar.
+Ative a identidade gerenciada e dê só as permissões necessárias.
+#aiservices_account_network_acls_default_action_deny
+Confere se serviços de IA do Azure com acesso público bloqueiam por padrão as redes não autorizadas.
+Aceitar qualquer rede facilita o uso de chaves roubadas e gastos indevidos.
+Prefira rede privada. Se o acesso público for necessário, use `Deny` e libere só os endereços certos.
+#aiservices_account_outbound_network_restricted
+Confere se serviços de IA do Azure só podem se conectar a destinos externos aprovados.
+Sem limite, dados podem ser enviados a um site malicioso.
+Ative `restrictOutboundNetworkAccess` e mantenha uma lista curta de domínios permitidos.
+#aiservices_account_public_network_access_disabled
+Confere se serviços de IA do Azure bloqueiam o acesso pela internet pública.
+Uma chave roubada poderia ser usada de qualquer lugar para acessar dados ou gerar custos.
+Desative o acesso público e use conexão privada.
+#aiservices_account_uses_private_endpoint
+Confere se serviços de IA do Azure têm uma conexão privada aprovada com sua rede.
+Sem ela, os aplicativos usam o endereço público, que é mais exposto.
+Crie e aprove um private endpoint, configure o DNS e depois desative o acesso público.
+#aiservices_deployment_content_filter_prompt_shield_enabled
+Confere se os modelos de IA do Azure bloqueiam pedidos feitos para enganar o modelo e burlar suas regras.
+Sem isso, alguém pode obter informações internas ou provocar respostas e ações indevidas.
+Defina uma política de filtro em cada modelo, com o filtro `Jailbreak` ativo e bloqueando.
+#aks_cluster_auto_upgrade_enabled
+Confere se o AKS, serviço de Kubernetes do Azure, recebe atualizações automáticas.
+Sem elas, pode ficar sem suporte e com falhas conhecidas.
+Use o canal `patch` ou `stable` em produção, com janela de manutenção e testes.
+#aks_cluster_azure_monitor_enabled
+Confere se o AKS envia métricas ao Azure Monitor pelo Prometheus gerenciado.
+Sem elas, falhas e sobrecarga podem demorar a ser notadas.
+Ative as métricas e crie alertas. Para registros, avalie também o Container Insights.
+#aks_cluster_defender_enabled
+Confere se o Microsoft Defender protege o AKS.
+Sem ele, contêineres maliciosos e atividades suspeitas podem não ser detectados.
+Ative o Defender no cluster e na assinatura e acompanhe os alertas.
+#aks_cluster_kms_cmk_encryption_enabled
+Confere se os segredos do Kubernetes no AKS são criptografados com uma chave da empresa no Key Vault.
+Sem isso, a empresa não consegue controlar ou bloquear a chave por conta própria.
+Ative o recurso com identidade gerenciada e proteja a chave contra exclusão. Se ela for perdida, os segredos também serão.
+#aks_cluster_local_accounts_disabled
+Confere se o AKS desativa contas locais e exige login pelo Microsoft Entra ID.
+Uma conta local pode escapar do MFA e do controle central.
+Configure o Entra ID e um acesso de emergência antes de desativar as contas locais.
+#aks_cluster_node_os_upgrade_channel_enabled
+Confere se o AKS atualiza automaticamente o sistema operacional das máquinas do cluster.
+Falhas no sistema podem permitir que um contêiner tome a máquina e avance pelo ambiente.
+Use `NodeImage` ou `SecurityPatch`, com janela de manutenção.
+#aks_cluster_rbac_enabled
+Confere se o AKS usa controle de acesso por perfis (RBAC).
+Sem isso, uma conta pode ter mais poder do que precisa.
+Ative o RBAC, defina permissões mínimas e revise-as com frequência. Talvez seja preciso recriar o cluster.
+#aks_clusters_created_with_private_nodes
+Confere se as máquinas do AKS estão sem IP público.
+Com IP público, podem ser varridas e atacadas pela internet.
+Defina `enableNodePublicIP=false` em todos os grupos e use NAT ou firewall para a saída.
+#aks_clusters_public_access_disabled
+Confere se o AKS tem endereço de administração privado e máquinas sem IP público.
+Exposição à internet aumenta o risco de invasão e interrupção.
+Use um cluster privado e administre por VPN. Se o acesso público for necessário, restrinja os IPs.
+#aks_network_policy_enabled
+Confere se o AKS aplica regras de rede entre os contêineres.
+Sem elas, um contêiner invadido pode alcançar os demais.
+Ative as políticas, bloqueie tudo por padrão e libere só o necessário.
+#apim_threat_detection_llm_jacking
+Procura, nos registros do API Management, um mesmo IP fazendo muitos tipos de operação em modelos de IA.
+Isso pode indicar uma credencial roubada, com risco de custos e exposição de dados.
+Investigue o IP, troque as chaves, aplique limites de uso e ajuste a sensibilidade da verificação.
+#app_client_certificates_on
+Confere se aplicativos do Azure App Service exigem certificado de quem se conecta.
+Sem isso, tokens roubados podem ser mais fáceis de usar.
+Se fizer sentido para o aplicativo, use o modo `Required` e valide os certificados no código.
+#app_ensure_auth_is_set_up
+Confere se o login integrado do Azure App Service está ativo.
+Sem ele, um aplicativo pode aceitar visitantes sem identificação.
+Ative a autenticação, use o Entra ID ou outro provedor confiável e exija login. Exceções são válidas para sites realmente públicos.
+#app_ensure_http_is_redirected_to_https
+Confere se aplicativos do Azure redirecionam HTTP para HTTPS.
+Sem criptografia, senhas e sessões podem ser capturadas.
+Ative `HTTPS Only` e use TLS 1.2 ou superior.

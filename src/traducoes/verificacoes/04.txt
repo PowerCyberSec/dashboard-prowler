@@ -1,0 +1,128 @@
+#cloudwatch_log_group_not_publicly_accessible
+Confere se alguma política libera grupos de logs do CloudWatch para qualquer pessoa.
+Logs públicos podem revelar senhas e detalhes do ambiente. Dependendo da permissão, também podem ser alterados.
+Remova `*` de `Principal` e `Resource` e libere somente identidades e grupos específicos.
+#cloudwatch_log_group_retention_policy_specific_days_enabled
+Confere se os logs do CloudWatch são guardados pelo tempo mínimo configurado, por exemplo 365 dias, ou para sempre.
+Com prazo curto, faltam provas para investigar um ataque descoberto tarde.
+Defina um prazo mínimo conforme as exigências legais e de investigação e aplique-o a todos os grupos.
+#cloudwatch_log_metric_filter_and_alarm_for_aws_config_configuration_changes_enabled
+Confere se há um alarme para mudanças no AWS Config, serviço que registra alterações dos recursos.
+Alguém pode desligar esse registro em silêncio e fazer mudanças sem histórico.
+Crie um filtro no CloudWatch Logs para esses eventos e um alarme que avise a equipe.
+#cloudwatch_log_metric_filter_and_alarm_for_cloudtrail_configuration_changes_enabled
+Confere se há um alarme para mudanças nas trilhas do CloudTrail, como desligar o registro.
+Sem aviso, um invasor pode parar os registros e agir sem deixar provas.
+Crie um filtro e um alarme para esses eventos e restrinja quem pode alterar as trilhas.
+#cloudwatch_log_metric_filter_authentication_failures
+Confere se há um alarme para falhas de login no console da AWS.
+Sem aviso, várias tentativas de adivinhar senhas podem passar despercebidas até uma funcionar.
+Crie um filtro para falhas em `ConsoleLogin` e um alarme com limite ajustado. Exija MFA.
+#cloudwatch_log_metric_filter_aws_organizations_changes
+Confere se há um alarme para mudanças no AWS Organizations, como criar contas ou alterar políticas.
+Mudanças sem aviso podem remover proteções de todas as contas da empresa.
+Crie um filtro e um alarme para eventos de `organizations.amazonaws.com` e exija MFA e aprovação dos administradores.
+#cloudwatch_log_metric_filter_disable_or_scheduled_deletion_of_kms_cmk
+Confere se há um alarme para desativação ou exclusão agendada de chaves KMS.
+Sem a chave, dados e backups criptografados podem ficar inacessíveis para sempre.
+Crie um filtro e um alarme para `DisableKey` e `ScheduleKeyDeletion` e limite quem administra as chaves.
+#cloudwatch_log_metric_filter_for_s3_bucket_policy_changes
+Confere se há um alarme para mudanças nas permissões e regras dos buckets S3.
+Uma alteração pode tornar um bucket público ou permitir que alguém apague dados sem ser notado.
+Crie um filtro e um alarme para essas mudanças e exija revisão antes de alterar políticas.
+#cloudwatch_log_metric_filter_policy_changes
+Confere se há um alarme para mudanças nas políticas de acesso do IAM.
+Alguém pode dar a si mesmo mais permissões ou criar um acesso escondido sem que ninguém perceba.
+Crie um filtro e um alarme para criação, exclusão e associação de políticas e exija aprovação para mudanças.
+#cloudwatch_log_metric_filter_root_usage
+Confere se há um alarme para o uso do usuário root, que tem poder total na conta.
+Sem aviso, ações graves com esse usuário podem demorar a ser percebidas.
+Crie um alarme de alta prioridade. Use o root somente em emergências, com MFA e sem chaves de acesso.
+#cloudwatch_log_metric_filter_security_group_changes
+Confere se há um alarme para mudanças nos grupos de segurança, que funcionam como firewall das máquinas.
+Uma regra errada pode expor serviços à internet ou interromper conexões.
+Crie um filtro e um alarme para essas mudanças e limite quem pode fazê-las.
+#cloudwatch_log_metric_filter_sign_in_without_mfa
+Confere se há um alarme para logins no console sem segunda confirmação (MFA).
+Sem aviso, o uso de uma senha roubada pode passar despercebido.
+Exija MFA de todos os usuários do console e crie um alarme para logins sem ele. Ajuste a regra se usar SSO.
+#cloudwatch_log_metric_filter_unauthorized_api_calls
+Confere se há um alarme para ações negadas por falta de permissão.
+Muitas negativas podem indicar um invasor testando o que consegue acessar.
+Crie um filtro para `AccessDenied*` e `*UnauthorizedOperation` e um alarme que avise a equipe.
+#codeartifact_packages_external_public_publishing_disabled
+Confere se pacotes internos do CodeArtifact podem ser substituídos por versões vindas de repositórios externos.
+Um invasor pode publicar um pacote falso com o mesmo nome e fazer sua empresa executá-lo.
+Defina `upstream=BLOCK` para pacotes internos, use nomes reservados e fixe as versões.
+#codebuild_project_logging_enabled
+Confere se os projetos do CodeBuild gravam registros no CloudWatch Logs ou no S3.
+Sem registros, mudanças indevidas ou roubo de segredos durante a compilação deixam poucos rastros.
+Ative pelo menos um destino, com criptografia, retenção e acesso restrito.
+#codebuild_project_no_secrets_in_variables
+Procura senhas, chaves e tokens em texto claro nas variáveis do CodeBuild.
+Esses valores podem ser vistos no console ou aparecer nos registros e dar acesso a outros sistemas.
+Use o Secrets Manager ou o Parameter Store no lugar de variáveis `PLAINTEXT`.
+#codebuild_project_not_publicly_accessible
+Confere se os resultados e registros do projeto do CodeBuild estão abertos ao público.
+Os registros podem revelar senhas e código, e qualquer pessoa pode baixar os arquivos gerados.
+Defina a visibilidade como `PRIVATE` e libere acesso somente a pessoas autorizadas.
+#codebuild_project_older_90_days
+Confere se há projetos do CodeBuild sem uso há mais de 90 dias ou nunca executados.
+Projetos esquecidos podem manter permissões e credenciais que um invasor aproveita.
+Confirme com o responsável se ainda são necessários. Depois, apague-os e remova acessos, webhooks e segredos ligados a eles.
+#codebuild_project_s3_logs_encrypted
+Confere se os registros do CodeBuild salvos no S3 são criptografados.
+Eles podem conter segredos e detalhes do sistema, úteis para um invasor.
+Ative a criptografia dos registros, de preferência com chave KMS própria, e restrinja o acesso.
+#codebuild_project_source_repo_url_no_sensitive_credentials
+Procura usuário, senha ou token dentro dos endereços de repositórios Bitbucket usados no CodeBuild.
+A credencial fica visível nas configurações e nos registros e pode permitir roubo ou alteração do código.
+Use uma conexão OAuth ou guarde o token em um cofre. Troque as credenciais que já apareceram no endereço.
+#codebuild_project_user_controlled_buildspec
+Confere se as instruções de compilação do CodeBuild ficam em um arquivo do repositório que os programadores podem alterar.
+Uma mudança sem revisão pode executar comandos indevidos, roubar segredos ou adulterar o resultado.
+Mantenha as instruções em um local central ou exija revisão e proteção do ramo antes de aceitar mudanças.
+#codebuild_project_uses_allowed_github_organizations
+Confere se os repositórios do GitHub usados no CodeBuild pertencem a organizações aprovadas.
+Um repositório externo pode executar código com as permissões do projeto e obter credenciais da AWS.
+Mantenha uma lista de organizações permitidas e dê ao projeto apenas as permissões necessárias.
+#codebuild_project_webhook_filters_use_anchored_patterns
+Confere se os filtros que disparam o CodeBuild exigem o valor exato, com `^` no início e `$` no fim.
+Sem isso, um invasor pode usar uma conta parecida para passar pelo filtro e executar código malicioso.
+Escreva os filtros no formato `^valor$`. Para vários valores, use `^valor1$|^valor2$`.
+#codebuild_report_group_export_encrypted
+Confere se os relatórios do CodeBuild enviados ao S3 são criptografados com KMS.
+Relatórios sem criptografia podem revelar segredos e detalhes do sistema se o bucket for exposto.
+Ative a criptografia com KMS e restrinja a chave a quem realmente precisa.
+#codecommit_repository_no_secrets
+Procura senhas, chaves e tokens nos arquivos do ramo principal dos repositórios CodeCommit.
+Quem lê o repositório pode usar esses segredos. Eles continuam no histórico mesmo depois de apagados do arquivo.
+Remova os segredos do código, guarde-os em um cofre e troque todos os que já foram enviados ao repositório.
+#codepipeline_project_repo_private
+Confere se o CodePipeline usa um repositório privado como origem do código.
+Um repositório público revela como a implantação funciona e pode expor segredos.
+Use repositórios privados com conexão autenticada, revisão de código e proteção dos ramos.
+#cognito_identity_pool_guest_access_disabled
+Confere se o Cognito dá acesso a visitantes sem login.
+Visitantes recebem credenciais temporárias da AWS. Se elas tiverem permissões demais, podem ler dados ou gerar custos.
+Desative o acesso de visitantes. Se ele for necessário, dê permissões mínimas e sessões curtas.
+#cognito_user_pool_account_recovery_sms_not_preferred
+Confere se o Cognito usa SMS como primeira opção para recuperar contas.
+Um golpista pode clonar o número de telefone, receber o código e tomar a conta.
+Coloque o e-mail verificado antes do telefone, ou use `admin_only` para contas importantes.
+#cognito_user_pool_advanced_security_enabled
+Confere se a proteção contra ameaças do Cognito está bloqueando ataques (`ENFORCED`), e não só registrando.
+Sem bloqueio, tentativas com senhas roubadas e invasões de contas podem ter sucesso.
+Observe primeiro em modo `AUDIT` e depois ative `ENFORCED`, com MFA para logins arriscados.
+#cognito_user_pool_blocks_compromised_credentials_sign_in_attempts
+Confere se o Cognito bloqueia logins com senhas que já vazaram.
+Senhas vazadas e reutilizadas permitem que um invasor entre na conta de um usuário.
+Ative a proteção `ENFORCED` e defina `BLOCK` para credenciais comprometidas no login.
+#cognito_user_pool_blocks_potential_malicious_sign_in_attempts
+Confere se o Cognito bloqueia logins suspeitos nos níveis de risco baixo, médio e alto.
+Se forem permitidos, um invasor com senha roubada pode entrar e alterar a conta.
+Ative `ENFORCED` e configure `BLOCK` nos três níveis. Acompanhe os registros para corrigir bloqueios indevidos.
+#cognito_user_pool_client_prevent_user_existence_errors
+Confere se as mensagens de erro do Cognito escondem se um usuário existe ou não.
+Se a mensagem revelar isso, um invasor pode descobrir contas válidas e atacar cada uma.
+Defina `PreventUserExistenceErrors=ENABLED` em todos os aplicativos e limite tentativas de login.

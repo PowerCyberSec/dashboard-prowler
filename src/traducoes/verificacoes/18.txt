@@ -1,0 +1,136 @@
+#sagemaker_endpoint_config_kms_encryption_enabled
+Confere se os pontos de uso de modelos do SageMaker criptografam os dados com uma chave KMS definida.
+Sem isso, modelos e dados podem ficar menos protegidos e sem controle sobre a chave.
+Defina `KmsKeyId`, de preferência com chave da empresa, e atualize o serviço para usar a nova configuração.
+#sagemaker_endpoint_config_prod_variant_instances
+Confere se cada modelo em produção no SageMaker tem pelo menos dois servidores.
+Com apenas um, qualquer falha pode tirar o modelo do ar.
+Use `InitialInstanceCount` igual ou maior que 2. Para uso irregular, avalie a opção sem servidor.
+#sagemaker_feature_group_offline_store_encrypted_with_cmk
+Confere se dados usados para treinar modelos, guardados pelo SageMaker no S3, usam uma chave KMS da empresa.
+Sem ela, há menos controle sobre quem pode ler esses dados.
+Defina `KmsKeyId` com chave própria, limite o acesso e ative a rotação.
+#sagemaker_full_access_policy_attached
+Confere se funções têm a política ampla `AmazonSageMakerFullAccess`. Funções de serviço não entram.
+Se uma delas for invadida, dados, modelos e outros recursos ficam em risco.
+Troque por uma política com só o necessário e restrinja `iam:PassRole`.
+#sagemaker_models_monitor_enabled
+Confere se há monitoramento programado dos modelos do SageMaker.
+Sem ele, um modelo pode perder qualidade ou ficar enviesado sem ninguém notar.
+Ative o Model Monitor e mantenha pelo menos uma programação ativa.
+#sagemaker_models_network_isolation_enabled
+Confere se os modelos do SageMaker estão impedidos de iniciar conexões de rede.
+Um modelo malicioso ou comprometido pode enviar dados para fora.
+Ative o isolamento de rede. Se houver necessidade de conexão, libere só os destinos necessários.
+#sagemaker_models_registry_in_use
+Confere se o registro de modelos do SageMaker tem pelo menos um modelo aprovado.
+Sem esse controle, modelos podem ir ao ar sem revisão nem histórico.
+Registre os modelos de produção e exija aprovação antes da publicação.
+#sagemaker_models_vpc_settings_configured
+Confere se os modelos do SageMaker usam a rede virtual da empresa (VPC).
+Sem isso, há menos controle sobre o tráfego e a saída de dados.
+Defina `VpcConfig` com sub-redes privadas e regras restritivas.
+#sagemaker_notebook_instance_encryption_enabled
+Confere se os notebooks do SageMaker, ambientes de programação e análise, criptografam o disco com uma chave KMS definida.
+Sem isso, dados copiados do disco podem ficar menos protegidos.
+Defina `KmsKeyId` com chave da empresa e limite quem pode usá-la.
+#sagemaker_notebook_instance_no_secrets
+Procura senhas, chaves e tokens nos scripts que preparam notebooks do SageMaker.
+Quem lê o script pode usar esses segredos em bancos e outros serviços.
+Use o Secrets Manager ou o Parameter Store e troque os segredos expostos.
+#sagemaker_notebook_instance_root_access_disabled
+Confere se usuários de notebooks do SageMaker estão sem acesso de administrador do sistema.
+Esse acesso permite mudar proteções, ler segredos e instalar programas indevidos.
+Defina `RootAccess` como `Disabled` e forneça os programas necessários de forma controlada.
+#sagemaker_notebook_instance_vpc_settings_configured
+Confere se os notebooks do SageMaker estão na rede virtual da empresa (VPC).
+Sem isso, há menos controle sobre conexões e saída de dados.
+Use sub-redes privadas, regras restritivas e acesso privado aos serviços da AWS.
+#sagemaker_notebook_instance_without_direct_internet_access_configured
+Confere se os notebooks do SageMaker estão sem acesso direto à internet.
+Com acesso livre, podem baixar programas maliciosos ou enviar dados para fora.
+Defina `DirectInternetAccess: Disabled` e use rede privada com destinos aprovados.
+#sagemaker_training_jobs_intercontainer_encryption_enabled
+Confere se os treinamentos do SageMaker criptografam a comunicação entre contêineres.
+Sem isso, dados e resultados podem ser lidos ou alterados na rede.
+Ative `EnableInterContainerTrafficEncryption`. Teste o desempenho, pois o treinamento pode demorar mais.
+#sagemaker_training_jobs_network_isolation_enabled
+Confere se os treinamentos do SageMaker rodam sem acesso à rede.
+Um código malicioso poderia copiar os dados ou baixar outros programas.
+Ative o isolamento. Se a rede for necessária, limite os destinos e as permissões.
+#sagemaker_training_jobs_volume_and_output_encryption_enabled
+Confere se os discos usados nos treinamentos do SageMaker têm uma chave KMS definida.
+Sem isso, há menos proteção e controle sobre dados e resultados parciais.
+Defina `VolumeKmsKeyId` com chave da empresa e proteja também os arquivos no S3.
+#sagemaker_training_jobs_vpc_settings_configured
+Confere se os treinamentos do SageMaker usam a rede virtual da empresa (VPC).
+Sem isso, há menos controle sobre downloads e saída de dados.
+Defina sub-redes privadas, regras restritivas e acesso privado ao S3 e a outros serviços.
+#secretsmanager_automatic_rotation_enabled
+Confere se os segredos guardados no Secrets Manager são trocados automaticamente.
+Uma senha antiga vazada pode continuar funcionando por muito tempo.
+Ative a rotação, por exemplo a cada 30 a 90 dias, e acompanhe se ela funciona.
+#secretsmanager_has_restrictive_resource_policy
+Confere se cada segredo tem uma política que nega acesso a quem não foi autorizado, inclusive fora da organização.
+Sem ela, permissões amplas em outros pontos podem expor a senha.
+Negue por padrão e libere só funções específicas, com `aws:PrincipalArn` e `aws:PrincipalOrgID`.
+#secretsmanager_not_publicly_accessible
+Confere se algum segredo permite acesso público.
+Qualquer pessoa poderia obter a senha e usá-la em outros sistemas.
+Remova `Principal: "*"`, libere só identidades específicas e troque o segredo se ele ficou exposto.
+#secretsmanager_secret_rotated_periodically
+Confere se cada segredo foi trocado dentro do prazo, por padrão 90 dias.
+Um segredo antigo vazado continua útil para invasores.
+Ative a rotação automática e faça os aplicativos buscarem o valor atual no cofre.
+#secretsmanager_secret_unused
+Confere se há segredos sem uso há mais tempo que o limite, por padrão 90 dias.
+Senhas esquecidas ainda podem ser roubadas e geram custo.
+Confirme com o responsável, desative o acesso ligado ao segredo e apague-o com prazo de recuperação.
+#securityhub_delegated_admin_enabled_all_regions
+Confere se o Security Hub, painel central de segurança da AWS, tem um administrador, cobre todas as regiões habilitadas e inclui contas novas.
+Lacunas podem esconder problemas em partes da organização.
+Configure a administração central e a inclusão automática em todas as regiões habilitadas.
+#securityhub_enabled
+Confere se o Security Hub está ativo e tem pelo menos um padrão ou uma integração.
+Sem isso, alertas ficam espalhados e problemas podem ser perdidos.
+Ative-o nas contas e regiões em uso, ligue os padrões adequados e acompanhe os resultados.
+#servicecatalog_portfolio_shared_within_organization_only
+Confere se catálogos do Service Catalog são compartilhados pela organização, e não com contas avulsas.
+Contas fora do controle central podem criar recursos e usar permissões indevidas.
+Compartilhe pela organização e revise os acessos.
+#ses_identity_dkim_enabled
+Confere se os e-mails enviados pelo Amazon SES têm assinatura DKIM, que comprova a origem.
+Sem ela, criminosos podem se passar pela empresa e suas mensagens podem cair em spam.
+Ative o DKIM, crie os registros de DNS indicados e use também SPF e DMARC.
+#ses_identity_not_publicly_accessible
+Confere se a política de uma identidade do SES permite uso por qualquer pessoa.
+Alguém pode enviar e-mails em nome da empresa e prejudicar sua reputação.
+Libere só contas e ações específicas e revise as permissões.
+#shield_advanced_protection_in_associated_elastic_ips
+Confere se IPs públicos estão protegidos pelo Shield Advanced, serviço pago contra ataques que derrubam sistemas (DDoS).
+Sem essa proteção extra, um ataque pode parar o serviço e elevar custos.
+Inclua os IPs críticos no Shield Advanced e reduza a exposição pública.
+#shield_advanced_protection_in_classic_load_balancers
+Confere se balanceadores clássicos estão protegidos pelo Shield Advanced contra ataques DDoS.
+Um ataque pode esgotar as conexões e derrubar o serviço.
+Inclua os balanceadores públicos críticos e restrinja o acesso à rede.
+#shield_advanced_protection_in_cloudfront_distributions
+Confere se distribuições do CloudFront estão protegidas pelo Shield Advanced contra ataques DDoS.
+Um ataque pode causar lentidão, parada e custos inesperados.
+Inclua as distribuições críticas e use também WAF e limite de requisições.
+#shield_advanced_protection_in_global_accelerators
+Confere se aceleradores do Global Accelerator estão protegidos pelo Shield Advanced contra ataques DDoS.
+Um ataque pode causar lentidão ou parada.
+Inclua os aceleradores críticos, monitore o tráfego e crie alertas.
+#shield_advanced_protection_in_internet_facing_load_balancers
+Confere se balanceadores de aplicação públicos estão protegidos pelo Shield Advanced contra ataques DDoS.
+Um ataque pode derrubar o serviço e aumentar custos.
+Inclua os balanceadores críticos e combine com WAF e limite de requisições.
+#shield_advanced_protection_in_route53_hosted_zones
+Confere se zonas de DNS do Route 53 estão protegidas pelo Shield Advanced contra ataques DDoS.
+Se o DNS parar, os usuários não encontram seus sistemas.
+Inclua as zonas críticas e prepare um plano de resposta.
+#sns_subscription_not_using_http_endpoints
+Confere se notificações do SNS são enviadas a endereços HTTP, sem criptografia.
+As mensagens podem ser lidas ou alteradas no caminho.
+Use somente HTTPS e verifique a assinatura das mensagens recebidas.

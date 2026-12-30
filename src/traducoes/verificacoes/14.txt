@@ -1,0 +1,136 @@
+#kms_cmk_not_deleted_unintentionally
+Confere se há chaves KMS da empresa com exclusão programada.
+Depois do prazo, os dados protegidos por elas não poderão mais ser lidos.
+Confirme se a exclusão foi autorizada e cancele se houver dúvida. Limite quem pode apagar chaves e crie alertas.
+#kms_cmk_not_multi_region
+Confere se há chaves KMS que funcionam em várias regiões.
+Se o acesso for mal configurado em uma região, dados de outra também podem ser lidos.
+Prefira chaves de uma só região. Use as de várias regiões só quando houver uma necessidade documentada.
+#kms_cmk_rotation_enabled
+Confere se as chaves KMS simétricas da empresa são trocadas automaticamente.
+Usar o mesmo material por muito tempo aumenta o impacto de um vazamento.
+Ative a rotação automática e defina o período de acordo com a política da empresa.
+#kms_key_enclave_attestation_bypassable_path
+Confere se a política de uma chave de área isolada (Nitro Enclave) tem algum caminho que dispensa a comprovação de identidade dessa área.
+Um invasor poderia usar esse caminho para obter dados sem estar no ambiente confiável.
+Exija a comprovação em todas as permissões e inclua uma regra `Deny` quando ela faltar.
+#kms_key_enclave_attestation_no_deployment_binding
+Confere se a chave de um Nitro Enclave aceita só a imagem correta no lugar correto, como a função ou conta esperada.
+Se verificar apenas a imagem, uma cópia executada em outro ambiente pode usar a chave.
+Combine a identificação da imagem com `PCR3` e `PCR8`, ou com uma condição de conta ou organização.
+#kms_key_enclave_attestation_not_enforced
+Confere se chaves usadas com Nitro Enclaves exigem prova de que o pedido vem da área isolada confiável.
+Sem isso, até a máquina hospedeira invadida pode usar a chave e ler os dados.
+Inclua uma condição `kms:RecipientAttestation:*` em toda permissão sensível.
+#kms_key_enclave_attestation_pcr_mismatch
+Compara as identificações aceitas pela política da chave com a sua lista de imagens confiáveis de Nitro Enclave.
+Uma diferença pode permitir que uma imagem desconhecida ou antiga use a chave.
+Mantenha a lista `enclave_golden_pcr_values` atualizada e use imagens criadas por um processo auditável.
+#kms_key_enclave_attestation_unknown_image
+Procura nos registros usos de chaves por imagens de Nitro Enclave que não estão na sua lista confiável.
+Pode ser só uma lista desatualizada ou um sinal de invasão.
+Investigue a imagem. Se for legítima, atualize a lista `enclave_golden_pcr_values`.
+#kms_key_enclave_debug_attestation_detected
+Procura nos registros Nitro Enclaves executados em modo de depuração que usaram chaves KMS. O período padrão é de 90 dias.
+Nesse modo, não dá para confiar na identidade da área isolada.
+Nunca use `--debug-mode` em produção e bloqueie esse uso também na política da chave.
+#kms_key_not_publicly_accessible
+Confere se chaves KMS permitem acesso a qualquer pessoa ou a identidades demais.
+Isso pode permitir a leitura de dados protegidos ou até a exclusão da chave.
+Libere só funções e contas específicas, separe administração de uso e revise as permissões.
+#lightsail_database_public
+Confere se bancos de dados do Lightsail aceitam conexões da internet.
+Isso permite tentativas de senha, roubo de dados e interrupções.
+Desative o modo público e use acesso por rede privada.
+#lightsail_instance_automated_snapshots
+Confere se servidores Lightsail têm cópias automáticas diárias.
+Sem elas, uma exclusão, falha ou infecção pode causar perda de dados.
+Ative as cópias automáticas, escolha um horário tranquilo e teste a restauração.
+#lightsail_instance_php_blueprint_updated
+Aponta servidores Lightsail criados com modelos que incluem PHP, como WordPress, para conferência manual da versão.
+Uma versão antiga pode permitir que alguém execute comandos sem fazer login. O Lightsail não atualiza servidores existentes sozinho.
+Verifique e atualize o PHP em cada servidor. Se necessário, recrie-o com um modelo atualizado.
+#lightsail_instance_public
+Confere se servidores Lightsail têm IP público e portas abertas para a internet.
+Isso permite varreduras, tentativas de senha e invasões.
+Feche portas sem uso, limite as origens e administre por VPN.
+#lightsail_static_ip_unused
+Confere se há IPs fixos do Lightsail sem servidor associado.
+Eles geram custo e podem deixar endereços apontando para lugar nenhum.
+Libere os que não usa ou associe-os ao servidor correto.
+#macie_automated_sensitive_data_discovery_enabled
+Confere se o Macie procura automaticamente dados sensíveis no S3.
+Sem isso, dados pessoais ou segredos podem ficar expostos sem ninguém saber.
+Ative a descoberta automática nas regiões necessárias e encaminhe os alertas.
+#macie_is_enabled
+Confere se o Macie, que encontra dados sensíveis no S3, está ativo nas regiões com esses dados.
+Sem ele, informações expostas podem passar despercebidas.
+Ative o Macie, defina os tipos de dados importantes para sua empresa e acompanhe os alertas.
+#memorydb_cluster_auto_minor_version_upgrades
+Confere se o banco MemoryDB recebe atualizações menores automaticamente.
+Sem elas, falhas conhecidas podem continuar abertas.
+Ative `auto_minor_version_upgrade`, defina uma janela de manutenção e teste antes.
+#memorydb_cluster_in_transit_encryption_enabled
+Confere se o MemoryDB usa TLS nas conexões.
+Sem criptografia, dados e senhas podem ser lidos na rede.
+Use `TLSEnabled=true`. Como não é possível mudar depois da criação, restaure os dados em um novo cluster com TLS.
+#mq_broker_active_deployment_mode
+Confere se o ActiveMQ tem um servidor reserva em outra zona de disponibilidade.
+Com um só servidor, uma falha pode parar a troca de mensagens.
+Use `ACTIVE_STANDBY_MULTI_AZ` e teste a troca automática.
+#mq_broker_auto_minor_version_upgrades
+Confere se o Amazon MQ recebe atualizações menores automaticamente.
+Sem elas, falhas conhecidas e instabilidades podem continuar.
+Ative `autoMinorVersionUpgrade`, escolha uma janela de manutenção e teste antes.
+#mq_broker_cluster_deployment_mode
+Confere se o RabbitMQ funciona em cluster, com servidores em várias zonas.
+Com um só servidor, uma falha pode parar as filas e causar perda de mensagens.
+Use `CLUSTER_MULTI_AZ` e prepare os aplicativos para reconectar.
+#mq_broker_logging_enabled
+Confere se o Amazon MQ envia registros ao CloudWatch. O ActiveMQ exige os tipos `general` e `audit`, e o RabbitMQ exige `general`.
+Sem eles, acessos indevidos e falhas ficam difíceis de investigar.
+Ative os registros exigidos, com retenção e alertas.
+#mq_broker_not_publicly_accessible
+Confere se o Amazon MQ está acessível pela internet.
+Pessoas de fora podem tentar entrar, ler mensagens ou sobrecarregar o serviço.
+Defina `publicly_accessible=false` e use rede privada com acesso restrito.
+#neptune_cluster_backup_enabled
+Confere se o banco Neptune tem backup automático com a retenção mínima, por padrão 7 dias.
+Sem isso, dados apagados ou corrompidos podem não ser recuperados.
+Ative os backups, ajuste a retenção e teste a restauração.
+#neptune_cluster_copy_tags_to_snapshots
+Confere se o Neptune copia suas etiquetas para as cópias do banco.
+Cópias sem etiqueta podem escapar das regras de acesso, retenção e custo.
+Ative a cópia de etiquetas e use um padrão único.
+#neptune_cluster_deletion_protection
+Confere se o Neptune tem proteção contra exclusão.
+Um engano ou uma conta invadida pode apagar o banco.
+Ative a proteção em produção e limite quem pode desativá-la.
+#neptune_cluster_iam_authentication_enabled
+Confere se o Neptune permite login com identidades do IAM.
+Sem isso, o controle de quem acessa o banco fica mais fraco e disperso.
+Ative a autenticação IAM, use credenciais temporárias e dê só as permissões necessárias.
+#neptune_cluster_integration_cloudwatch_logs
+Confere se o Neptune envia registros de auditoria ao CloudWatch.
+Sem eles, consultas indevidas podem passar despercebidas.
+Ative o envio de `audit`, defina retenção e crie alertas.
+#neptune_cluster_multi_az
+Confere se o Neptune tem réplicas em mais de uma zona de disponibilidade.
+Com uma só zona, uma falha pode parar o banco por muito tempo.
+Crie réplicas em outras zonas e teste a troca automática.
+#neptune_cluster_public_snapshot
+Confere se alguma cópia manual do Neptune está pública.
+Qualquer conta AWS pode restaurá-la e ler os dados.
+Torne as cópias privadas e compartilhe só com contas específicas.
+#neptune_cluster_snapshot_encrypted
+Confere se as cópias do Neptune são criptografadas.
+Quem obtiver uma cópia sem criptografia pode ler os dados.
+Use criptografia com chave da empresa e impeça cópias sem proteção.
+#neptune_cluster_storage_encrypted
+Confere se o Neptune criptografa os dados guardados.
+Sem isso, dados e cópias podem ser lidos se o armazenamento vazar.
+Crie clusters com criptografia, de preferência com chave da empresa, e migre os que não têm.
+#neptune_cluster_uses_public_subnet
+Confere se o Neptune está em uma sub-rede pública.
+Isso aumenta a chance de ataque, roubo de dados e interrupção.
+Mova o banco para sub-redes privadas e libere só os aplicativos necessários.

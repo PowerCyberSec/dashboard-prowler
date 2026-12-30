@@ -1,0 +1,132 @@
+#defender_ensure_defender_for_databases_is_on
+Confere se todos os planos de bancos de dados do Microsoft Defender estão ativos na assinatura Azure.
+Sem a cobertura completa, tentativas de senha e roubo de dados podem passar despercebidos em algum banco.
+Ative os planos para os tipos de banco que usa, avalie o custo e acompanhe os alertas.
+#entra_policy_default_users_cannot_create_security_groups
+Confere se usuários comuns estão impedidos de criar grupos de segurança no Entra ID.
+Muitos grupos sem controle podem dar acesso a pessoas erradas.
+Defina `allowed_to_create_security_groups` como `false` e crie um processo de pedido e revisão.
+#entra_policy_ensure_default_user_cannot_create_apps
+Confere se usuários comuns estão impedidos de registrar aplicativos no Entra ID.
+Um aplicativo sem avaliação pode obter acesso a e-mails e arquivos.
+Limite o registro a administradores ou pessoas autorizadas e revise os aplicativos existentes.
+#entra_policy_ensure_default_user_cannot_create_tenants
+Confere se usuários comuns estão impedidos de criar novos ambientes (tenants) do Entra ID.
+Ambientes fora do controle da empresa podem guardar dados e aplicativos sem proteção.
+Defina `allowed_to_create_tenants=false` e libere só para pessoas autorizadas.
+#entra_policy_guest_invite_only_for_admin_roles
+Confere se só pessoas com papéis específicos podem convidar usuários externos, ou se convites estão desativados.
+Convites sem controle podem dar acesso a pessoas indevidas.
+Restrinja quem convida, defina domínios confiáveis e revise os convidados.
+#entra_policy_guest_users_access_restrictions
+Confere se convidados só conseguem ver os próprios dados no Entra ID.
+Acesso à lista de usuários e grupos ajuda a preparar golpes.
+Escolha `Restricted access`, não dê papéis administrativos a convidados e remova os antigos.
+#entra_policy_restricts_user_consent_for_apps
+Confere se usuários comuns estão impedidos de autorizar aplicativos a acessar dados da empresa.
+Um aplicativo malicioso pode pedir acesso a e-mails e arquivos e continuar ativo mesmo após a troca da senha.
+Escolha `Do not allow user consent` e crie um processo de aprovação.
+#entra_policy_user_consent_for_verified_apps
+Confere se a regra antiga que deixa usuários autorizarem aplicativos por conta própria foi removida.
+Ela facilita golpes que pedem acesso a dados da empresa.
+Remova `microsoft-user-default-legacy` e permita só aplicativos verificados com permissões de baixo impacto.
+#entra_privileged_user_has_mfa
+Confere se usuários com papéis administrativos têm mais de um método de autenticação.
+Uma senha roubada pode dar controle sobre todo o ambiente.
+Exija MFA forte antes de conceder acesso administrativo e proteja também as contas de emergência.
+#entra_security_defaults_enabled
+Confere se o pacote básico de segurança do Entra ID está ativo, com MFA e bloqueio de logins antigos.
+Sem essa proteção, contas ficam mais sujeitas a roubo de senha.
+Ative-o ou use políticas equivalentes de acesso condicional. Normalmente se usa um ou outro.
+#entra_trusted_named_locations_exists
+Confere se o Entra ID tem pelo menos uma rede confiável cadastrada por faixa de IP.
+Sem isso, as regras não conseguem distinguir a rede da empresa de um acesso desconhecido.
+Cadastre só os IPs corretos, revise-os e exija mais segurança fora deles.
+#entra_user_with_recent_sign_in
+Confere se há contas ativas sem login há mais de 90 dias.
+Contas esquecidas podem ser invadidas sem que o dono perceba.
+Confirme com os gestores, desative as desnecessárias e automatize revisões.
+#entra_user_with_vm_access_has_mfa
+Confere se usuários que acessam ou gerenciam máquinas virtuais têm segundo fator (MFA).
+Uma senha roubada pode permitir entrar na máquina e alcançar outros recursos.
+Exija MFA forte, reduza papéis amplos e use acesso administrativo temporário.
+#entra_users_cannot_create_microsoft_365_groups
+Confere se usuários comuns estão impedidos de criar grupos do Microsoft 365.
+Sem controle, surgem equipes e sites que podem expor arquivos.
+Defina `EnableGroupCreation=false` e permita a criação só por um grupo autorizado.
+#iam_custom_role_has_permissions_to_administer_resource_locks
+Confere se existe um papel próprio para gerenciar bloqueios que evitam mudança ou exclusão de recursos no Azure.
+Sem ele, essa tarefa pode depender de papéis amplos demais, como Owner.
+Crie um papel só com `Microsoft.Authorization/locks/*` e dê a poucas pessoas.
+#iam_role_user_access_admin_restricted
+Confere quem tem o papel User Access Administrator, que permite dar acesso a outras pessoas no Azure.
+Se essa conta for roubada, o invasor pode se dar ainda mais poder.
+Remova atribuições permanentes desnecessárias e use acesso temporário, com aprovação e MFA.
+#iam_subscription_owners_between_2_and_3
+Confere se cada assinatura Azure tem entre 2 e 3 donos (`Owner`).
+Donos demais aumentam o risco, e um só pode deixar a empresa sem acesso se a conta for perdida.
+Mantenha 2 ou 3 e use papéis menores nas tarefas do dia a dia.
+#iam_subscription_roles_owner_custom_not_created
+Confere se há papéis próprios do Azure que permitem fazer tudo (`*`).
+Uma conta com esse papel pode copiar ou apagar todos os recursos.
+Troque o curinga por ações específicas ou use papéis prontos menores.
+#keyvault_access_only_through_private_endpoints
+Confere se cofres Key Vault com conexão privada também bloqueiam o acesso público.
+Se o endereço público continuar aberto, a proteção privada pode ser contornada.
+Defina `publicNetworkAccess` como `Disabled` depois de validar o acesso dos aplicativos.
+#keyvault_key_expiration_set_in_non_rbac
+Confere se chaves têm data de validade nos cofres Key Vault que usam políticas de acesso antigas.
+Uma chave sem prazo pode ser usada por muito tempo se vazar.
+Defina validade, automatize a troca e crie avisos antes do vencimento.
+#keyvault_key_rotation_enabled
+Confere se as chaves do Key Vault são trocadas automaticamente.
+Usar a mesma chave por muito tempo aumenta o impacto de um vazamento.
+Crie uma política de rotação, teste os aplicativos e configure avisos.
+#keyvault_logging_enabled
+Confere se o Key Vault registra acessos e mudanças em chaves, segredos e certificados.
+Sem registros, um roubo de segredo pode passar despercebido.
+Ative `AuditEvent`, envie a um local protegido e crie alertas.
+#keyvault_non_rbac_secret_expiration_set
+Confere se segredos têm data de validade nos cofres Key Vault que usam políticas de acesso antigas.
+Uma senha esquecida pode continuar útil para invasores.
+Defina validade, automatize a troca e remova versões antigas.
+#keyvault_private_endpoints
+Confere se o Key Vault tem conexão privada com a rede da empresa.
+Sem ela, o acesso depende de um endereço público.
+Crie um private endpoint, configure o DNS e desative o acesso público.
+#keyvault_rbac_enabled
+Confere se o Key Vault usa perfis de acesso do Azure (RBAC) em vez das políticas antigas.
+No modelo antigo, alguém que administra o cofre pode dar a si mesmo acesso aos segredos.
+Planeje a mudança para RBAC, dê permissões mínimas e confira o acesso dos aplicativos.
+#keyvault_rbac_key_expiration_set
+Confere se chaves têm data de validade nos cofres Key Vault que usam RBAC.
+Uma chave sem prazo pode ser usada por muito tempo se vazar.
+Defina validade, automatize a troca e crie avisos antes do vencimento.
+#keyvault_rbac_secret_expiration_set
+Confere se segredos têm data de validade nos cofres Key Vault que usam RBAC.
+Uma senha esquecida pode continuar útil para invasores.
+Defina validade, automatize a troca e remova versões antigas.
+#keyvault_recoverable
+Confere se o Key Vault permite recuperar itens apagados e impede a exclusão definitiva durante o prazo.
+Sem isso, perder uma chave pode deixar dados e sistemas inacessíveis.
+Ative `enable_soft_delete` e `enable_purge_protection`. A proteção contra exclusão definitiva não pode ser desativada depois.
+#monitor_alert_create_policy_assignment
+Confere se há aviso quando uma política do Azure é aplicada.
+Uma mudança errada pode enfraquecer regras sem ninguém perceber.
+Crie um alerta para `Microsoft.Authorization/policyAssignments/write` e envie à equipe responsável.
+#monitor_alert_create_update_nsg
+Confere se há aviso quando um grupo de segurança de rede é criado ou alterado.
+Uma mudança pode abrir portas e expor sistemas.
+Crie um alerta para `Microsoft.Network/networkSecurityGroups/write` e confira as mudanças.
+#monitor_alert_create_update_public_ip_address_rule
+Confere se há aviso quando um IP público é criado ou alterado.
+Um sistema pode ficar exposto à internet sem intenção.
+Crie um alerta para `Microsoft.Network/publicIPAddresses/write` e avise a equipe.
+#monitor_alert_create_update_security_solution
+Confere se há aviso quando uma solução de segurança é criada ou alterada no Azure.
+Um invasor pode enfraquecer uma proteção sem ser notado.
+Crie um alerta para `Microsoft.Security/securitySolutions/write` e avise a equipe.
+#monitor_alert_create_update_sqlserver_fr
+Confere se há aviso quando uma regra de firewall do Azure SQL é criada ou alterada.
+Uma mudança pode abrir o banco a pessoas indevidas.
+Crie um alerta para `Microsoft.Sql/servers/firewallRules/write` e confira cada mudança.

@@ -1,0 +1,76 @@
+#ec2_networkacl_unused
+Confere se há listas de controle de rede (NACLs) sem nenhuma sub-rede associada. A lista padrão não entra na conta.
+Regras esquecidas podem ser usadas por engano e expor ou interromper sistemas.
+Apague as listas sem uso. Se precisar manter alguma, registre dono e finalidade.
+#ec2_securitygroup_allow_ingress_from_internet_to_all_ports
+Confere se grupos de segurança do EC2 abrem todas as portas para a internet.
+Qualquer serviço da máquina pode ser descoberto e atacado, o que facilita invasão e roubo de dados.
+Libere só as portas necessárias para origens confiáveis e prefira VPN ou Session Manager.
+#ec2_securitygroup_allow_ingress_from_internet_to_any_port
+Confere se grupos com alguma porta aberta para a internet estão ligados a recursos fora da lista aprovada para exposição pública.
+Serviços publicados sem intenção podem ser invadidos ou derrubados.
+Restrinja portas e origens. Coloque os sistemas atrás de balanceador, API Gateway ou WAF.
+#ec2_securitygroup_allow_ingress_from_internet_to_any_port_from_ip
+Confere se grupos de segurança liberam acesso a endereços IP públicos específicos, como o de uma pessoa ou fornecedor.
+Essas permissões costumam ser esquecidas e podem esconder um acesso criado por um invasor.
+Revise os IPs e remova os vencidos. Prefira VPN, Session Manager ou PrivateLink.
+#ec2_securitygroup_allow_ingress_from_internet_to_high_risk_tcp_ports
+Confere se portas de alto risco estão abertas para a internet: `25, 110, 135, 143, 445, 3000, 4333, 5000, 5500, 8080, 8088`.
+Elas atendem a serviços muito atacados, como e-mail, arquivos e painéis de administração.
+Feche-as ao público, use VPN ou WAF e desative os serviços desnecessários.
+#ec2_securitygroup_allow_wide_open_public_ipv4
+Confere se grupos de segurança liberam faixas grandes de endereços públicos, maiores que `/24`, na entrada ou na saída.
+Faixas amplas dão acesso a muita gente e facilitam o envio de dados para fora.
+Libere só os endereços conhecidos, de preferência `/32`, e controle também a saída.
+#ec2_securitygroup_default_restrict_traffic
+Confere se o grupo de segurança padrão da rede está vazio, sem regras de entrada ou saída.
+Recursos criados sem um grupo próprio herdam essas regras e podem se comunicar além do necessário.
+Remova todas as regras do grupo padrão e crie um grupo específico para cada sistema.
+#ec2_securitygroup_from_launch_wizard
+Confere se há grupos de segurança criados pelo assistente do EC2, com `launch-wizard` no nome.
+Eles costumam ter regras abertas demais, inclusive para portas de administração.
+Troque-os por grupos padronizados e aprovados, com acesso mínimo.
+#ec2_securitygroup_not_used
+Confere se há grupos de segurança sem uso por máquinas, Lambda, Batch ou outros grupos.
+Um grupo esquecido pode ser reutilizado depois com regras abertas demais.
+Apague os grupos sem uso, registre um responsável para os demais e revise-os com frequência.
+#ec2_securitygroup_with_many_ingress_egress_rules
+Confere se há grupos de segurança com regras demais, por padrão mais de 50 de entrada ou saída.
+Listas enormes escondem permissões perigosas e dificultam a revisão.
+Remova regras repetidas ou antigas e separe os sistemas em grupos menores.
+#ec2_transitgateway_auto_accept_vpc_attachments
+Confere se o Transit Gateway, que interliga redes, aceita automaticamente redes de outras contas.
+Uma rede não confiável pode se conectar ao ambiente e alcançar outros sistemas.
+Desative `AutoAcceptSharedAttachments` e aprove cada conexão manualmente.
+#ecr_registry_enhanced_scanning_enabled
+Confere se o ECR, repositório de imagens de contêiner, usa a análise avançada do Amazon Inspector.
+A análise básica não avalia dependências dos aplicativos nem descobre sozinha falhas divulgadas depois.
+Ative a análise avançada e impeça a publicação de imagens com falhas graves.
+#ecr_registry_scan_images_on_push_enabled
+Confere se o ECR analisa automaticamente as imagens enviadas, em todos os repositórios.
+Sem isso, imagens com falhas conhecidas podem chegar à produção.
+Ative a análise no envio ou contínua, sem filtros que deixem repositórios de fora.
+#ecr_repositories_lifecycle_policy_enabled
+Confere se os repositórios do ECR apagam imagens antigas automaticamente.
+O acúmulo aumenta custos, pode atingir limites e facilita o uso de versões vulneráveis.
+Crie uma regra que remova imagens antigas ou sem etiqueta e preserve as versões confiáveis. Teste antes de aplicar.
+#ecr_repositories_not_publicly_accessible
+Confere se algum repositório do ECR permite acesso de qualquer pessoa.
+Isso pode expor código e segredos ou permitir a troca de imagens por versões maliciosas.
+Remova `Principal: "*"` e libere só as contas e funções necessárias.
+#ecr_repositories_scan_images_on_push_enabled
+Confere se cada repositório do ECR analisa as imagens assim que são enviadas. Esta verificação está marcada como descontinuada no Prowler.
+Sem análise, falhas conhecidas podem chegar à produção.
+Ative a análise no envio, de preferência com configuração para todo o registro, e bloqueie imagens reprovadas.
+#ecr_repositories_scan_vulnerabilities_in_latest_image
+Confere se a imagem mais recente de cada repositório foi analisada e não tem falhas acima do nível de gravidade definido.
+Uma imagem vulnerável pode permitir invasão e roubo de dados.
+Corrija e reconstrua a imagem, mantenha análise contínua e bloqueie a publicação quando houver falhas graves.
+#ecr_repositories_tag_immutability
+Confere se as etiquetas de versão das imagens não podem ser reaproveitadas no ECR.
+Se puderem, alguém pode trocar uma imagem confiável por outra maliciosa com o mesmo nome.
+Ative etiquetas imutáveis e use uma nova versão a cada publicação.
+#ecr_repository_image_no_secrets
+Procura senhas, chaves e tokens dentro da imagem mais recente de cada repositório.
+Quem baixar a imagem pode obter esses segredos e acessar outros sistemas.
+Retire os segredos da imagem, troque os expostos e use um cofre durante a execução.
