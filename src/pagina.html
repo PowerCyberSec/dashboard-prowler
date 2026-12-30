@@ -13,6 +13,7 @@
 .pw-purple{background:var(--vd);--mut:#e0d0ff}
 .pw-lead{color:var(--mut);max-width:66ch;margin-top:12px!important}
 .pw-lead b{color:var(--ink);font-weight:600}
+.pw-res.pw-sobre{margin-top:24px!important}.pw-res.pw-sobre dt{color:var(--k)}.pw-tres{margin:32px 0 0!important;padding:0 0 0 1.4em!important;display:grid;gap:10px;max-width:78ch}.pw-tres li{padding-left:6px}.pw-tres li::marker{font-weight:600;color:var(--vd)}.pw-tres button{display:inline;padding:0;min-height:0;font:inherit}
 .pw-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px 28px;margin:18px 0 0!important}.pw-res dt{font-weight:600;color:var(--ink)}.pw-res dt code{margin-right:6px}.pw-res dd{margin:6px 0 0;color:var(--mut)}
 .pw button,.pw select,.pw input{font:inherit;color:inherit}
 .pw button{cursor:pointer;background:none;border:0;padding:0;text-align:start}
@@ -143,8 +144,9 @@
 <section class="pw-band pw-hero" id="abertura">
   <div class="pw-hl">
     <div>
-      <h1>O que o Prowler exige e avalia na sua nuvem</h1>
-      <p class="pw-lead">Prowler é uma ferramenta gratuita e de código aberto. Ela verifica as configurações da sua nuvem e as compara com padrões de segurança reconhecidos. Na versão 5.55.0, <b data-draw="pct" data-source="resumo" data-field="pct_criticos_altos" data-row="0">—</b> das verificações desta seleção têm severidade crítica ou alta. Cada quadrado é uma verificação automática.</p>
+      <h1>Entenda o que o Prowler verifica na sua nuvem</h1>
+      <p class="pw-lead"><b>Este é um guia de consulta em português.</b> O Prowler é uma ferramenta gratuita que procura falhas de segurança em nuvens AWS e Azure. Aqui você aprende a executá-lo e entende cada verificação que ele faz.</p>
+      <p class="pw-note">Cada quadrado é uma verificação automática. Na versão 5.55.0, <b data-draw="pct" data-source="resumo" data-field="pct_criticos_altos" data-row="0">—</b> das verificações desta seleção têm severidade crítica ou alta.</p>
     </div>
     <div class="pw-seg" role="group" aria-label="Provedor">
       <button type="button" data-prov="" aria-pressed="true">AWS e Azure</button><button type="button" data-prov="aws" aria-pressed="false">AWS</button><button type="button" data-prov="azure" aria-pressed="false">Azure</button>
@@ -154,12 +156,26 @@
       <div><b data-draw="k-serv" data-source="resumo" data-field="servicos" data-row="0">—</b><span>serviços</span></div>
       <div><b data-draw="k-fw" data-source="resumo" data-field="mapeamentos" data-row="0">—</b><span>padrões mapeados</span></div>
     </div>
-    <div class="pw-nav" role="navigation" aria-label="Seções"><button type="button" data-ir="preparo">Como executar</button><button type="button" data-ir="painel">Ver as verificações</button><button type="button" data-ir="frameworks">Padrões</button><button type="button" data-ir="threatscore">Pontuação</button></div>
+    <div class="pw-nav" role="navigation" aria-label="Seções"><button type="button" data-ir="sobre">Para que serve</button><button type="button" data-ir="preparo">Como executar</button><button type="button" data-ir="painel">Ver as verificações</button><button type="button" data-ir="frameworks">Padrões</button><button type="button" data-ir="threatscore">Pontuação</button></div>
   </div>
   <div id="mosaico" data-embeddable data-source="checks por_severidade">
     <div class="pw-box pw-w" data-draw="mosaico" style="min-height:340px"></div>
     <div class="pw-leg" data-draw="legenda" aria-label="Filtrar por severidade"></div>
   </div>
+</section>
+
+<section class="pw-band pw-white" id="sobre" style="padding-bottom:0">
+  <h2>Para que serve este site</h2>
+  <dl class="pw-res pw-sobre">
+    <div><dt>Para quem é</dt><dd>Estudantes, analistas e equipes que querem avaliar a segurança de uma nuvem e preferem ler em português.</dd></div>
+    <div><dt>O que você faz aqui</dt><dd>Segue o guia para executar o Prowler, consulta o risco e a correção de cada verificação e vê a quais padrões ela está ligada, como CIS e ISO 27001.</dd></div>
+    <div><dt>O que este site não faz</dt><dd>Não analisa a sua nuvem, não pede senha e não lê relatórios. Quem faz a análise é o Prowler, executado por você no seu computador ou servidor.</dd></div>
+  </dl>
+  <ol class="pw-tres">
+    <li><b>Prepare e execute.</b> Siga o <button type="button" class="pw-link" data-ir="preparo">guia de execução</button> em laboratório ou na empresa.</li>
+    <li><b>Veja o resultado.</b> O Prowler gera um relatório com <code>PASS</code> (aprovado) e <code>FAIL</code> (reprovado) no seu computador.</li>
+    <li><b>Entenda e corrija.</b> Procure aqui o <button type="button" class="pw-link" data-ir="painel">código da verificação</button> que falhou e leia o risco e o que fazer.</li>
+  </ol>
 </section>
 
 <section class="pw-band pw-white" id="preparo">
@@ -511,7 +527,7 @@ az logout</code><button type="button" data-copiar>Copiar</button></div></div>
   <p>No guia de execução, os comandos do Prowler foram conferidos na CLI 5.55.0 instalada. Os comandos que dependem de uma conta AWS ou Azure não foram executados em uma nuvem real. O que é recomendação nossa está identificado.</p>
   <p>Os números foram contados nos arquivos dessa versão. A página de apresentação do projeto traz totais menores (662 verificações em AWS e 191 em Azure, contra 687 e 210 arquivos).</p>
   <p>Os padrões são contados por provedor e por versão: o CIS 6.0 para AWS e o CIS 6.0 para Azure são dois. Só entram os que têm alguma verificação automática no provedor.</p>
-  <p>Os textos em português das verificações são tradução nossa, resumida e não oficial. O original aparece em cada ficha. Este é um projeto independente. Não é um produto oficial do Prowler, da AWS, da Microsoft nem das entidades que publicam os padrões, e não substitui uma auditoria.</p>
+  <p>Os textos em português das verificações são tradução nossa, resumida e não oficial. O original aparece em cada ficha. Este é um projeto independente. Não é um produto oficial do Prowler, da AWS, da Microsoft nem das entidades que publicam os padrões, e não substitui uma auditoria. O código está no <a href="https://github.com/PowerCyberSec/dashboard-prowler">GitHub</a>.</p>
   <p>Os textos dos padrões pertencem a quem os publica. Por isso, esta versão mostra o texto completo só dos padrões do governo dos EUA. Nos demais, mostra o código e, quando possível, o título, com link para a fonte.</p>
   <p>Os dados do Prowler são usados sob a licença <a href="https://github.com/prowler-cloud/prowler/blob/5.55.0/LICENSE">Apache 2.0</a>. Esta página não coleta dados: os filtros e o progresso do guia ficam só no seu navegador.</p>
 </div></section>

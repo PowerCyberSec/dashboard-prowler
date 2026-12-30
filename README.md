@@ -1,16 +1,32 @@
 # Prowler em português, para AWS e Azure
 
-Um dashboard interativo para quem quer avaliar a segurança de uma nuvem com o [Prowler](https://github.com/prowler-cloud/prowler), ferramenta de código aberto, e prefere ler em português.
+**Um guia de consulta em português para entender e usar o Prowler.** O [Prowler](https://github.com/prowler-cloud/prowler) é uma ferramenta gratuita e de código aberto que procura falhas de segurança em nuvens. A documentação e os resultados dele são em inglês. Este projeto explica tudo em linguagem simples, para AWS e Azure.
 
-**[Abrir o dashboard](https://github.com/PowerCyberSec/dashboard-prowler/)**
+### 👉 [Abrir o dashboard](https://powercybersec.github.io/dashboard-prowler/)
+
+Não precisa instalar nada: basta abrir o link.
 
 ![Tela inicial do dashboard](imagens/inicio.png)
 
-> Projeto independente e não oficial, baseado no Prowler 5.55.0. Ele explica o que a ferramenta verifica. Não acessa nenhuma nuvem e não mostra resultados do seu ambiente.
+## Para quem é
+
+Estudantes, analistas e equipes que querem avaliar a segurança de uma nuvem com o Prowler e preferem ler em português.
+
+## Como usar
+
+1. **Prepare e execute.** Siga o guia do dashboard para instalar e executar o Prowler, em laboratório ou na empresa.
+2. **Veja o resultado.** O Prowler gera, no seu computador, um relatório com `PASS` (aprovado) e `FAIL` (reprovado).
+3. **Entenda e corrija.** Procure no dashboard o código da verificação que falhou, por exemplo `s3_bucket_public_access`, e leia o risco e o que fazer.
+
+## O que ele não faz
+
+- Não analisa a sua nuvem. Quem faz isso é o Prowler, executado por você.
+- Não pede senha nem credencial, e não lê relatórios.
+- Não é um produto oficial do Prowler, da AWS ou da Microsoft.
 
 ## O que você encontra
 
-- **Guia de execução**, do acesso à limpeza, com caminhos separados para laboratório e empresa, em AWS e Azure.
+- **Guia de execução**, do acesso à limpeza, com caminhos separados para laboratório e empresa.
 - **897 verificações** (687 de AWS e 210 de Azure), cada uma com o que é conferido, o risco e o que fazer.
 - **76 padrões mapeados**, como CIS, ISO 27001, NIST e PCI DSS, com a parcela que o Prowler verifica sozinho.
 - **Filtros** por nuvem, severidade, serviço, categoria e padrão, com o comando do Prowler pronto para copiar.
@@ -18,9 +34,7 @@ Um dashboard interativo para quem quer avaliar a segurança de uma nuvem com o [
 
 ![Lista de verificações](imagens/verificacoes.png)
 
-## Como usar
-
-Abra o link acima ou baixe o arquivo [`index.html`](index.html) e abra no navegador. Ele funciona sem internet e sem instalação. Os filtros e o progresso do guia ficam só no seu navegador.
+Para usar sem internet, baixe o arquivo [`index.html`](index.html) e abra no navegador. Os filtros e o progresso do guia ficam só no seu navegador.
 
 ## Limites
 
@@ -29,16 +43,29 @@ Abra o link acima ou baixe o arquivo [`index.html`](index.html) e abra no navega
 - Os textos de padrões com direitos autorais não são reproduzidos. Veja [AVISOS.md](AVISOS.md).
 - Ter um requisito coberto por uma verificação não significa estar em conformidade com o padrão.
 
-## Como gerar o arquivo
+## Como atualizar o dashboard (para desenvolvedores)
 
-Você precisa de Python 3.10 ou superior, Node.js 18 ou superior e Git.
+> **Você não precisa desta parte para usar o dashboard.** Ela serve para quem quer alterar o projeto ou gerar a página de novo. Estes comandos não executam o Prowler e não analisam nenhuma nuvem.
+
+A página `index.html` é montada a partir dos arquivos públicos do Prowler e das traduções deste repositório. Para gerá-la, instale Git, Python 3.10 ou superior e Node.js 18 ou superior. Depois, dentro da pasta deste projeto, execute:
 
 ```bash
-git clone --depth 1 --branch 5.55.0 https://github.com/prowler-cloud/prowler ../prowler
+git clone -c core.longpaths=true --depth 1 --branch 5.55.0 https://github.com/prowler-cloud/prowler ../prowler
 npm install
 npm run dados
-SITE_URL=https://github.com/PowerCyberSec/dashboard-prowler/ npm run montar
+npm run montar
 ```
+
+| Comando | O que faz |
+|---|---|
+| `git clone` | Baixa o repositório oficial do Prowler, só para ler a lista de verificações e padrões |
+| `npm install` | Baixa os gráficos (D3) e a fonte usados na página |
+| `npm run dados` | Junta os dados do Prowler com as traduções em português |
+| `npm run montar` | Gera o `index.html`, que é o dashboard pronto |
+
+No Windows, se `npm run dados` não encontrar o `python3`, use `python src/build.py ../prowler dados`.
+
+Se você publicar uma cópia em outro endereço, troque o valor de `SITE` em `src/montar.cjs`. Ele define a imagem que aparece ao compartilhar o link.
 
 | Caminho | Conteúdo |
 |---|---|
